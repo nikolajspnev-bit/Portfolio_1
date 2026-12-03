@@ -12,12 +12,12 @@
   <link rel="icon" href="images/try-favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="images/try-favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="images/try-apple-touch-icon.png">
-  <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css?v=20261104-0818">
+  <link rel="stylesheet" href="css/neu.css?v=20261203-0600">
   <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
+<body class="page-home">
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="site-header">
@@ -29,40 +29,57 @@
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="index.html" aria-current="page">Start</a>
         <a href="portfolio.html">Portfolio</a>
-        <a href="#kontakt">Kontakt</a>
+        <a class="nav-cta" href="#kontakt">Anfragen</a>
       </nav>
     </div>
   </header>
 
   <main id="inhalt">
-    <!-- ================= HERO ================= -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-text">
-          <span class="status-pill reveal"><span class="dot" aria-hidden="true"></span>Offen für neue Projekte</span>
-          <h1 class="reveal" style="--delay:.08s">Momente in Bild &amp; <span class="accent">Bewegung</span>.</h1>
-          <p class="hero-lead reveal" style="--delay:.16s">
-            Ich bin <strong>Nikolaj</strong>, Freelancer für <strong>Fotografie &amp; Videografie</strong>.
-            Ich halte Menschen, Events, Marken und Autos so fest, wie sie wirklich sind: ehrlich, lebendig
-            und mit Liebe zum Detail.
+    <!-- ================= HERO: großes Foto, wechselt automatisch ================= -->
+    <!-- Bilder kommen aus "startseite" in js/projekte.js, ein Projekt mit "neu" bekommt den Neu-Hinweis -->
+    <section class="stage" data-stage>
+      <div class="stage-media" data-stage-media aria-hidden="true"></div>
+      <div class="stage-shade" aria-hidden="true"></div>
+      <div class="container stage-inner">
+        <div class="stage-text">
+          <div data-stage-new></div>
+          <p class="stage-kicker reveal">Fotografie &amp; Videografie<span class="stage-region"> · Bodensee und Schwarzwald</span></p>
+          <h1 class="reveal" style="--delay:.08s">Momente in Bild<br> &amp; Bewegung.</h1>
+          <p class="stage-lead reveal" style="--delay:.16s">
+            Ich bin Nikolaj und halte Menschen, Events, Marken und Autos so fest, wie sie wirklich sind:
+            ehrlich, lebendig und mit Liebe zum Detail.
           </p>
           <div class="hero-actions reveal" style="--delay:.24s">
             <a class="btn btn-primary" href="portfolio.html">
               Portfolio ansehen
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="btn btn-ghost" href="https://fancy-bio.com/nikolajtry" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
-              Alle meine Links
-            </a>
+            <a class="btn btn-glass" href="#kontakt">Anfrage stellen</a>
           </div>
         </div>
+        <a class="stage-caption" href="portfolio.html" data-stage-caption hidden>
+          <span class="stage-caption-label">Aus dem Projekt</span>
+          <span class="stage-caption-title" data-stage-title></span>
+          <span class="stage-progress" aria-hidden="true"><span data-stage-bar></span></span>
+        </a>
+      </div>
+    </section>
 
-        <!-- wird automatisch gefüllt: Bilder aus "startseite" in js/projekte.js wechseln durch,
-             ein Projekt mit "neu" bekommt den Neu-Hinweis -->
-        <div class="hero-visual reveal" style="--delay:.2s" data-hero-visual>
-          <a class="hero-collage" href="portfolio.html" aria-label="Zum Portfolio" data-hero-collage></a>
+    <!-- ================= AUSGEWÄHLTE ARBEITEN ================= -->
+    <section class="section works" id="arbeiten">
+      <div class="container">
+        <div class="works-head reveal">
+          <div>
+            <span class="eyebrow">Portfolio</span>
+            <h2>Ausgewählte Arbeiten</h2>
+          </div>
+          <a class="text-link" href="portfolio.html">
+            Alle Projekte ansehen
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
+        <!-- wird von js/main.js aus js/projekte.js gefüllt -->
+        <ul class="works-grid" data-works></ul>
       </div>
     </section>
 
@@ -73,8 +90,8 @@
           <img src="images/about.jpg" alt="Portrait von Nikolaj an einem Bergsee" width="1000" height="1250" loading="lazy">
         </div>
         <div class="about-text reveal" style="--delay:.1s">
-          <span class="eyebrow">01<span class="eyebrow-line" aria-hidden="true"></span>Über mich</span>
-          <h2>Hi, ich bin Nikolaj<span class="accent">!</span></h2>
+          <span class="eyebrow">Über mich</span>
+          <h2>Hi, ich bin Nikolaj.</h2>
           <p>
             Ich komme aus der Umgebung <strong>Bodensee/Schwarzwald</strong>, und die Fotografie mache ich
             schon länger. Egal ob <strong>digital oder analog</strong>, es ist alles dabei.
@@ -86,13 +103,12 @@
           <p>
             Mir ist wichtig, dass du dich beim Shooting <strong>wohlfühlst</strong>, denn genau dann entstehen die besten Bilder.
           </p>
-          <ul class="tags" aria-label="Schwerpunkte">
-            <li>Fotografie</li>
-            <li>Videografie</li>
-            <li>Social Media Content</li>
-            <li>Analog auf Film</li>
-            <li>Privat &amp; Business</li>
-          </ul>
+          <dl class="facts">
+            <div><dt>Region</dt><dd>Bodensee und Schwarzwald</dd></div>
+            <div><dt>Arbeitsweise</dt><dd>Digital und analog auf Film</dd></div>
+            <div><dt>Für</dt><dd>Privat und Business</dd></div>
+            <div><dt>Schwerpunkte</dt><dd>Foto, Video, Social Media</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -101,44 +117,32 @@
     <section class="section section-alt" id="leistungen">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">02<span class="eyebrow-line" aria-hidden="true"></span>Was ich mache</span>
-          <h2>Von der Idee bis zum fertigen <span class="accent">Content</span>.</h2>
+          <span class="eyebrow">Was ich mache</span>
+          <h2>Von der Idee bis zum fertigen Content.</h2>
           <p>Du bekommst alles aus einer Hand: Planung, Aufnahme und Bearbeitung.</p>
         </div>
 
         <div class="services">
           <article class="service reveal">
             <span class="service-num" aria-hidden="true">01</span>
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-            </span>
             <h3>Fotografie</h3>
             <p>Portraits, Events, Produkt- und Unternehmensbilder, natürlich in Szene gesetzt. Auf Wunsch auch analog auf Film.</p>
           </article>
 
           <article class="service reveal" style="--delay:.08s">
             <span class="service-num" aria-hidden="true">02</span>
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-            </span>
             <h3>Videografie</h3>
             <p>Imagefilme, Aftermovies und Musikvideos mit cinematischem Look, vom Dreh bis zum fertigen Schnitt.</p>
           </article>
 
           <article class="service reveal" style="--delay:.16s">
             <span class="service-num" aria-hidden="true">03</span>
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-            </span>
             <h3>Social Media Content</h3>
             <p>Reels, TikToks und Kurzvideos im Hochformat, die auffallen und zu deiner Marke passen.</p>
           </article>
 
           <article class="service reveal" style="--delay:.24s">
             <span class="service-num" aria-hidden="true">04</span>
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>
-            </span>
             <h3>Schnitt &amp; Color Grading</h3>
             <p>Bearbeitung, Farblook und Sounddesign, damit deine Bilder und Videos wie aus einem Guss wirken.</p>
           </article>
@@ -151,8 +155,8 @@
       <div class="container">
         <div class="insta-head">
           <div class="section-head reveal">
-            <span class="eyebrow">03<span class="eyebrow-line" aria-hidden="true"></span>Instagram</span>
-            <h2>Neu auf <span class="accent">Instagram</span>.</h2>
+            <span class="eyebrow">Instagram</span>
+            <h2>Neu auf Instagram</h2>
             <p>Mein neuester Post, direkt aus meinem Feed. Klick drauf, um ihn auf Instagram anzusehen.</p>
           </div>
           <a class="btn btn-ghost reveal" href="https://www.instagram.com/nikolajtry/" target="_blank" rel="noopener" data-insta-profile>
@@ -173,8 +177,8 @@
       <div class="container">
         <div class="insta-head">
           <div class="section-head reveal">
-            <span class="eyebrow">04<span class="eyebrow-line" aria-hidden="true"></span>YouTube</span>
-            <h2>Neu auf <span class="accent">YouTube</span>.</h2>
+            <span class="eyebrow">YouTube</span>
+            <h2>Neu auf YouTube</h2>
             <p>Mein neuestes Video, direkt von meinem Kanal. Klick drauf, um es auf YouTube anzusehen.</p>
           </div>
           <a class="btn btn-ghost reveal" href="https://www.youtube.com/@nikolajtry" target="_blank" rel="noopener" data-yt-channel>
@@ -190,29 +194,12 @@
       </div>
     </section>
 
-    <!-- ================= LINKS (Fancy Bio) ================= -->
-    <section class="section">
-      <div class="container">
-        <div class="links-band reveal">
-          <div>
-            <h2>Alle Links an einem Ort.</h2>
-            <p>Social Media, Kontakt &amp; mehr: alles gesammelt auf meiner Link-Seite.</p>
-          </div>
-          <a class="btn btn-dark" href="https://fancy-bio.com/nikolajtry" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
-            Zu meinen Links
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= KONTAKT ================= -->
-    <section class="section section-alt" id="kontakt">
+    <section class="section" id="kontakt">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">05<span class="eyebrow-line" aria-hidden="true"></span>Kontakt</span>
-          <h2>Lass uns zusammen etwas <span class="accent">erschaffen</span>.</h2>
+          <span class="eyebrow">Kontakt</span>
+          <h2>Lass uns zusammen etwas erschaffen.</h2>
           <p>Du hast ein Projekt, ein Event oder eine Idee? Schick mir einfach eine Anfrage über das Formular oder schreib mir bzw. ruf mich direkt an.</p>
         </div>
 

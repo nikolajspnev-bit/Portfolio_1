@@ -69,6 +69,10 @@
 
   /* ---------- Daten aufbereiten (siehe js/media.js) ---------- */
   var projects = window.PortfolioMedia ? window.PortfolioMedia.normalizeProjects(window.PROJECTS) : [];
+  // Platzhalter-Projekte (nur .svg-Grafiken) erst zeigen, wenn echte Bilder drin sind
+  projects = projects.filter(function (project) {
+    return !(project.images.length && project.images.every(function (image) { return /\.svg$/i.test(image.src || image); }));
+  });
 
   function findProject(id) {
     for (var i = 0; i < projects.length; i++) if (projects[i].id === id) return projects[i];
@@ -115,6 +119,26 @@
     grid.insertAdjacentHTML("afterend", '<p class="gallery-empty">Hier erscheinen bald meine Projekte.</p>');
   }
 
+  /* ---------- Raster ohne Lücke: einzelne Kacheln werden doppelt breit, damit die letzte Reihe voll ist ---------- */
+  function balanceGrid() {
+    var visible = cards.filter(function (card) { return !card.li.hidden; });
+    cards.forEach(function (card) { card.li.classList.remove("is-wide"); });
+    var cols = window.matchMedia("(min-width: 820px)").matches ? 3 : 2;
+    var n = visible.length;
+    var rest = n % cols;
+    if (!rest || n < cols) return;
+    if (cols === 2) {
+      visible[0].li.classList.add("is-wide");
+    } else if (rest === 2) {
+      visible[0].li.classList.add("is-wide");
+    } else if (n >= 4) {
+      visible[0].li.classList.add("is-wide");
+      visible[n - 2].li.classList.add("is-wide");
+    }
+  }
+  balanceGrid();
+  window.matchMedia("(min-width: 820px)").addEventListener("change", balanceGrid);
+
   /* ---------- Filter nach Kategorie ---------- */
   var filterBox = document.querySelector("[data-filters]");
   var categories = [];
@@ -142,6 +166,7 @@
             card.li.style.animationDelay = Math.min(index * 0.04, 0.4) + "s";
           }
         });
+        balanceGrid();
       });
       filterBox.appendChild(btn);
     });
