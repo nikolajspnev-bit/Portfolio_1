@@ -67,6 +67,46 @@
     return el("video", { src: file ? file.src + "#t=0.5" : "", muted: "", playsinline: "", preload: "metadata", "aria-hidden": "true" });
   }
 
+  /* ---------- Animationen: fließende Übergänge und Einblenden beim Scrollen ---------- */
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canMorph = typeof document.startViewTransition === "function" && !calm;
+  var morphing = false;
+
+  // Bild "from" wächst fließend in das Bild, das nach update() sichtbar ist (getTo)
+  function morph(from, update, getTo) {
+    if (!canMorph || !from) {
+      update();
+      return;
+    }
+    from.style.viewTransitionName = "p-cover";
+    var transition = document.startViewTransition(function () {
+      from.style.viewTransitionName = "";
+      morphing = true;
+      update();
+      morphing = false;
+      var to = getTo();
+      if (to) to.style.viewTransitionName = "p-cover";
+    });
+    transition.finished.finally(function () {
+      var to = getTo();
+      if (to) to.style.viewTransitionName = "";
+    });
+  }
+
+  // Galerie-Bilder gleiten erst herein, wenn man dorthin scrollt
+  var revealer = "IntersectionObserver" in window && !calm
+    ? new IntersectionObserver(function (entries) {
+        var batch = 0;
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.style.transitionDelay = Math.min(batch * 0.08, 0.4) + "s";
+          entry.target.classList.add("is-in");
+          revealer.unobserve(entry.target);
+          batch++;
+        });
+      }, { rootMargin: "0px 0px -8% 0px" })
+    : null;
+
   /* ---------- Daten aufbereiten (siehe js/media.js) ---------- */
   var projects = window.PortfolioMedia ? window.PortfolioMedia.normalizeProjects(window.PROJECTS) : [];
 
@@ -132,15 +172,25 @@
         filterBox.querySelectorAll(".filter").forEach(function (other) {
           other.setAttribute("aria-pressed", other === btn ? "true" : "false");
         });
-        cards.forEach(function (card, index) {
-          var show = i === 0 || card.project.category === category;
-          card.li.hidden = !show;
-          if (show) {
-            card.li.style.animation = "none";
-            void card.li.offsetWidth; // Einblend-Animation neu starten
-            card.li.style.animation = "";
-            card.li.style.animationDelay = Math.min(index * 0.04, 0.4) + "s";
-          }
+        var apply = function () {
+          cards.forEach(function (card, index) {
+            var show = i === 0 || card.project.category === category;
+            card.li.hidden = !show;
+            card.li.style.animation = "none"; // Einblenden übernimmt der Übergang
+            if (show && !canMorph) {
+              void card.li.offsetWidth; // ohne Übergang: Einblend-Animation neu starten
+              card.li.style.animation = "";
+              card.li.style.animationDelay = Math.min(index * 0.04, 0.4) + "s";
+            }
+          });
+        };
+        if (!canMorph) {
+          apply();
+          return;
+        }
+        cards.forEach(function (card, index) { card.li.style.viewTransitionName = "tile-" + index; });
+        document.startViewTransition(apply).finished.finally(function () {
+          cards.forEach(function (card) { card.li.style.viewTransitionName = ""; });
         });
       });
       filterBox.appendChild(btn);
@@ -162,6 +212,24 @@
   var pNext = projectView.querySelector("[data-p-next]");
   var pRecipes = projectView.querySelector("[data-p-recipes]");
   var backLink = projectView.querySelector("[data-back]");
+  var pCover = projectView.querySelector("[data-p-cover]");
+  var pCoverImg = projectView.querySelector("[data-p-cover-img]");
+
+  function setCover(src) {
+    if (!pCover) return;
+    pCover.hidden = !src;
+    if (src && pCoverImg.getAttribute("src") !== src) pCoverImg.src = src;
+    pCover.classList.remove("is-zooming");
+    void pCover.offsetWidth; // langsamen Zoom neu starten
+    pCover.classList.add("is-zooming");
+  }
+  function visibleCover() {
+    return pCover && !pCover.hidden && !projectView.hidden ? pCoverImg : null;
+  }
+  function cardImage(project) {
+    var card = cards.filter(function (c) { return c.project === project; })[0];
+    return card && !card.li.hidden ? card.link.querySelector("img, video") : null;
+  }
 
   var ctaLink = document.querySelector("[data-cta-anfrage]");
   var FORM_KEYS = ["portrait", "event", "produkt", "unternehmen", "automotive", "social-media", "analog"];
@@ -307,11 +375,8 @@
       });
       var item = el("div", { class: "g-item", role: "listitem" }, [btn]);
       item._index = index;
-      item.style.animationDelay = Math.min(index * 0.06, 0.6) + "s";
-      // Einblend-Animation nur einmal – beim Umsortieren nicht erneut abspielen
-      item.addEventListener("animationend", function () {
-        item.style.animation = "none";
-      });
+      if (revealer) revealer.observe(item);
+      else item.classList.add("is-in");
       var img = btn.querySelector("img");
       img.addEventListener("load", function () {
         if (img.naturalWidth) {
@@ -498,13 +563,16 @@
     renderVideos(project);
     renderImages(project);
     renderNext(project);
+    setCover(project.cover);
 
     overviewView.hidden = true;
     projectView.hidden = false;
     fitTitle();
     projectView.classList.remove("view-enter");
-    void projectView.offsetWidth;
-    projectView.classList.add("view-enter");
+    if (!morphing) {
+      void projectView.offsetWidth;
+      projectView.classList.add("view-enter");
+    }
 
     document.title = project.title + " | Portfolio | TRy.media";
     updateCta(project);
@@ -534,6 +602,7 @@
     pImagesWrap.hidden = true;
     galleries = [];
     renderRecipeDetail(recipe);
+    setCover(recipe.cover || (recipe.images[0] && recipe.images[0].src) || project.cover);
     layoutGallery(true);
     renderNextRecipe(project, recipe);
 
@@ -614,7 +683,13 @@
 
   cards.forEach(function (card) {
     card.link.addEventListener("click", function (event) {
-      openProject(event, card.project.id, 1);
+      if (!isPlainClick(event)) return;
+      event.preventDefault();
+      if (!currentProject) overviewScroll = window.scrollY;
+      morph(card.link.querySelector("img, video"), function () {
+        history.pushState({ depth: 1, recipeDepth: 0 }, "", "#/" + card.project.id);
+        route();
+      }, visibleCover);
     });
   });
 
@@ -645,7 +720,15 @@
     }
   });
 
-  window.addEventListener("popstate", route);
+  window.addEventListener("popstate", function () {
+    var toOverview = (location.hash || "").indexOf("#/") !== 0;
+    var leaving = currentProject;
+    if (toOverview && leaving && !currentRecipe) {
+      morph(visibleCover(), route, function () { return cardImage(leaving); });
+    } else {
+      route();
+    }
+  });
   route();
 
   /* ---------- Lightbox (Großansicht) ---------- */
