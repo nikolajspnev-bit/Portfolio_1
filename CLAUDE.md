@@ -22,3 +22,13 @@ Antworten an Nikolaj auf Deutsch.
 - Fuji-Rezepte stammen meist von Fuji X Weekly oder filmsimrecipes.com.
 - YouTube-Bereich liest `data/youtube.json`. Die Datei schreibt der GitHub-Workflow
   `.github/workflows/youtube-feed.yml` (alle 4 Stunden); nicht von Hand bearbeiten.
+
+## Design-Entwürfe (noch nicht live, Stand Dezember 2026)
+Gespeichert als Branches; die Live-Seite (main) ist unverändert. Nikolaj überlegt noch.
+- `entwurf-1`: ruhig im Apple-Stil (Inter, Vollbild-Foto, „Ausgewählte Arbeiten“). Feedback: zu langweilig.
+- `entwurf-2`: Poster-Stil (Filmstreifen, oranges Laufband, Projekt-Mosaik, Leistungen in Riesenschrift,
+  oranger Kontakt). Feedback: zu viel; Streifen und Riesenschrift gefallen nicht.
+- `entwurf-3`: jetzige Seite + Vollbild-Foto mit Bildwechsel oben, Leistungen mit Foto statt Icon,
+  Portfolio-Animationen (Kachel wächst ins Projekt, Titelbild, Einblenden beim Scrollen, weiches Filtern).
+- Mag er: Vollbild-Foto oben, Animationen. Nicht: Filmstreifen/Laufband, schwer lesbare Riesenschrift,
+  Projekte auf der Startseite (Portfolio bleibt eine eigene Seite, dort sollen mehr Bilder hin).
