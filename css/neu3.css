@@ -1,0 +1,281 @@
+/* ============================================================
+   ENTWURF 3: jetzige Seite + großes Vollbild-Foto oben
+   + Leistungen mit Foto statt Icon. Wird nach style.css geladen.
+   ============================================================ */
+
+/* ---------- Header liegt durchsichtig über dem großen Foto ---------- */
+.page-stage .site-header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 0.35s, border-color 0.35s;
+}
+.page-stage .site-header.is-scrolled {
+  background: rgba(13, 13, 14, 0.8);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.page-stage .nav a {
+  color: rgba(255, 255, 255, 0.8);
+}
+.page-stage .nav a[aria-current="page"] {
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+/* ---------- Bühne: großes Foto über die ganze Breite (aus Entwurf 1) ---------- */
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+.stage-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.stage-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 1.6s ease;
+}
+.stage-media img.is-entering {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage-media img.is-live {
+    animation: stage-zoom 9s linear both;
+  }
+}
+@keyframes stage-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.stage-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 22%, transparent 42%, rgba(0, 0, 0, 0.85) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 70%);
+}
+.stage-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: calc(var(--header-h) + 48px);
+  padding-bottom: clamp(48px, 7vw, 96px);
+}
+.stage-text {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  max-width: 1000px;
+}
+.stage-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+.stage h1 {
+  font-size: clamp(2.3rem, 5.2vw, 5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.stage h1 .accent {
+  font-style: italic;
+}
+.stage-lead {
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.85);
+}
+.stage .hero-actions {
+  margin-top: 6px;
+}
+.stage .btn-glass {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.stage .btn-glass:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.stage .hero-new {
+  position: static;
+  transform: none;
+  margin-bottom: 2px;
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.stage .hero-new:hover,
+.stage .hero-new:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--orange);
+}
+.stage-inner {
+  position: relative;
+}
+/* Projektname unten rechts, nimmt der Überschrift keinen Platz weg */
+.stage-caption:not([hidden]) {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(48px, 7vw, 96px);
+  flex: none;
+  display: grid;
+  gap: 6px;
+  width: 250px;
+  padding-bottom: 8px;
+  color: #fff;
+  text-decoration: none;
+}
+.stage-caption-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.stage-caption-title {
+  font: 700 1.05rem/1.3 var(--font-display);
+  transition: color 0.2s;
+}
+.stage-caption:hover .stage-caption-title {
+  color: var(--orange);
+}
+.stage-progress {
+  display: block;
+  height: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.stage-progress span {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left;
+  animation: stage-bar 6s linear both;
+}
+@keyframes stage-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 899px) {
+  .stage-caption:not([hidden]) {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .stage-shade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 16%, transparent 30%, rgba(0, 0, 0, 0.8) 56%, rgba(0, 0, 0, 0.94) 100%);
+  }
+  .stage-region {
+    display: none;
+  }
+  .br-desk {
+    display: none;
+  }
+  .stage-inner {
+    padding-bottom: 40px;
+  }
+  .stage-text {
+    gap: 18px;
+  }
+  .stage .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- Leistungen: Karte mit Foto statt Icon ---------- */
+.service {
+  padding-top: 0;
+}
+.service-photo {
+  display: block;
+  aspect-ratio: 1 / 1;
+  margin: 0 -28px 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.service-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+.service:hover .service-photo img {
+  transform: scale(1.06);
+}
+.service-num {
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(13, 13, 14, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+}
+/* Handy: Foto klein links, Text rechts, damit der Abschnitt kurz bleibt */
+@media (max-width: 599px) {
+  .services {
+    gap: 12px;
+  }
+  .service {
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-content: center;
+    gap: 4px 16px;
+    padding: 12px 16px 12px 12px;
+  }
+  .service-photo {
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+    border-radius: 12px;
+  }
+  .service h3 {
+    grid-column: 2;
+    align-self: end;
+    margin-top: 0;
+    font-size: 1.15rem;
+  }
+  .service p {
+    grid-column: 2;
+    align-self: start;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .service-num {
+    display: none;
+  }
+}

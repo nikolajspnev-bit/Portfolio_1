@@ -209,6 +209,96 @@
     }
   }
 
+  /* ---------- Startseite: großes Foto, das langsam durchwechselt ---------- */
+  var stage = document.querySelector("[data-stage]");
+  var stageMedia = document.querySelector("[data-stage-media]");
+  var stageProjects = window.PortfolioMedia ? window.PortfolioMedia.normalizeProjects(window.PROJECTS) : [];
+  var isRealPhoto = function (src) {
+    return src && !/\.svg$/i.test(src); // Platzhalter-Grafiken nie zeigen
+  };
+
+  if (stage && stageMedia && stageProjects.length) {
+    // pro Projekt die "startseite"-Bilder (sonst das Cover), dann im Reißverschluss gemischt
+    var stageLists = stageProjects
+      .map(function (project) {
+        var list = project.highlights.length ? project.highlights : [project.cover];
+        return list.filter(isRealPhoto).map(function (src) {
+          return { src: src, project: project };
+        });
+      })
+      .filter(function (list) { return list.length; });
+    var stageQueue = [];
+    var stageRounds = Math.max.apply(null, [0].concat(stageLists.map(function (list) { return list.length; })));
+    for (var r = 0; r < stageRounds; r++) {
+      stageLists.forEach(function (list) { if (list[r]) stageQueue.push(list[r]); });
+    }
+
+    var caption = document.querySelector("[data-stage-caption]");
+    var captionTitle = document.querySelector("[data-stage-title]");
+    var bar = document.querySelector("[data-stage-bar]");
+    var STAGE_TIME = 6000;
+    var stagePos = 0;
+
+    var showStage = function (item, first) {
+      var img = el("img", { src: item.src, alt: "", decoding: "async", class: first ? "" : "is-entering" });
+      var done = function () {
+        stageMedia.appendChild(img);
+        void img.offsetWidth;
+        img.classList.remove("is-entering");
+        img.classList.add("is-live");
+        setTimeout(function () {
+          while (stageMedia.firstChild && stageMedia.firstChild !== img) stageMedia.removeChild(stageMedia.firstChild);
+        }, 1800);
+        if (caption) {
+          caption.hidden = false;
+          caption.href = "portfolio.html#/" + item.project.id;
+          captionTitle.textContent = item.project.title;
+        }
+        if (bar) {
+          bar.style.animation = "none";
+          void bar.offsetWidth;
+          bar.style.animation = "";
+        }
+      };
+      if (img.decode) img.decode().then(done, done);
+      else img.onload = done;
+    };
+
+    if (stageQueue.length) {
+      showStage(stageQueue[0], true);
+      var stageReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (stageQueue.length > 1 && !stageReduce) {
+        var stageVisible = true;
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) { stageVisible = entries[0].isIntersecting; }).observe(stage);
+        }
+        setInterval(function () {
+          if (document.hidden || !stageVisible) return;
+          stagePos = (stagePos + 1) % stageQueue.length;
+          showStage(stageQueue[stagePos]);
+        }, STAGE_TIME);
+      } else if (bar) {
+        bar.parentNode.hidden = true;
+      }
+    }
+
+    // "Neu"-Hinweis zum neuesten Projekt (Feld "neu" in js/projekte.js)
+    var stageNewest = stageProjects.filter(function (project) { return project.newLabel; })[0];
+    var stageNewBox = document.querySelector("[data-stage-new]");
+    if (stageNewest && stageNewBox) {
+      stageNewBox.appendChild(
+        el("a", { class: "hero-new reveal", href: "portfolio.html#/" + stageNewest.id }, [
+          el("span", { class: "hero-new-tag", text: "Neu" }),
+          el("span", { class: "hero-new-text", text: stageNewest.newLabel }),
+          el("span", { class: "hero-new-arrow", html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' }),
+        ])
+      );
+      observeReveals(stageNewBox);
+    }
+  }
+
+
+
   /* ---------- Instagram-Feed ---------- */
   var feedBox = document.querySelector("[data-insta-feed]");
   if (!feedBox) return;
