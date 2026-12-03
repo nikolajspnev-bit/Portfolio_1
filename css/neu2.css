@@ -1,0 +1,693 @@
+/* ============================================================
+   ENTWURF 2 „Poster“: mutig, laut, mit Bewegung.
+   Oben das große Vollbild-Foto aus Entwurf 1, darunter Filmstreifen,
+   Laufband, Projekt-Mosaik, Leistungen in Riesenschrift und ein
+   oranger Kontaktbereich. Wird nach style.css geladen.
+   ============================================================ */
+:root {
+  --bg: #0b0b0b;
+  --bg-2: #121212;
+  --radius: 16px;
+  --container: 1280px;
+}
+
+/* ---------- Header ---------- */
+.nav .nav-cta {
+  margin-left: 6px;
+  padding: 8px 16px;
+  background: var(--orange);
+  color: var(--on-orange);
+  font-weight: 700;
+}
+.nav .nav-cta:hover {
+  background: var(--orange-2);
+  color: var(--on-orange);
+}
+/* Startseite: Header liegt durchsichtig über dem großen Foto */
+.poster .site-header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 0.35s, border-color 0.35s;
+}
+.poster .site-header.is-scrolled {
+  background: rgba(11, 11, 11, 0.8);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.poster .nav a[aria-current="page"] {
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+/* ---------- Überschriften kräftiger ---------- */
+.section-head {
+  max-width: 980px;
+}
+.section-head h2,
+.about-text h2 {
+  font-size: clamp(2.1rem, 6vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+/* ---------- Bühne: großes Foto über die ganze Breite (aus Entwurf 1) ---------- */
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+.stage-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.stage-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 1.6s ease;
+}
+.stage-media img.is-entering {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage-media img.is-live {
+    animation: stage-zoom 9s linear both;
+  }
+}
+@keyframes stage-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.stage-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 22%, transparent 42%, rgba(0, 0, 0, 0.85) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 70%);
+}
+.stage-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: calc(var(--header-h) + 48px);
+  padding-bottom: clamp(48px, 7vw, 96px);
+}
+.stage-text {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  max-width: 1000px;
+}
+.stage-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+.stage h1 {
+  font-size: clamp(2.3rem, 6vw, 5.6rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.stage h1 .accent {
+  font-style: italic;
+}
+.stage-lead {
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.85);
+}
+.stage .hero-actions {
+  margin-top: 6px;
+}
+.stage .btn-glass {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.stage .btn-glass:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.stage .hero-new {
+  position: static;
+  transform: none;
+  margin-bottom: 2px;
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.stage .hero-new:hover,
+.stage .hero-new:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--orange);
+}
+.stage-caption:not([hidden]) {
+  flex: none;
+  display: grid;
+  gap: 6px;
+  width: 250px;
+  padding-bottom: 8px;
+  color: #fff;
+  text-decoration: none;
+}
+.stage-caption-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.stage-caption-title {
+  font: 700 1.05rem/1.3 var(--font-display);
+  transition: color 0.2s;
+}
+.stage-caption:hover .stage-caption-title {
+  color: var(--orange);
+}
+.stage-progress {
+  display: block;
+  height: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.stage-progress span {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  transform-origin: left;
+  animation: stage-bar 6s linear both;
+}
+@keyframes stage-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 899px) {
+  .stage-caption:not([hidden]) {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .stage-shade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 16%, transparent 30%, rgba(0, 0, 0, 0.8) 56%, rgba(0, 0, 0, 0.94) 100%);
+  }
+  .stage-region {
+    display: none;
+  }
+  .br-desk {
+    display: none;
+  }
+  .stage-inner {
+    padding-bottom: 40px;
+  }
+  .stage-text {
+    gap: 18px;
+  }
+  .stage .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- Filmstreifen + Laufband ---------- */
+.reel {
+  position: relative;
+  padding-block: clamp(56px, 7vw, 96px) clamp(16px, 3vw, 32px);
+  overflow: hidden;
+}
+.filmstrip {
+  position: relative;
+  margin-inline: -5vw;
+  padding: 30px 0;
+  background: #1a1a1a;
+  transform: rotate(-2deg);
+}
+/* Perforation oben und unten wie bei echtem Film */
+.filmstrip::before,
+.filmstrip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 11px;
+  background: repeating-linear-gradient(90deg, rgba(244, 241, 236, 0.55) 0 14px, transparent 14px 30px);
+}
+.filmstrip::before {
+  top: 10px;
+}
+.filmstrip::after {
+  bottom: 10px;
+}
+.filmstrip-track {
+  display: flex;
+  width: max-content;
+}
+.frame {
+  flex: none;
+  width: clamp(190px, 24vw, 340px);
+  aspect-ratio: 3 / 2;
+  margin-right: 10px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #0b0b0b;
+}
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+.frame:hover img {
+  transform: scale(1.07);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filmstrip-track {
+    animation: reel 70s linear infinite;
+  }
+  .filmstrip:hover .filmstrip-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip {
+    overflow-x: auto;
+  }
+}
+@keyframes reel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker {
+  position: relative;
+  z-index: 2;
+  margin: -22px -5vw 0;
+  padding: 16px 0;
+  overflow: hidden;
+  background: var(--orange);
+  color: var(--on-orange);
+  transform: rotate(1.6deg);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+}
+.ticker-track span {
+  font: 800 clamp(1.15rem, 2.4vw, 2rem) / 1 var(--font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker-track span::after {
+  content: "✦";
+  margin: 0 0.7em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track {
+    animation: reel 40s linear infinite;
+  }
+}
+
+/* ---------- Ausgewählte Arbeiten: Mosaik ---------- */
+.poster-head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+.poster-head h2 {
+  font-size: clamp(2.05rem, 7.4vw, 6.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+.poster-head sup {
+  margin-left: 0.15em;
+  font-size: 0.3em;
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: top;
+  color: var(--muted);
+}
+.poster-head .btn {
+  justify-self: start;
+}
+@media (min-width: 760px) {
+  .poster-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .poster-head .eyebrow {
+    grid-column: 1 / -1;
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(170px, 46vw, 250px);
+  gap: clamp(10px, 1.4vw, 18px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tile:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.tile:nth-child(4),
+.tile:nth-child(5) {
+  grid-row: span 2;
+}
+@media (min-width: 900px) {
+  .tiles {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: clamp(200px, 19vw, 290px);
+  }
+  .tile:nth-child(1) {
+    grid-column: span 8;
+  }
+  .tile:nth-child(2),
+  .tile:nth-child(3) {
+    grid-column: span 4;
+  }
+  .tile:nth-child(4) {
+    grid-column: span 5;
+  }
+  .tile:nth-child(5) {
+    grid-column: span 7;
+  }
+}
+.tile a {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: #fff;
+  text-decoration: none;
+}
+.tile img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease);
+}
+.tile a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 28%, transparent 50%, rgba(0, 0, 0, 0.85));
+}
+.tile a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 3px solid var(--orange);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.tile a:hover img,
+.tile a:focus-visible img {
+  transform: scale(1.06);
+}
+.tile a:hover::before,
+.tile a:focus-visible::before {
+  opacity: 1;
+}
+.tile-num {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  font: 800 clamp(1rem, 1.6vw, 1.35rem) / 1 var(--font-display);
+  color: var(--orange);
+}
+.tile-new {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--on-orange);
+  font: 800 0.7rem/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tile-info {
+  position: absolute;
+  left: 18px;
+  right: 72px;
+  bottom: 16px;
+  display: grid;
+  gap: 4px;
+}
+.tile-title {
+  font: 700 clamp(1.05rem, 2.3vw, 2rem) / 1.08 var(--font-display);
+  overflow-wrap: break-word;
+}
+.tile:nth-child(2) .tile-title,
+.tile:nth-child(3) .tile-title {
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+}
+.tile-meta {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+.tile-arrow {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--on-orange);
+  transition: transform 0.45s var(--ease);
+}
+.tile-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+.tile a:hover .tile-arrow {
+  transform: rotate(45deg);
+}
+@media (max-width: 599px) {
+  .tile-info {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .tile-num {
+    top: 12px;
+    left: 12px;
+  }
+  .tile-new {
+    top: 9px;
+    right: 10px;
+  }
+  .tile:not(:first-child) .tile-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: 0.95rem;
+  }
+  .tile:not(:first-child) .tile-arrow {
+    display: none;
+  }
+  .tile:first-child .tile-info {
+    right: 68px;
+  }
+  .tile-meta {
+    font-size: 0.75rem;
+  }
+}
+
+/* ---------- Leistungen: Riesenschrift ---------- */
+.big-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.big-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px 20px;
+  padding: clamp(18px, 2.4vw, 30px) 0;
+  border-top: 1px solid var(--line);
+}
+.big-num {
+  font: 800 0.95rem/1 var(--font-display);
+  color: var(--orange);
+}
+.big-list h3 {
+  font-size: clamp(1.55rem, 4.2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition: color 0.35s, transform 0.5s var(--ease), -webkit-text-stroke-color 0.35s;
+}
+/* jede zweite Zeile nur als Umriss */
+.big-list li:nth-child(even) h3 {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text);
+}
+.big-list li:hover h3 {
+  color: var(--orange);
+  -webkit-text-stroke-color: var(--orange);
+  transform: translateX(12px);
+}
+.big-list p {
+  grid-column: 2;
+  max-width: 46ch;
+  color: var(--muted);
+}
+@media (min-width: 900px) {
+  .big-list li {
+    grid-template-columns: 56px minmax(0, 1fr) 340px;
+    align-items: center;
+  }
+  .big-list p {
+    grid-column: 3;
+  }
+}
+
+/* ---------- Kontakt: orange Bühne ---------- */
+.contact-poster {
+  background: var(--orange);
+  color: var(--on-orange);
+}
+.contact-poster .eyebrow {
+  color: var(--on-orange);
+}
+.contact-poster .section-head {
+  max-width: none;
+}
+.contact-poster .section-head h2 {
+  max-width: 13ch;
+  font-size: clamp(2.15rem, 8vw, 7rem);
+  line-height: 0.92;
+}
+.contact-poster .accent {
+  color: var(--on-orange);
+  font-style: italic;
+}
+.contact-poster .section-head p {
+  max-width: 600px;
+  color: rgba(20, 10, 4, 0.8);
+}
+.contact-poster .contact-form {
+  border-color: transparent;
+  background: #0b0b0b;
+  color: var(--text);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+.contact-poster .aside-title {
+  color: rgba(20, 10, 4, 0.75);
+}
+.contact-poster .contact-card {
+  border-color: rgba(20, 10, 4, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--on-orange);
+}
+.contact-poster .contact-card .label,
+.contact-poster .contact-card .hint {
+  color: rgba(20, 10, 4, 0.75);
+}
+.contact-poster .contact-card:hover {
+  border-color: #0b0b0b;
+  background: #0b0b0b;
+  color: var(--text);
+}
+.contact-poster .contact-card:hover .label {
+  color: var(--orange);
+}
+.contact-poster .contact-card:hover .hint {
+  color: var(--muted);
+}
+
+/* ---------- Footer: großes Logo ---------- */
+.footer-logo img {
+  height: clamp(64px, 10vw, 120px);
+}
+
+/* ---------- Portfolio-Seite ---------- */
+.page-hero h1 {
+  font-size: clamp(2.1rem, 10vw, 7rem);
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+.project-card {
+  border-width: 0;
+}
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 3px solid var(--orange);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.project-card:hover::before,
+.project-card:focus-visible::before {
+  opacity: 1;
+}
+/* doppelt breite Kachel, damit die letzte Reihe voll ist (js/portfolio.js) */
+.project-item.is-wide {
+  grid-column: span 2;
+}
+.project-item.is-wide .project-card {
+  aspect-ratio: 16 / 10;
+}
+@media (min-width: 820px) {
+  .project-item.is-wide .project-card {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}

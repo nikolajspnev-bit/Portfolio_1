@@ -209,6 +209,161 @@
     }
   }
 
+  /* ---------- Startseite: großes Foto, das langsam durchwechselt ---------- */
+  var stage = document.querySelector("[data-stage]");
+  var stageMedia = document.querySelector("[data-stage-media]");
+  var stageProjects = window.PortfolioMedia ? window.PortfolioMedia.normalizeProjects(window.PROJECTS) : [];
+  var isRealPhoto = function (src) {
+    return src && !/\.svg$/i.test(src); // Platzhalter-Grafiken nie zeigen
+  };
+
+  if (stage && stageMedia && stageProjects.length) {
+    // pro Projekt die "startseite"-Bilder (sonst das Cover), dann im Reißverschluss gemischt
+    var stageLists = stageProjects
+      .map(function (project) {
+        var list = project.highlights.length ? project.highlights : [project.cover];
+        return list.filter(isRealPhoto).map(function (src) {
+          return { src: src, project: project };
+        });
+      })
+      .filter(function (list) { return list.length; });
+    var stageQueue = [];
+    var stageRounds = Math.max.apply(null, [0].concat(stageLists.map(function (list) { return list.length; })));
+    for (var r = 0; r < stageRounds; r++) {
+      stageLists.forEach(function (list) { if (list[r]) stageQueue.push(list[r]); });
+    }
+
+    var caption = document.querySelector("[data-stage-caption]");
+    var captionTitle = document.querySelector("[data-stage-title]");
+    var bar = document.querySelector("[data-stage-bar]");
+    var STAGE_TIME = 6000;
+    var stagePos = 0;
+
+    var showStage = function (item, first) {
+      var img = el("img", { src: item.src, alt: "", decoding: "async", class: first ? "" : "is-entering" });
+      var done = function () {
+        stageMedia.appendChild(img);
+        void img.offsetWidth;
+        img.classList.remove("is-entering");
+        img.classList.add("is-live");
+        setTimeout(function () {
+          while (stageMedia.firstChild && stageMedia.firstChild !== img) stageMedia.removeChild(stageMedia.firstChild);
+        }, 1800);
+        if (caption) {
+          caption.hidden = false;
+          caption.href = "portfolio.html#/" + item.project.id;
+          captionTitle.textContent = item.project.title;
+        }
+        if (bar) {
+          bar.style.animation = "none";
+          void bar.offsetWidth;
+          bar.style.animation = "";
+        }
+      };
+      if (img.decode) img.decode().then(done, done);
+      else img.onload = done;
+    };
+
+    if (stageQueue.length) {
+      showStage(stageQueue[0], true);
+      var stageReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (stageQueue.length > 1 && !stageReduce) {
+        var stageVisible = true;
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) { stageVisible = entries[0].isIntersecting; }).observe(stage);
+        }
+        setInterval(function () {
+          if (document.hidden || !stageVisible) return;
+          stagePos = (stagePos + 1) % stageQueue.length;
+          showStage(stageQueue[stagePos]);
+        }, STAGE_TIME);
+      } else if (bar) {
+        bar.parentNode.hidden = true;
+      }
+    }
+
+    // "Neu"-Hinweis zum neuesten Projekt (Feld "neu" in js/projekte.js)
+    var stageNewest = stageProjects.filter(function (project) { return project.newLabel; })[0];
+    var stageNewBox = document.querySelector("[data-stage-new]");
+    if (stageNewest && stageNewBox) {
+      stageNewBox.appendChild(
+        el("a", { class: "hero-new reveal", href: "portfolio.html#/" + stageNewest.id }, [
+          el("span", { class: "hero-new-tag", text: "Neu" }),
+          el("span", { class: "hero-new-text", text: stageNewest.newLabel }),
+          el("span", { class: "hero-new-arrow", html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' }),
+        ])
+      );
+      observeReveals(stageNewBox);
+    }
+  }
+
+
+  /* ---------- Startseite: Filmstreifen, Projekt-Kacheln ---------- */
+  var posterProjects = window.PortfolioMedia ? window.PortfolioMedia.normalizeProjects(window.PROJECTS) : [];
+  var realPhoto = function (src) {
+    return src && !/\.svg$/i.test(src); // Platzhalter-Grafiken nie zeigen
+  };
+  // alle "startseite"-Bilder (sonst das Cover), Projekt für Projekt abwechselnd
+  var posterLists = posterProjects
+    .map(function (project) {
+      var list = project.highlights.length ? project.highlights : [project.cover];
+      return list.filter(realPhoto).map(function (src) {
+        return { src: src, project: project };
+      });
+    })
+    .filter(function (list) { return list.length; });
+  var posterQueue = [];
+  var posterRounds = Math.max.apply(null, [0].concat(posterLists.map(function (list) { return list.length; })));
+  for (var pr = 0; pr < posterRounds; pr++) {
+    posterLists.forEach(function (list) { if (list[pr]) posterQueue.push(list[pr]); });
+  }
+
+  // Filmstreifen: läuft endlos durch (zweimal hintereinander, damit kein Sprung entsteht)
+  var strip = document.querySelector("[data-filmstrip]");
+  if (strip && posterQueue.length) {
+    var frames = posterQueue.slice(0, 12);
+    [0, 1].forEach(function (copy) {
+      frames.forEach(function (item) {
+        var frame = el("a", { class: "frame", href: "portfolio.html#/" + item.project.id, "aria-label": item.project.title }, [
+          el("img", { src: item.src, alt: "", loading: "lazy", decoding: "async" }),
+        ]);
+        if (copy) {
+          frame.setAttribute("aria-hidden", "true");
+          frame.setAttribute("tabindex", "-1");
+        }
+        strip.appendChild(frame);
+      });
+    });
+  }
+
+  // Ausgewählte Arbeiten: das neueste Projekt zuerst, dann die Reihenfolge aus js/projekte.js
+  var tilesBox = document.querySelector("[data-works]");
+  if (tilesBox && posterProjects.length) {
+    var realProjects = posterProjects.filter(function (project) { return realPhoto(project.cover); });
+    realProjects.sort(function (a, b) { return (b.newLabel ? 1 : 0) - (a.newLabel ? 1 : 0); });
+    var countBox = document.querySelector("[data-works-count]");
+    if (countBox) countBox.textContent = (realProjects.length < 10 ? "0" : "") + realProjects.length;
+    realProjects.slice(0, 5).forEach(function (project, index) {
+      var count = project.images.length;
+      var meta = [project.category, count ? count + (count === 1 ? " Bild" : " Bilder") : ""].filter(Boolean).join(" · ");
+      tilesBox.appendChild(
+        el("li", { class: "tile reveal", style: "--delay:" + (index % 3) * 0.08 + "s" }, [
+          el("a", { href: "portfolio.html#/" + project.id }, [
+            el("img", { src: project.cover, alt: "", loading: index < 2 ? "eager" : "lazy", decoding: "async" }),
+            el("span", { class: "tile-num", text: "0" + (index + 1) }),
+            project.newLabel ? el("span", { class: "tile-new", text: "Neu" }) : null,
+            el("span", { class: "tile-info" }, [
+              el("span", { class: "tile-title", text: project.title }),
+              meta ? el("span", { class: "tile-meta", text: meta }) : null,
+            ]),
+            el("span", { class: "tile-arrow", html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>' }),
+          ]),
+        ])
+      );
+    });
+    observeReveals(tilesBox);
+  }
+
   /* ---------- Instagram-Feed ---------- */
   var feedBox = document.querySelector("[data-insta-feed]");
   if (!feedBox) return;
