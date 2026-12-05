@@ -105,6 +105,12 @@
     box.appendChild(panel);
   });
   box.classList.add("is-tabbed");
+  // Kategorien einblenden: main.js lässt nur einblenden, was beim Laden schon auf der Seite stand
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      tabList.classList.add("is-visible");
+    });
+  });
 
   /* ---------- Anfrage-Button unten am Handy ---------- */
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
