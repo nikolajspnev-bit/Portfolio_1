@@ -94,7 +94,8 @@
       panel.appendChild(grid);
       if (entry.hinweis) panel.appendChild(el("p", { class: "offer-note", text: entry.hinweis }));
       panel.appendChild(
-        el("p", { class: "offer-more" }, ["Nicht das Richtige dabei? ", requestLink("Schreib mir, wir finden dein Angebot", entry, "", "text-cta")])
+        // ohne Paket und Extras direkt zu Termin und Ort (js/anfrage.js: "Individuelles Angebot")
+        el("p", { class: "offer-more" }, ["Nicht das Richtige dabei? ", requestLink("Schreib mir, wir finden dein Angebot", entry, "eigenes", "text-cta")])
       );
     }
     panels.push(panel);

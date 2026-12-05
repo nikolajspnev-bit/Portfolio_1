@@ -31,6 +31,8 @@
   var toEmail = cfg.email || "nikolajtry.media@gmail.com";
   var endpoint = cfg.formEndpoint || "";
   var OFFEN = "Weiß ich noch nicht";
+  // "Nicht das Richtige dabei?" auf der Leistungen-Seite: ohne Paket und Extras direkt zu Termin und Ort
+  var EIGENES = "Individuelles Angebot";
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var SONSTIGES = { id: "sonstiges", titel: "Sonstiges" };
@@ -113,6 +115,7 @@
   var steps = {};
 
   function order() {
+    if (state.paket === EIGENES) return ["kategorie", "termin", "kontakt"];
     // ohne gewählte Kategorie mit Paket-Schritt rechnen; bei "Sonstiges" fällt er weg
     var withPaket = !state.kategorie || hasPakete(state.kategorie);
     return ["kategorie"].concat(withPaket ? ["paket"] : []).concat(["extras", "termin", "kontakt"]);
@@ -449,8 +452,14 @@
 
   /* ---------- Schritte wechseln ---------- */
   function go(id, backwards) {
+    // wer beim individuellen Angebot doch ein Paket ansehen will, bekommt wieder alle Schritte
+    if (id === "paket" && state.paket === EIGENES) state.paket = "";
     if (id === "paket") fillPaket();
-    if (id === "kontakt") fillSummary();
+    if (id === "kontakt") {
+      fillSummary();
+      steps.kontakt.querySelector("#a-nachricht").placeholder =
+        state.paket === EIGENES ? "Was stellst du dir vor? Anlass, Umfang, Anzahl Bilder oder Videos, Stil …" : "Idee, Anzahl Personen, Fahrzeug, Stil …";
+    }
     if (id === "extras") markExtras();
     if (id === "kategorie") markTiles();
     Object.keys(steps).forEach(function (key) {
@@ -505,7 +514,10 @@
       if (state.kategorie !== kat) state.paket = "";
       state.kategorie = kat;
       start = kat === "sonstiges" ? "kategorie" : hasPakete(kat) ? "paket" : "extras";
-      if (options.paket) {
+      if (/^(eigenes|individuell)$/i.test(String(options.paket || "")) && kat !== "sonstiges") {
+        state.paket = EIGENES;
+        start = "termin";
+      } else if (options.paket) {
         var k = findKategorie(kat);
         var name = String(options.paket).trim();
         if (name.toLowerCase().indexOf(k.titel.toLowerCase() + " ") === 0) name = name.slice(k.titel.length + 1);
