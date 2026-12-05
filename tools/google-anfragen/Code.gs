@@ -1,0 +1,340 @@
+/**
+ * TRy.media · Anfragen von der Website
+ * =====================================
+ * Nimmt die Anfragen aus dem Anfrage-Assistenten der Website (js/anfrage.js) entgegen und
+ *   1. trägt sie in deine Notion-Datenbank "TRy-Media – Anfragen" ein (sobald NOTION_TOKEN gesetzt ist),
+ *   2. speichert sie in der Google-Tabelle "TRy.media Anfragen" (wird beim ersten Mal von selbst angelegt),
+ *   3. schickt dir eine E-Mail von deinem eigenen Gmail. "Antworten" geht direkt an die anfragende Person.
+ *
+ * Einrichten: siehe ANLEITUNG.md im selben Ordner.
+ * Nach einer Änderung hier: Bereitstellen → Bereitstellungen verwalten → Bearbeiten → Version "Neue Version".
+ */
+
+const EINSTELLUNGEN = {
+  empfaenger: "nikolajtry.media@gmail.com", // an diese Adresse geht die Benachrichtigung
+  absenderName: "TRy.media Website", // so heißt der Absender in deinem Posteingang
+  tabelleName: "TRy.media Anfragen",
+  notionDatenbank: "895a2c65-639c-468d-9c06-f86d4fc4bec5", // "TRy-Media – Anfragen"
+  notionDatenquelle: "6d3d2d0e-b313-46f9-a5b1-6a6e8d16b7aa",
+  maxProStunde: 30, // Schutz gegen Spam-Fluten
+  zeitzone: "Europe/Berlin",
+};
+
+// Kategorie auf der Website → Auswahl "Kategorie" in Notion
+const NOTION_KATEGORIE = {
+  portraits: "Portrait",
+  automotive: "Auto",
+  events: "Event",
+  hochzeiten: "Event",
+  business: "Business",
+  produktbilder: "Business",
+  "social-video": "Social Media / Video",
+  sonstiges: "Sonstiges",
+};
+
+// Seite, von der die Anfrage kam
+const SEITEN = { "index.html": "Startseite", "leistungen.html": "Leistungen", "portfolio.html": "Portfolio", "impressum.html": "Impressum" };
+
+const SPALTEN = ["Eingang", "Name", "E-Mail", "Telefon", "Art", "Paket", "Extras", "Wunschtermin", "Ort", "Nachricht", "Seite", "Notion"];
+
+/* ---------- Web-App ---------- */
+
+// Im Browser aufrufen zeigt nur, dass alles läuft.
+function doGet() {
+  return antwort({ ok: true, info: "TRy.media Anfragen: läuft" });
+}
+
+// Hierhin schickt die Website die Anfrage.
+function doPost(e) {
+  let daten;
+  try {
+    daten = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+  } catch (err) {
+    return antwort({ ok: false, message: "Ungültige Daten" });
+  }
+  const lock = LockService.getScriptLock();
+  const gesperrt = lock.tryLock(20000);
+  try {
+    const ergebnis = verarbeite(daten);
+    // nach außen nur ja/nein, keine Links zu Tabelle oder Notion
+    return antwort(ergebnis.ok ? { ok: true } : { ok: false, message: ergebnis.message || "Fehler" });
+  } catch (err) {
+    console.error(err);
+    return antwort({ ok: false, message: "Interner Fehler" });
+  } finally {
+    if (gesperrt) lock.releaseLock();
+  }
+}
+
+/* ---------- Zum Ausprobieren im Editor: testAnfrage auswählen und "Ausführen" ---------- */
+
+function testAnfrage() {
+  const ergebnis = verarbeite({
+    Name: "Test Anfrage",
+    email: EINSTELLUNGEN.empfaenger,
+    Telefon: "+49 170 0000000",
+    "Art des Shootings / Drehs": "Portraits",
+    _kategorie: "portraits",
+    Paket: "Classic",
+    Extras: "Analoger Kleinbildfilm",
+    Wunschtermin: "keine Angabe",
+    Ort: "Konstanz",
+    Nachricht: "Das ist nur ein Test aus dem Skript-Editor. Kann gelöscht werden.",
+    _seite: "Test im Editor",
+    _subject: "Test: Neue Anfrage: Portraits (Classic) von Test Anfrage",
+  });
+  console.log(JSON.stringify(ergebnis, null, 2));
+}
+
+/* ---------- Ablauf ---------- */
+
+function verarbeite(daten) {
+  if (daten._honey) return { ok: true, spam: true }; // Spam-Bot: still ignorieren
+
+  const a = {
+    name: zeile(daten.Name, 120),
+    email: zeile(daten.email || daten._replyto, 200),
+    telefon: leer(zeile(daten.Telefon, 60)),
+    art: zeile(daten["Art des Shootings / Drehs"], 200),
+    kategorie: zeile(daten._kategorie, 40),
+    paket: leer(zeile(daten.Paket, 120)),
+    extras: leer(zeile(daten.Extras, 600)),
+    wunschtermin: leer(zeile(daten.Wunschtermin, 60)),
+    ort: leer(zeile(daten.Ort, 200)),
+    nachricht: leer(text(daten.Nachricht, 5000)),
+    seite: SEITEN[zeile(daten._seite, 200)] || zeile(daten._seite, 200),
+    betreff: zeile(daten._subject, 200),
+  };
+  if (!a.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) {
+    return { ok: false, message: "Name oder E-Mail fehlt" };
+  }
+  if (zuViele()) return { ok: false, message: "Gerade zu viele Anfragen" };
+
+  const jetzt = new Date();
+  const ergebnis = { ok: false, notion: "", tabelle: "", mail: false, fehler: [] };
+
+  try {
+    const notion = inNotion(a, jetzt);
+    ergebnis.notion = notion.url;
+    if (notion.fehler) ergebnis.fehler.push("Notion " + notion.fehler);
+  } catch (err) {
+    ergebnis.fehler.push("Notion " + err);
+  }
+  try {
+    ergebnis.tabelle = inTabelle(a, jetzt, ergebnis.notion);
+  } catch (err) {
+    ergebnis.fehler.push("Tabelle " + err);
+  }
+  try {
+    sendeMail(a, jetzt, ergebnis);
+    ergebnis.mail = true;
+  } catch (err) {
+    ergebnis.fehler.push("Mail " + err);
+  }
+
+  ergebnis.fehler.forEach(function (f) { console.error(f); });
+  // angekommen, sobald die Anfrage mindestens an einer Stelle gelandet ist
+  ergebnis.ok = ergebnis.mail || !!ergebnis.tabelle || !!ergebnis.notion;
+  if (!ergebnis.ok) ergebnis.message = "Konnte nicht gespeichert werden";
+  return ergebnis;
+}
+
+/* ---------- 1. Notion ---------- */
+
+function inNotion(a, jetzt) {
+  const token = PropertiesService.getScriptProperties().getProperty("NOTION_TOKEN");
+  if (!token) return { url: "", fehler: "" }; // Notion noch nicht eingerichtet
+
+  const properties = {
+    Name: { title: richText(a.name) },
+    "E-Mail": { email: a.email },
+    Kategorie: { select: { name: NOTION_KATEGORIE[a.kategorie] || "Sonstiges" } },
+    Status: { select: { name: "Neu" } },
+    Eingang: { date: { start: Utilities.formatDate(jetzt, EINSTELLUNGEN.zeitzone, "yyyy-MM-dd'T'HH:mm:ssXXX") } },
+    Zusammenfassung: { rich_text: richText(zusammenfassung(a)) },
+    "Gmail-Link": { url: gmailLink(a) },
+  };
+  if (a.telefon) properties.Telefon = { phone_number: a.telefon };
+  if (a.nachricht) properties.Nachricht = { rich_text: richText(a.nachricht) };
+  const termin = [a.wunschtermin, a.ort].filter(Boolean).join(", ");
+  if (termin) properties.Wunschtermin = { rich_text: richText(termin) };
+
+  // zwei Wege, je nach Notion-Version; der zweite nur, falls der erste nicht klappt
+  const versuche = [
+    { version: "2022-06-28", parent: { database_id: EINSTELLUNGEN.notionDatenbank } },
+    { version: "2025-09-03", parent: { type: "data_source_id", data_source_id: EINSTELLUNGEN.notionDatenquelle } },
+  ];
+  let fehler = "";
+  for (let i = 0; i < versuche.length; i++) {
+    const res = UrlFetchApp.fetch("https://api.notion.com/v1/pages", {
+      method: "post",
+      contentType: "application/json",
+      muteHttpExceptions: true,
+      headers: { Authorization: "Bearer " + token, "Notion-Version": versuche[i].version },
+      payload: JSON.stringify({ parent: versuche[i].parent, properties: properties }),
+    });
+    const code = res.getResponseCode();
+    if (code >= 200 && code < 300) return { url: JSON.parse(res.getContentText()).url || "", fehler: "" };
+    fehler = code + " " + res.getContentText().slice(0, 300);
+    if (code === 401 || code === 429) break; // falscher Schlüssel oder zu viele Anfragen: zweiter Weg hilft nicht
+  }
+  return { url: "", fehler: fehler };
+}
+
+function zusammenfassung(a) {
+  const teile = [a.art || "Anfrage"];
+  if (a.paket) teile.push("Paket " + a.paket);
+  if (a.extras) teile.push("Extras: " + a.extras);
+  return teile.join(" · ") + " (über den Anfrage-Assistenten)";
+}
+
+function gmailLink(a) {
+  return "https://mail.google.com/mail/?authuser=" + encodeURIComponent(EINSTELLUNGEN.empfaenger) + "#search/" + encodeURIComponent('"' + a.email + '"');
+}
+
+function richText(t) {
+  const teile = [];
+  for (let i = 0; i < t.length && teile.length < 50; i += 1900) {
+    teile.push({ type: "text", text: { content: t.slice(i, i + 1900) } });
+  }
+  return teile;
+}
+
+/* ---------- 2. Google-Tabelle ---------- */
+
+function tabelle() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty("TABELLE_ID");
+  if (id) {
+    try {
+      return SpreadsheetApp.openById(id);
+    } catch (err) {
+      console.warn("Tabelle nicht gefunden, lege eine neue an");
+    }
+  }
+  const ss = SpreadsheetApp.create(EINSTELLUNGEN.tabelleName);
+  ss.setSpreadsheetTimeZone(EINSTELLUNGEN.zeitzone);
+  const blatt = ss.getSheets()[0];
+  blatt.setName("Anfragen");
+  blatt.appendRow(SPALTEN);
+  blatt.setFrozenRows(1);
+  blatt.getRange(1, 1, 1, SPALTEN.length).setFontWeight("bold");
+  blatt.getRange("A2:A").setNumberFormat("dd.MM.yyyy HH:mm");
+  blatt.setColumnWidth(10, 360);
+  props.setProperty("TABELLE_ID", ss.getId());
+  return ss;
+}
+
+function inTabelle(a, jetzt, notionUrl) {
+  const ss = tabelle();
+  const blatt = ss.getSheetByName("Anfragen") || ss.getSheets()[0];
+  blatt.appendRow(
+    [jetzt, a.name, a.email, a.telefon, a.art, a.paket, a.extras, a.wunschtermin, a.ort, a.nachricht, a.seite, notionUrl].map(zelle)
+  );
+  return ss.getUrl();
+}
+
+// Text, der mit = + - @ beginnt (z. B. "+49 …"), sonst als Formel gelesen
+function zelle(wert) {
+  return typeof wert === "string" && /^[=+\-@]/.test(wert) ? "'" + wert : wert;
+}
+
+/* ---------- 3. E-Mail an dich ---------- */
+
+function sendeMail(a, jetzt, ergebnis) {
+  const zeilen = [
+    ["Name", a.name],
+    ["E-Mail", a.email],
+    ["Telefon", a.telefon || "keine Angabe"],
+    ["Art", a.art || "keine Angabe"],
+    ["Paket", a.paket || "keine Angabe"],
+    ["Extras", a.extras || "keine"],
+    ["Wunschtermin", a.wunschtermin || "keine Angabe"],
+    ["Ort", a.ort || "keine Angabe"],
+    ["Nachricht", a.nachricht || "keine Angabe"],
+  ];
+  const eingang = Utilities.formatDate(jetzt, EINSTELLUNGEN.zeitzone, "dd.MM.yyyy 'um' HH:mm");
+  const notionText = ergebnis.notion ? "In Notion eingetragen" : "Notion: nicht eingetragen";
+  const betreff = a.betreff || "Neue Anfrage von " + a.name;
+
+  const textBody =
+    zeilen.map(function (z) { return z[0] + ": " + z[1]; }).join("\n") +
+    "\n\nEingang: " + eingang + (a.seite ? " (" + a.seite + ")" : "") +
+    "\n" + notionText + (ergebnis.notion ? ": " + ergebnis.notion : "") +
+    (ergebnis.tabelle ? "\nTabelle: " + ergebnis.tabelle : "") +
+    "\n\nEinfach auf Antworten tippen, dann geht deine Mail direkt an " + a.name + ".";
+
+  const knopf = function (href, label, hell) {
+    return '<a href="' + esc(href) + '" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600;' +
+      (hell ? "background:#f1f1f1;color:#111;" : "background:#111;color:#fff;") + '">' + esc(label) + "</a>";
+  };
+  const knoepfe = [knopf("mailto:" + a.email + "?subject=" + encodeURIComponent("Deine Anfrage bei TRy.media"), "Antworten")];
+  if (a.telefon) {
+    knoepfe.push(knopf("tel:" + a.telefon.replace(/[^\d+]/g, ""), "Anrufen", true));
+    const wa = whatsappNummer(a.telefon);
+    if (wa) knoepfe.push(knopf("https://wa.me/" + wa, "WhatsApp", true));
+  }
+  if (ergebnis.notion) knoepfe.push(knopf(ergebnis.notion, "In Notion öffnen", true));
+  if (ergebnis.tabelle) knoepfe.push(knopf(ergebnis.tabelle, "Tabelle", true));
+
+  const htmlBody =
+    '<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:600px">' +
+    '<table style="border-collapse:collapse;width:100%">' +
+    zeilen.map(function (z) {
+      return '<tr><td style="padding:8px 12px 8px 0;border-bottom:1px solid #eee;color:#666;vertical-align:top;white-space:nowrap">' + esc(z[0]) +
+        '</td><td style="padding:8px 0;border-bottom:1px solid #eee;white-space:pre-wrap">' + esc(z[1]) + "</td></tr>";
+    }).join("") +
+    "</table>" +
+    '<p style="margin:20px 0 8px">' + knoepfe.join("") + "</p>" +
+    '<p style="margin:12px 0 0;font-size:13px;color:#888">Eingang ' + esc(eingang) + (a.seite ? " · " + esc(a.seite) : "") + " · " + esc(notionText) + "</p>" +
+    "</div>";
+
+  MailApp.sendEmail({
+    to: EINSTELLUNGEN.empfaenger,
+    subject: betreff,
+    body: textBody,
+    htmlBody: htmlBody,
+    replyTo: a.email,
+    name: EINSTELLUNGEN.absenderName,
+  });
+}
+
+// deutsche Handynummer → internationales Format für wa.me (0170… → 49170…)
+function whatsappNummer(tel) {
+  let n = tel.replace(/[^\d+]/g, "");
+  if (n.indexOf("+") === 0) n = n.slice(1);
+  else if (n.indexOf("00") === 0) n = n.slice(2);
+  else if (n.indexOf("0") === 0) n = "49" + n.slice(1);
+  return n.length >= 8 ? n : "";
+}
+
+/* ---------- Hilfen ---------- */
+
+function antwort(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function zuViele() {
+  const cache = CacheService.getScriptCache();
+  const key = "anzahl-" + Utilities.formatDate(new Date(), EINSTELLUNGEN.zeitzone, "yyyyMMddHH");
+  const n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 3600);
+  return n > EINSTELLUNGEN.maxProStunde;
+}
+
+function text(wert, max) {
+  return String(wert == null ? "" : wert).replace(/\r\n?/g, "\n").trim().slice(0, max);
+}
+
+function zeile(wert, max) {
+  return text(wert, max).replace(/\s+/g, " ");
+}
+
+// Platzhalter der Website ("keine Angabe") als leer behandeln
+function leer(wert) {
+  return /^(keine angabe|keine)$/i.test(wert) ? "" : wert;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}

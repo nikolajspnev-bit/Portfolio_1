@@ -37,12 +37,15 @@ window.SITE_CONFIG = {
   },
 
   kontakt: {
-    // An diese Adresse gehen die Anfragen aus dem Kontaktformular.
+    // Deine E-Mail-Adresse (für den Ausweg "Per E-Mail senden", falls das Senden mal nicht klappt).
     email: "nikolajtry.media@gmail.com",
 
-    // Dienst, der das Formular per E-Mail an dich weiterleitet (FormSubmit, kostenlos, ohne Anmeldung).
-    // WICHTIG: Beim allerersten Absenden schickt FormSubmit dir eine E-Mail mit "Activate Form" –
-    // einmal draufklicken, danach kommen alle Anfragen automatisch bei dir an.
+    // Wohin die Anfragen aus dem Anfrage-Assistenten gehen:
+    //   - Google Apps Script in deinem Business-Google-Konto: Mail von deinem eigenen Gmail (kein Spam),
+    //     Eintrag in Notion und in der Google-Tabelle "TRy.media Anfragen".
+    //     Einrichtung: tools/google-anfragen/ANLEITUNG.md, dann hier die Web-App-Adresse eintragen
+    //     (sieht so aus: "https://script.google.com/macros/s/AKfy…/exec").
+    //   - Zurück zu FormSubmit: "https://formsubmit.co/ajax/nikolajtry.media@gmail.com" eintragen.
     formEndpoint: "https://formsubmit.co/ajax/nikolajtry.media@gmail.com",
   },
 };

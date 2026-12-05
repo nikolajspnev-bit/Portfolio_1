@@ -199,17 +199,18 @@ Links wie `index.html?art=automotive&paket=Classic` öffnen ihn direkt mit diese
 „Leistungen“ und die Auswahl im Assistenten. Ein Foto für eine Kachel trägst du dort mit `bild:` ein,
 ohne Foto zeigt die Kachel ein Symbol. Extras mit `waehlbar: true` kann man im Assistenten antippen.
 
-Die Anfragen kommen als E-Mail bei dir an – über den kostenlosen Dienst **FormSubmit** (ohne Anmeldung),
-mit Kategorie, Paket, Extras, Termin, Ort und Nachricht getrennt aufgelistet.
+**Wohin die Anfragen gehen** steht in `js/config.js` unter `kontakt.formEndpoint`:
 
-**Einmalig aktivieren:**
-1. Seite online öffnen und selbst eine Test-Anfrage über den Assistenten abschicken.
-2. Du bekommst eine E-Mail von FormSubmit an `nikolajtry.media@gmail.com` → auf **„Activate Form“** klicken.
-3. Fertig – ab jetzt landen alle Anfragen direkt in deinem Postfach (Antworten gehen an die E-Mail des Kunden).
+- **Google Apps Script** in deinem Business-Google-Konto (empfohlen, Code und Anleitung in
+  `tools/google-anfragen/`): Mail von deinem eigenen Gmail (landet nicht im Spam), Eintrag in Notion
+  („TRy-Media – Anfragen“, Status „Neu“) und eine Zeile in der Google-Tabelle „TRy.media Anfragen“.
+  Einrichten: `tools/google-anfragen/ANLEITUNG.md`, danach die Web-App-URL bei `formEndpoint` eintragen.
+- **FormSubmit** (`https://formsubmit.co/ajax/nikolajtry.media@gmail.com`) als Ausweichlösung.
+  Beim ersten Absenden kommt eine Mail mit „Activate Form“, die einmal bestätigt werden muss.
+  Nachteil: Gmail sortiert diese Mails gern in den Spam.
 
-Solange das Formular nicht aktiviert ist (oder falls FormSubmit mal nicht erreichbar ist), bietet der Assistent
-automatisch an, die Anfrage per E-Mail zu schicken – mit allen Angaben schon ausgefüllt.
-Die Empfänger-Adresse steht in `js/config.js` unter `kontakt`.
+Klappt das Senden nicht, bietet der Assistent automatisch an, die Anfrage per E-Mail zu schicken,
+mit allen Angaben schon ausgefüllt (Adresse: `kontakt.email` in `js/config.js`).
 
 ## Änderungen sofort sichtbar machen (Browser-Cache)
 

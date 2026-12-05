@@ -9,7 +9,11 @@
  *   5. Wie erreiche ich dich? (Name, E-Mail, …) → Anfrage senden
  *
  * Kategorien, Pakete und Extras kommen aus js/leistungen-daten.js.
- * Die Anfrage geht über FormSubmit (js/config.js → kontakt.formEndpoint) als E-Mail an dich.
+ * Die Anfrage geht an die Adresse in js/config.js → kontakt.formEndpoint:
+ *   - Google Apps Script in deinem Google-Konto (tools/google-anfragen/): Mail von deinem Gmail,
+ *     Eintrag in Notion und in einer Google-Tabelle
+ *   - oder FormSubmit (formsubmit.co) als Ausweichlösung
+ * Klappt das Senden nicht, bietet der Assistent die Anfrage per E-Mail (mailto) an.
  *
  * Öffnen:
  *   - jedes Element mit data-anfrage, optional mit
@@ -616,6 +620,12 @@
     mailFields(v).forEach(function (row) {
       if (row[0] !== "E-Mail") payload[row[0]] = row[1];
     });
+    // Google Apps Script: als text/plain senden (sonst blockt der Browser die Anfrage), dazu Kategorie und Seite
+    var isGoogle = /^https:\/\/script\.google\.com\//.test(endpoint);
+    if (isGoogle) {
+      payload._kategorie = state.kategorie || "";
+      payload._seite = location.pathname.replace(/^.*\//, "") || "index.html";
+    }
     var label = submit.querySelector("[data-label]");
     submit.disabled = true;
     label.textContent = "Wird gesendet …";
@@ -624,10 +634,10 @@
     var controller = "AbortController" in window ? new AbortController() : null;
     var timeout = setTimeout(function () {
       if (controller) controller.abort();
-    }, 15000);
+    }, isGoogle ? 30000 : 15000);
     fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: isGoogle ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
       signal: controller ? controller.signal : undefined,
     })
