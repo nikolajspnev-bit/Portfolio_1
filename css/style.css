@@ -2974,8 +2974,31 @@ fieldset.field {
 
 /* Handy: vier Menüpunkte passen nicht nebeneinander, "Start" übernimmt das Logo */
 @media (max-width: 480px) {
-  .nav .nav-start {
-    display: none;
+  /* Kontakt als Brief-Symbol, damit Start, Portfolio und Leistungen nebeneinander passen */
+  .nav .nav-kontakt {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--on-orange);
+  }
+  .nav .nav-kontakt .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .nav .nav-kontakt .nav-icon {
+    display: block;
+  }
+  .nav a:not(.nav-kontakt) {
+    padding: 8px 9px;
+    font-size: 0.9rem;
   }
   .offer-tab {
     min-height: 40px;
@@ -2984,9 +3007,9 @@ fieldset.field {
   }
 }
 @media (max-width: 380px) {
-  .nav a {
-    padding: 8px 8px;
-    font-size: 0.88rem;
+  .nav a:not(.nav-kontakt) {
+    padding: 8px 6px;
+    font-size: 0.85rem;
   }
   .stage h1 {
     font-size: 2rem;
@@ -3053,4 +3076,16 @@ fieldset.field.paket-box {
 .paket-box .chip span {
   min-height: 40px;
   background: var(--surface);
+}
+
+/* Kontakt-Symbol im Menü nur am Handy (siehe max-width: 480px) */
+.nav-icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 480px) {
+  .page-stage .nav .nav-kontakt {
+    color: var(--on-orange);
+  }
 }
