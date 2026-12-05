@@ -17,6 +17,7 @@ läuft kostenlos auf **GitHub Pages**. Funktioniert auf Desktop und Handy.
 | `js/config.js` | Instagram- und YouTube-Einstellungen |
 | `videos/` | Ordner für eigene Videodateien (MP4) |
 | `index.html` | Texte der Startseite (Über mich, Leistungen, Kontakt) |
+| `leistungen.html` | Seite „Leistungen“: Kategorien zum Antippen mit allen Paketen und Extras (Texte direkt dort ändern; ein Paket mit `is-hot` ist orange als „Beliebt“ hervorgehoben) |
 | `images/about.jpg` | Dein Portrait für "Über mich" |
 | `images/logo.webp`, `logo-full.webp`, `logo-icon.webp` | Logo im Menü (ohne „FOTO / VIDEO“), im Footer (komplett) und als „TRy“-Zeichen auf dem Handy; Browser-Tab-Symbol: `try-favicon-32.png`, `try-favicon-192.png`, `try-apple-touch-icon.png` (bei einem neuen Logo neue Dateinamen wählen, sonst zeigen Handys lange das alte Symbol) |
 | `css/style.css` | Design – ganz oben bei `:root` kannst du z. B. das Orange (`--orange`) ändern |
