@@ -183,47 +183,39 @@ Wichtig: Der zeitgesteuerte Ablauf läuft nur, wenn `main` der Standard-Branch d
 (Settings → General → Default branch). GitHub pausiert solche Abläufe außerdem, wenn im Repo
 60 Tage lang nichts passiert; dann kommt eine E-Mail, und ein Klick auf „Enable workflow“ reicht.*
 
-## 4. Kontaktformular
+## 4. Anfrage-Assistent (statt Kontaktformular)
 
-Im Bereich **Kontakt** auf der Startseite gibt es ein Formular: Name, E-Mail, Telefon
-(optional), Art des Shootings/Drehs (Portraits, Events → Geburtstag/Hochzeit/Feier, Produktbilder,
-Unternehmensbilder, Auto-Shooting, Social Media Content, Sonstiges → kurzes Pflichtfeld „Worum geht's?“), Foto/Video, „Auch analoge Fotos (auf Film)“,
-Wunschtermin, Ort und Nachricht.
-Die Anfragen kommen als E-Mail bei dir an – über den kostenlosen Dienst **FormSubmit** (ohne Anmeldung).
+Anfragen laufen über einen **Assistenten in 5 kurzen Schritten** (`js/anfrage.js`):
+1. Was planst du? (Kacheln, eine pro Kategorie), 2. Welches Paket? (oder „Weiß ich noch nicht“),
+3. Extras, 4. Wann und wo? (optional), 5. Name, E-Mail, Telefon, Nachricht → „Anfrage senden“.
+Bei „Sonstiges“ fällt der Paket-Schritt weg.
+
+Er öffnet sich über den orangen Menü-Button **„Anfragen“** (am Handy der Brief-Knopf), über die Kacheln
+unten auf der Startseite, über „Paket anfragen“ auf der Seite Leistungen (dann sind Kategorie und Paket
+schon gewählt) und über „Anfrage stellen“ im Portfolio (passende Kategorie zum Projekt).
+Links wie `index.html?art=automotive&paket=Classic` öffnen ihn direkt mit dieser Auswahl.
+
+**Kategorien, Pakete und Extras** stehen in **`js/leistungen-daten.js`**. Daraus entstehen die Seite
+„Leistungen“ und die Auswahl im Assistenten. Ein Foto für eine Kachel trägst du dort mit `bild:` ein,
+ohne Foto zeigt die Kachel ein Symbol. Extras mit `waehlbar: true` kann man im Assistenten antippen.
+
+Die Anfragen kommen als E-Mail bei dir an – über den kostenlosen Dienst **FormSubmit** (ohne Anmeldung),
+mit Kategorie, Paket, Extras, Termin, Ort und Nachricht getrennt aufgelistet.
 
 **Einmalig aktivieren:**
-1. Seite online öffnen und selbst eine Test-Anfrage über das Formular abschicken.
+1. Seite online öffnen und selbst eine Test-Anfrage über den Assistenten abschicken.
 2. Du bekommst eine E-Mail von FormSubmit an `nikolajtry.media@gmail.com` → auf **„Activate Form“** klicken.
 3. Fertig – ab jetzt landen alle Anfragen direkt in deinem Postfach (Antworten gehen an die E-Mail des Kunden).
 
-Solange das Formular nicht aktiviert ist (oder falls FormSubmit mal nicht erreichbar ist), bietet die Seite
+Solange das Formular nicht aktiviert ist (oder falls FormSubmit mal nicht erreichbar ist), bietet der Assistent
 automatisch an, die Anfrage per E-Mail zu schicken – mit allen Angaben schon ausgefüllt.
-
-- Die Empfänger-Adresse steht in `js/config.js` unter `kontakt`.
-- Die Auswahl-Möglichkeiten („Reiter“) änderst du in `index.html` im Bereich `KONTAKT`.
-- Aus einem Projekt im Portfolio heraus ist die passende Art schon vorausgewählt
-  (z. B. `index.html?art=event#kontakt`).
-
-## 5. Online stellen mit GitHub Pages
-
-1. Auf GitHub im Repository auf **Settings → Pages** gehen.
-2. Bei *Source* „Deploy from a branch“ wählen, Branch **main** und Ordner **/ (root)** → *Save*.
-3. Nach 1–2 Minuten ist die Seite erreichbar unter
-   `https://nikolajspnev-bit.github.io/Portfolio_1/`.
-
-Eine eigene Domain (z. B. `nikolajtry.media`) kannst du dort später unter *Custom domain* eintragen.
-
-## 6. Vor dem Veröffentlichen: Impressum
-
-Als Freelancer brauchst du in Deutschland ein Impressum. Fülle in `impressum.html` alle Angaben in
-`[eckigen Klammern]` aus und ersetze den Datenschutz-Teil durch eine vollständige Datenschutzerklärung
-(z. B. mit dem Generator von e-recht24.de oder datenschutz-generator.de).
+Die Empfänger-Adresse steht in `js/config.js` unter `kontakt`.
 
 ## Änderungen sofort sichtbar machen (Browser-Cache)
 
 Browser speichern CSS- und JavaScript-Dateien bis zu 10 Minuten zwischen. Damit nach einer Änderung
 an `css/` oder `js/` alle sofort die neue Version bekommen, hängen die Seiten eine Versionsnummer an
-(`js/kontakt.js?v=…`). Nach eigenen Änderungen an diesen Dateien einfach einmal ausführen:
+(`js/anfrage.js?v=…`). Nach eigenen Änderungen an diesen Dateien einfach einmal ausführen:
 
 ```bash
 python3 tools/version.py

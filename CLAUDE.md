@@ -27,8 +27,12 @@ Antworten an Nikolaj auf Deutsch.
 **Entwurf 3 ist seit 5.12.2026 live.** Die Seite davor (mit Collage) liegt als Backup im Branch
 `backup-alte-version`; die drei Entwürfe als Branches `entwurf-1` bis `entwurf-3`.
 - Seit 5.12.2026 gibt es `leistungen.html` (Menüpunkt „Leistungen“): Kategorien zum Antippen, nur deren Pakete
-  erscheinen (js/leistungen.js), „Paket anfragen“ füllt das Formular vor (`?art=…&paket=…`, js/kontakt.js),
-  am Handy läuft ein Anfrage-Button mit. Keine Preise. Stand davor als Backup im Branch `backup-vor-leistungen`.
+  erscheinen (js/leistungen.js). Keine Preise. Stand davor als Backup im Branch `backup-vor-leistungen`.
+- Pakete, Kategorien und Extras stehen in `js/leistungen-daten.js` (eine Quelle für Leistungen-Seite und Anfrage).
+- Seit 5.12.2026 statt Kontaktformular der **Anfrage-Assistent** (`js/anfrage.js`, 5 Schritte im Fenster):
+  Menü-Button „Anfragen“ (Handy: Brief-Knopf), Kacheln unten auf der Startseite, „Paket anfragen“ auf der
+  Leistungen-Seite (`data-anfrage…`-Attribute), Links mit `?art=…&paket=…`. Stand davor im Branch
+  `backup-vor-anfrage-assistent`. Am Handy zeigt das Menü Start, Portfolio, Leistungen und den Brief-Knopf.
 - `entwurf-1`: ruhig im Apple-Stil (Inter, Vollbild-Foto, „Ausgewählte Arbeiten“). Feedback: zu langweilig.
 - `entwurf-2`: Poster-Stil (Filmstreifen, oranges Laufband, Projekt-Mosaik, Leistungen in Riesenschrift,
   oranger Kontakt). Feedback: zu viel; Streifen und Riesenschrift gefallen nicht.
