@@ -61,6 +61,10 @@ Unten in der Mail steht dann „Notion: nicht eingetragen“.
 
 ## Gut zu wissen
 
+- **Kopie ans private Gmail:** Gmail leitet Mails, die man sich selbst schickt, nicht weiter. Deshalb schickt das Skript
+  eine unsichtbare Kopie (BCC) direkt an nikolajspnev@gmail.com (Einstellung `kopieAn` oben im Code).
+- **Nummer in Notion:** Die Spalte „Nr“ ist eine normale Zahl. Das Skript nimmt die höchste Nummer und zählt 1 dazu,
+  so gibt es keine Lücken. Löschst du den neuesten Eintrag, wird seine Nummer wieder frei.
 - **Code geändert?** Bereitstellen, „Bereitstellungen verwalten“, Stift, Version **„Neue Version“**, Bereitstellen.
   Die URL bleibt dabei gleich.
 - **Zurück zu FormSubmit:** in `js/config.js` bei `formEndpoint` wieder

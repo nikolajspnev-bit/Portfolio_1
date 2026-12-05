@@ -37,6 +37,8 @@ Antworten an Nikolaj auf Deutsch.
   Mail von seinem Gmail, Eintrag in Notion „TRy-Media – Anfragen“, Zeile in Google-Tabelle „TRy.media Anfragen“.
   Code und Anleitung in `tools/google-anfragen/`, Web-App-URL in `js/config.js` (`kontakt.formEndpoint`).
   Code.gs geändert → Nikolaj muss es im Editor einfügen und als neue Version bereitstellen.
+  Mail geht an das Business-Konto plus BCC an nikolajspnev@gmail.com (Selbst-Mails leitet Gmail nicht weiter).
+  Notion-Spalte „Nr“ ist eine Zahl (höchste Nr + 1, vergibt das Skript); Notions eigene ID-Spalte zählt mit Lücken.
   Zurück zu FormSubmit: URL in config.js tauschen; Stand davor im Branch `backup-vor-google-anfragen`.
 - `entwurf-1`: ruhig im Apple-Stil (Inter, Vollbild-Foto, „Ausgewählte Arbeiten“). Feedback: zu langweilig.
 - `entwurf-2`: Poster-Stil (Filmstreifen, oranges Laufband, Projekt-Mosaik, Leistungen in Riesenschrift,

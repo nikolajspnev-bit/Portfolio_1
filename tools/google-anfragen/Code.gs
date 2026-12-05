@@ -12,6 +12,7 @@
 
 const EINSTELLUNGEN = {
   empfaenger: "nikolajtry.media@gmail.com", // an diese Adresse geht die Benachrichtigung
+  kopieAn: "nikolajspnev@gmail.com", // unsichtbare Kopie (BCC) ans private Gmail; leer lassen = keine Kopie
   absenderName: "TRy.media Website", // so heißt der Absender in deinem Posteingang
   tabelleName: "TRy.media Anfragen",
   notionDatenbank: "895a2c65-639c-468d-9c06-f86d4fc4bec5", // "TRy-Media – Anfragen"
@@ -111,11 +112,12 @@ function verarbeite(daten) {
   if (zuViele()) return { ok: false, message: "Gerade zu viele Anfragen" };
 
   const jetzt = new Date();
-  const ergebnis = { ok: false, notion: "", tabelle: "", mail: false, fehler: [] };
+  const ergebnis = { ok: false, notion: "", nr: 0, tabelle: "", mail: false, fehler: [] };
 
   try {
     const notion = inNotion(a, jetzt);
     ergebnis.notion = notion.url;
+    ergebnis.nr = notion.nr || 0;
     if (notion.fehler) ergebnis.fehler.push("Notion " + notion.fehler);
   } catch (err) {
     ergebnis.fehler.push("Notion " + err);
@@ -161,24 +163,56 @@ function inNotion(a, jetzt) {
 
   // zwei Wege, je nach Notion-Version; der zweite nur, falls der erste nicht klappt
   const versuche = [
-    { version: "2022-06-28", parent: { database_id: EINSTELLUNGEN.notionDatenbank } },
-    { version: "2025-09-03", parent: { type: "data_source_id", data_source_id: EINSTELLUNGEN.notionDatenquelle } },
+    {
+      version: "2022-06-28",
+      parent: { database_id: EINSTELLUNGEN.notionDatenbank },
+      suche: "https://api.notion.com/v1/databases/" + EINSTELLUNGEN.notionDatenbank + "/query",
+    },
+    {
+      version: "2025-09-03",
+      parent: { type: "data_source_id", data_source_id: EINSTELLUNGEN.notionDatenquelle },
+      suche: "https://api.notion.com/v1/data_sources/" + EINSTELLUNGEN.notionDatenquelle + "/query",
+    },
   ];
   let fehler = "";
   for (let i = 0; i < versuche.length; i++) {
+    const headers = { Authorization: "Bearer " + token, "Notion-Version": versuche[i].version };
+    // laufende Nummer: höchste "Nr" in der Datenbank + 1 (ohne Lücken, anders als Notions eigene ID)
+    const nr = naechsteNummer(versuche[i].suche, headers);
+    if (nr) properties.Nr = { number: nr };
+    else delete properties.Nr;
     const res = UrlFetchApp.fetch("https://api.notion.com/v1/pages", {
       method: "post",
       contentType: "application/json",
       muteHttpExceptions: true,
-      headers: { Authorization: "Bearer " + token, "Notion-Version": versuche[i].version },
+      headers: headers,
       payload: JSON.stringify({ parent: versuche[i].parent, properties: properties }),
     });
     const code = res.getResponseCode();
-    if (code >= 200 && code < 300) return { url: JSON.parse(res.getContentText()).url || "", fehler: "" };
+    if (code >= 200 && code < 300) return { url: JSON.parse(res.getContentText()).url || "", nr: nr || 0, fehler: "" };
     fehler = code + " " + res.getContentText().slice(0, 300);
     if (code === 401 || code === 429) break; // falscher Schlüssel oder zu viele Anfragen: zweiter Weg hilft nicht
   }
-  return { url: "", fehler: fehler };
+  return { url: "", nr: 0, fehler: fehler };
+}
+
+// höchste vergebene Nummer suchen; 0, falls die Suche nicht klappt (dann bleibt "Nr" leer)
+function naechsteNummer(url, headers) {
+  const res = UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    muteHttpExceptions: true,
+    headers: headers,
+    payload: JSON.stringify({
+      filter: { property: "Nr", number: { is_not_empty: true } },
+      sorts: [{ property: "Nr", direction: "descending" }],
+      page_size: 1,
+    }),
+  });
+  if (res.getResponseCode() !== 200) return 0;
+  const seiten = JSON.parse(res.getContentText()).results || [];
+  const nr = seiten.length && seiten[0].properties && seiten[0].properties.Nr ? Number(seiten[0].properties.Nr.number) || 0 : 0;
+  return nr + 1;
 }
 
 function zusammenfassung(a) {
@@ -254,7 +288,7 @@ function sendeMail(a, jetzt, ergebnis) {
     ["Nachricht", a.nachricht || "keine Angabe"],
   ];
   const eingang = Utilities.formatDate(jetzt, EINSTELLUNGEN.zeitzone, "dd.MM.yyyy 'um' HH:mm");
-  const notionText = ergebnis.notion ? "In Notion eingetragen" : "Notion: nicht eingetragen";
+  const notionText = ergebnis.notion ? "In Notion eingetragen" + (ergebnis.nr ? " (Nr. " + ergebnis.nr + ")" : "") : "Notion: nicht eingetragen";
   const betreff = a.betreff || "Neue Anfrage von " + a.name;
 
   const textBody =
@@ -289,14 +323,18 @@ function sendeMail(a, jetzt, ergebnis) {
     '<p style="margin:12px 0 0;font-size:13px;color:#888">Eingang ' + esc(eingang) + (a.seite ? " · " + esc(a.seite) : "") + " · " + esc(notionText) + "</p>" +
     "</div>";
 
-  MailApp.sendEmail({
+  const mail = {
     to: EINSTELLUNGEN.empfaenger,
     subject: betreff,
     body: textBody,
     htmlBody: htmlBody,
     replyTo: a.email,
     name: EINSTELLUNGEN.absenderName,
-  });
+  };
+  // Gmail leitet Mails, die man sich selbst schickt, nicht weiter. Deshalb die Kopie direkt ans private Postfach.
+  // BCC, damit die private Adresse beim Antworten nie beim Kunden auftaucht.
+  if (EINSTELLUNGEN.kopieAn) mail.bcc = EINSTELLUNGEN.kopieAn;
+  MailApp.sendEmail(mail);
 }
 
 // deutsche Handynummer → internationales Format für wa.me (0170… → 49170…)
