@@ -20,8 +20,13 @@ Antworten an Nikolaj auf Deutsch.
 - Nach jeder Änderung an CSS/JS `python3 tools/version.py` ausführen (Cache-Versionen in den HTML-Dateien).
 - Vor dem Push im Browser testen (Handy- und Desktop-Breite).
 - Fuji-Rezepte stammen meist von Fuji X Weekly oder filmsimrecipes.com.
-- YouTube-Bereich liest `data/youtube.json`. Die Datei schreibt der GitHub-Workflow
+- YouTube-Bereich liest `data/youtube.json` und `images/youtube/`. Beides schreibt der GitHub-Workflow
   `.github/workflows/youtube-feed.yml` (alle 4 Stunden); nicht von Hand bearbeiten.
+- Instagram-Bereich liest `data/instagram.json` und `images/instagram/`. Beides schreibt der GitHub-Workflow
+  `.github/workflows/instagram-feed.yml` (alle 3 Stunden, Quelle Behold-Feed aus js/config.js); nicht von Hand bearbeiten.
+- Datenschutz: Besucher sollen beim Seitenaufruf nichts von fremden Diensten laden (kein Behold, kein i.ytimg.com,
+  kein rss2json). Kommt ein YouTube-Video ins Portfolio, ein eigenes Cover (`cover:`) mitgeben, sonst lädt media.js
+  das Vorschaubild von i.ytimg.com. Datenschutzerklärung steht in impressum.html#datenschutz.
 
 ## Design (Stand Dezember 2026)
 **Entwurf 3 ist seit 5.12.2026 live.** Die Seite davor (mit Collage) liegt als Backup im Branch

@@ -149,8 +149,14 @@ und sich automatisch aktualisiert:
 Fertig – ab dann zeigt die Startseite deinen **neuesten Post** (mit Datum und Text) plus die davor.
 Das Layout passt sich an die Anzahl an: bei 2–3 Posts stehen alle gleich groß im Hochformat nebeneinander,
 ab 5 Posts gibt es einen großen und 4 kleine daneben. Mit `postCount: 3` in `js/config.js` bleibt es
-immer bei drei gleich großen Posts. Neue Posts erscheinen automatisch (je nach Behold-Tarif mit etwas Verzögerung). Ein Klick öffnet den Post direkt auf Instagram. Solange keine Feed-URL eingetragen ist,
+immer bei drei gleich großen Posts. Neue Posts erscheinen automatisch (je nach Behold-Tarif mit etwas Verzögerung). Ein Klick öffnet den Post direkt auf Instagram. Solange keine Beiträge da sind,
 erscheint stattdessen eine „Folge mir auf Instagram“-Karte.
+
+*Technik (Datenschutz): Ein automatischer Ablauf auf GitHub (`.github/workflows/instagram-feed.yml`,
+Skript `tools/instagram_feed.py`) holt alle 3 Stunden den Behold-Feed und speichert die Beiträge in
+`data/instagram.json` und die Bilder in `images/instagram/`. Die Startseite liest nur diese Dateien,
+Besucher laden also nichts von Behold oder Instagram. Sofort aktualisieren: auf GitHub unter
+**Actions → Instagram-Feed → Run workflow**.*
 
 Prüfe außerdem in `js/config.js`, ob `username` dein richtiger Instagram-Name ist.
 
@@ -175,12 +181,13 @@ Aktuell eingestellt: **nur das neueste Video, ohne Shorts** (`videoCount: 1`, `s
 Mit z. B. `videoCount: 4` erscheinen zusätzlich die 3 Videos davor, mit `shorts: true` auch Shorts.
 Solange keine Kanal-ID eingetragen ist, erscheint eine „Abonniere meinen YouTube-Kanal“-Karte.
 
-*Technik: Ein automatischer Ablauf auf GitHub (`.github/workflows/youtube-feed.yml`) holt alle 4 Stunden
-den öffentlichen RSS-Feed deines Kanals und speichert die Videos in `data/youtube.json`. Die Startseite
-liest diese Datei; nur falls sie fehlt, fragt sie ersatzweise den Dienst rss2json.com.
+*Technik (Datenschutz): Ein automatischer Ablauf auf GitHub (`.github/workflows/youtube-feed.yml`) holt alle 4 Stunden
+den öffentlichen RSS-Feed deines Kanals und speichert die Videos in `data/youtube.json` und die Vorschaubilder
+in `images/youtube/`. Die Startseite liest nur diese Dateien, Besucher laden also nichts von YouTube,
+bevor sie ein Video anklicken.
 Sofort aktualisieren: auf GitHub unter **Actions → YouTube-Feed → Run workflow**.
-Wichtig: Der zeitgesteuerte Ablauf läuft nur, wenn `main` der Standard-Branch des Repos ist
-(Settings → General → Default branch). GitHub pausiert solche Abläufe außerdem, wenn im Repo
+Wichtig: Die zeitgesteuerten Abläufe (YouTube und Instagram) laufen nur, wenn `main` der Standard-Branch
+des Repos ist (Settings → General → Default branch). GitHub pausiert solche Abläufe außerdem, wenn im Repo
 60 Tage lang nichts passiert; dann kommt eine E-Mail, und ein Klick auf „Enable workflow“ reicht.*
 
 ## 4. Anfrage-Assistent (statt Kontaktformular)

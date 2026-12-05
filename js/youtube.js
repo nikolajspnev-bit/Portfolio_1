@@ -4,8 +4,9 @@
  * Einstellungen in js/config.js (youtube.channelId).
  *
  * Technik: Ein automatischer Ablauf auf GitHub (.github/workflows/youtube-feed.yml) holt alle
- * 4 Stunden den RSS-Feed des Kanals und speichert die Videos in data/youtube.json.
- * Diese Datei wird hier gelesen. Nur falls sie fehlt, wird ersatzweise rss2json.com gefragt.
+ * 4 Stunden den RSS-Feed des Kanals und speichert die Videos in data/youtube.json und die
+ * Vorschaubilder in images/youtube/. Hier werden nur diese Dateien gelesen: Besucher laden
+ * nichts von YouTube, bevor sie ein Video anklicken (Datenschutz).
  */
 (function () {
   "use strict";
@@ -59,17 +60,6 @@
     );
   }
 
-  function videoIdOf(item) {
-    var m = String(item.guid || "").match(/yt:video:([\w-]{11})/) || String(item.link || "").match(/(?:v=|\/shorts\/|youtu\.be\/)([\w-]{11})/);
-    return m ? m[1] : "";
-  }
-
-  function parseDate(text) {
-    // rss2json liefert "2026-09-24 18:30:00" (UTC)
-    var d = new Date(String(text || "").replace(" ", "T") + (/Z|[+-]\d\d:?\d\d$/.test(text) ? "" : "Z"));
-    return isNaN(d) ? null : d;
-  }
-
   // Format der eigenen Datei data/youtube.json
   function fromOwnFile(data) {
     return ((data && data.videos) || []).map(function (video) {
@@ -80,21 +70,7 @@
         url: video.url || "https://www.youtube.com/watch?v=" + video.id,
         date: date && !isNaN(date) ? date : null,
         isShort: !!video.isShort,
-      };
-    });
-  }
-
-  // Format von rss2json.com (Ersatz)
-  function fromRss2json(data) {
-    return ((data && data.items) || []).map(function (item) {
-      var id = videoIdOf(item);
-      var isShort = /\/shorts\//.test(item.link || "");
-      return {
-        id: id,
-        title: item.title || "",
-        url: isShort ? "https://www.youtube.com/shorts/" + id : "https://www.youtube.com/watch?v=" + id,
-        date: parseDate(item.pubDate),
-        isShort: isShort,
+        thumb: /^images\/youtube\/[\w-]+\.jpg$/.test(video.thumb || "") ? video.thumb : "",
       };
     });
   }
@@ -110,24 +86,10 @@
       });
   }
 
-  // Großes Vorschaubild; falls es das bei einem Video nicht gibt, das normale nehmen
-  function thumb(id, big) {
-    var img = el("img", {
-      src: "https://i.ytimg.com/vi/" + id + (big ? "/maxresdefault.jpg" : "/hqdefault.jpg"),
-      alt: "",
-      loading: big ? "eager" : "lazy",
-      decoding: "async",
-    });
-    if (big) {
-      var fallback = function () {
-        if (img.src.indexOf("maxresdefault") !== -1) img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
-      };
-      img.addEventListener("error", fallback);
-      img.addEventListener("load", function () {
-        if (img.naturalWidth <= 120) fallback(); // YouTube liefert sonst ein graues Platzhalterbild
-      });
-    }
-    return img;
+  // Vorschaubild von dieser Website (images/youtube/…); fehlt es, bleibt die dunkle Fläche
+  function thumb(video, big) {
+    if (!video.thumb) return null;
+    return el("img", { src: video.thumb, alt: "", loading: big ? "eager" : "lazy", decoding: "async" });
   }
 
   function dateText(video) {
@@ -140,7 +102,7 @@
 
     var latestLink = el("a", { class: "yt-latest", href: latest.url, target: "_blank", rel: "noopener" }, [
       el("span", { class: "yt-thumb" }, [
-        thumb(latest.id, true),
+        thumb(latest, true),
         el("span", { class: "insta-badge", text: latest.isShort ? "Neuester Short" : "Neuestes Video" }),
         el("span", { class: "video-play", html: ICONS.play }),
       ]),
@@ -159,7 +121,7 @@
         list.appendChild(
           el("li", {}, [
             el("a", { class: "yt-item", href: video.url, target: "_blank", rel: "noopener" }, [
-              el("span", { class: "yt-thumb" }, [thumb(video.id, false), el("span", { class: "yt-mini-play", html: ICONS.play })]),
+              el("span", { class: "yt-thumb" }, [thumb(video, false), el("span", { class: "yt-mini-play", html: ICONS.play })]),
               el("span", { class: "yt-item-text" }, [
                 el("span", { class: "yt-item-title", text: video.title }),
                 video.date ? el("time", { datetime: video.date.toISOString(), text: dateText(video) }) : null,
@@ -178,9 +140,6 @@
     renderFallback();
     return;
   }
-
-  var feedUrl = "https://www.youtube.com/feeds/videos.xml?channel_id=" + channelId;
-  var apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feedUrl);
 
   function getJson(url, ms) {
     var controller = "AbortController" in window ? new AbortController() : null;
@@ -202,15 +161,9 @@
     return videos;
   }
 
-  getJson("data/youtube.json", 6000)
+  getJson("data/youtube.json", 8000)
     .then(function (data) {
       return needVideos(prepare(fromOwnFile(data)));
-    })
-    .catch(function () {
-      return getJson(apiUrl, 8000).then(function (data) {
-        if (data && data.status && data.status !== "ok") throw new Error(data.message || "Feed-Fehler");
-        return needVideos(prepare(fromRss2json(data)));
-      });
     })
     .then(render)
     .catch(function (error) {

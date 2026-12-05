@@ -207,21 +207,22 @@
     );
   }
 
-  // Unterstützt das aktuelle Behold-Format ({ posts: [...] }) und das ältere (nur ein Array).
+  // Beiträge aus data/instagram.json. Die Datei und die Bilder in images/instagram/ legt ein
+  // automatischer Ablauf auf GitHub an (.github/workflows/instagram-feed.yml, Quelle: Behold-Feed).
+  // So lädt der Browser nichts von Instagram oder Behold, bevor man einen Beitrag anklickt.
+  var LOCAL_IMAGE = /^images\/instagram\/[\w-]+\.(jpg|webp|png|avif)$/;
   function normalizePosts(data) {
-    var posts = Array.isArray(data) ? data : (data && data.posts) || [];
+    var posts = (data && data.posts) || [];
     return posts
       .map(function (post) {
-        var sizes = post.sizes || {};
-        var isVideo = post.mediaType === "VIDEO";
-        var fallbackImage = isVideo ? post.thumbnailUrl : post.mediaUrl;
+        var date = post.date ? new Date(String(post.date).replace(/([+-]\d\d)(\d\d)$/, "$1:$2")) : null;
         return {
-          url: post.permalink,
-          image: (sizes.large && sizes.large.mediaUrl) || fallbackImage,
-          thumb: (sizes.medium && sizes.medium.mediaUrl) || fallbackImage,
-          caption: (post.prunedCaption || post.caption || "").trim(),
-          date: post.timestamp ? new Date(post.timestamp) : null,
-          type: post.mediaType,
+          url: /^https:\/\/www\.instagram\.com\//.test(post.url || "") ? post.url : "",
+          image: LOCAL_IMAGE.test(post.image || "") ? post.image : "",
+          thumb: LOCAL_IMAGE.test(post.thumb || "") ? post.thumb : post.image,
+          caption: String(post.caption || "").trim(),
+          date: date && !isNaN(date) ? date : null,
+          type: post.type,
         };
       })
       .filter(function (post) {
@@ -299,17 +300,12 @@
     feedBox.replaceChildren(grid);
   }
 
-  if (!insta.feedUrl) {
-    renderFallback();
-    return;
-  }
-
   var controller = "AbortController" in window ? new AbortController() : null;
   var timeout = setTimeout(function () {
     if (controller) controller.abort();
   }, 8000);
 
-  fetch(insta.feedUrl, controller ? { signal: controller.signal } : undefined)
+  fetch("data/instagram.json", controller ? { signal: controller.signal, cache: "no-cache" } : { cache: "no-cache" })
     .then(function (response) {
       if (!response.ok) throw new Error("Feed nicht erreichbar (" + response.status + ")");
       return response.json();

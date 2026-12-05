@@ -11,7 +11,9 @@ window.SITE_CONFIG = {
     // Damit immer automatisch dein NEUESTER Post angezeigt wird, brauchst du
     // einen kostenlosen Feed von https://behold.so (Anleitung in README.md).
     // Trage hier die Feed-URL ein, z. B. "https://feeds.behold.so/AbC123xyz".
-    // Solange das Feld leer ist, zeigt die Seite eine "Folge mir"-Karte an.
+    // GitHub holt damit alle 3 Stunden die Beiträge samt Bildern auf deine Website
+    // (data/instagram.json, images/instagram/). Besucher laden also nichts von Behold oder Instagram.
+    // Solange es keine Beiträge gibt, zeigt die Seite eine "Folge mir"-Karte an.
     feedUrl: "https://feeds.behold.so/OIMKiams07FwohzwyCy0",
 
     // Wie viele Posts höchstens angezeigt werden. Das Layout passt sich an:
