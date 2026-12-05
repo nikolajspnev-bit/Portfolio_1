@@ -7,6 +7,9 @@ liest danach diese Datei – so hängt der YouTube-Bereich nicht mehr von fremde
 
 Die Kanal-ID kommt aus js/config.js (youtube.channelId). Schon bekannte Videos bleiben
 erhalten, damit auch ältere normale Videos noch da sind, wenn danach viele Shorts kommen.
+
+Die Vorschaubilder werden in images/youtube/ gespeichert, damit Besucher sie von dieser
+Website laden und nicht von YouTube (Datenschutz).
 """
 import json
 import pathlib
@@ -19,6 +22,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "js" / "config.js"
 OUT = ROOT / "data" / "youtube.json"
+THUMBS = ROOT / "images" / "youtube"
 KEEP = 20  # so viele Videos höchstens merken
 
 NS = {
@@ -46,6 +50,22 @@ def fetch(url, tries=5):
             last = error
             time.sleep(3 * (attempt + 1))
     raise last
+
+
+def save_thumb(video_id):
+    """Vorschaubild einmal herunterladen (groß, sonst normal). Gibt den Pfad für die Website zurück."""
+    path = THUMBS / (video_id + ".jpg")
+    if not path.exists():
+        for size in ("maxresdefault", "hqdefault"):
+            try:
+                body = fetch(f"https://i.ytimg.com/vi/{video_id}/{size}.jpg", tries=2)
+            except Exception:
+                continue
+            if len(body) > 2000:  # sonst ist es nur YouTubes graues Platzhalterbild
+                THUMBS.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(body)
+                break
+    return path.relative_to(ROOT).as_posix() if path.exists() else ""
 
 
 def parse(xml_bytes):
@@ -79,13 +99,24 @@ def main():
     try:
         fresh = parse(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid))
     except Exception as error:
-        # Seite zeigt dann einfach die zuletzt gespeicherten Videos weiter
+        # Seite zeigt dann einfach die zuletzt gespeicherten Videos weiter (Vorschaubilder trotzdem prüfen)
         print(f"::warning::YouTube-Feed nicht erreichbar: {error}")
-        return
+        fresh = []
     merged = dict(old)
     for video in fresh:
         merged[video["id"]] = video
     videos = sorted(merged.values(), key=lambda v: v.get("published", ""), reverse=True)[:KEEP]
+    for video in videos:
+        video.pop("thumb", None)
+        thumb = save_thumb(video["id"])
+        if thumb:
+            video["thumb"] = thumb
+    # Vorschaubilder von Videos, die nicht mehr in der Liste sind, wegräumen
+    if THUMBS.exists():
+        keep = {video["id"] + ".jpg" for video in videos}
+        for path in THUMBS.iterdir():
+            if path.is_file() and path.name not in keep:
+                path.unlink()
     data = {"channelId": cid, "videos": videos}
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if OUT.exists() and OUT.read_text(encoding="utf-8") == text:

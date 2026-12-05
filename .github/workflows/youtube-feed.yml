@@ -1,5 +1,6 @@
-# Holt alle 4 Stunden die neuesten YouTube-Videos und speichert sie in data/youtube.json.
-# Die Startseite liest diese Datei (siehe js/youtube.js). Manuell starten: Actions → "YouTube-Feed" → Run workflow.
+# Holt alle 4 Stunden die neuesten YouTube-Videos und speichert sie in data/youtube.json,
+# die Vorschaubilder in images/youtube/. Die Startseite liest nur diese Dateien (siehe js/youtube.js).
+# Manuell starten: Actions → "YouTube-Feed" → Run workflow.
 name: YouTube-Feed
 
 on:
@@ -33,13 +34,17 @@ jobs:
 
       - name: Änderungen speichern
         run: |
-          if [ -z "$(git status --porcelain -- data/youtube.json)" ]; then
+          if [ -z "$(git status --porcelain -- data/youtube.json images/youtube)" ]; then
             echo "Keine neuen Videos."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/youtube.json
+          git add -A data/youtube.json images/youtube
           git commit -m "YouTube-Feed aktualisiert"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # falls gleichzeitig etwas anderes hochgeladen wurde: nachziehen und nochmal versuchen
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
