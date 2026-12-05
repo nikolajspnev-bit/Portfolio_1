@@ -2262,6 +2262,18 @@ fieldset.field {
 .legal strong {
   color: var(--text);
 }
+.legal h3 {
+  font-size: 1.15rem;
+  margin-top: 14px;
+}
+.legal ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.2em;
+}
+.legal a {
+  overflow-wrap: anywhere;
+}
 .legal .note {
   padding: 16px 20px;
   border-radius: var(--radius-sm);
