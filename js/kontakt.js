@@ -1,11 +1,17 @@
 /*
- * Kontaktformular auf der Startseite.
+ * Kontaktformular (Startseite und Seite "Leistungen").
  * Die Anfrage wird über FormSubmit (formsubmit.co) als E-Mail an dich geschickt.
  * Einstellungen in js/config.js (kontakt.email / kontakt.formEndpoint).
  *
- * Tipp: Mit einem Link wie  index.html?art=event#kontakt  ist die Art des Shootings
- * schon vorausgewählt (wird z. B. von der Portfolio-Seite genutzt); ?art=analog hakt
- * "Auch analoge Fotos" an.
+ * Die Auswahl "Was für ein Shooting?", "Welches Paket?" und "Extras" kommt aus
+ * js/leistungen-daten.js. Ein neues Paket dort erscheint automatisch auch hier.
+ *
+ * Vorauswahl über den Link, z. B.:
+ *   index.html?art=automotive#kontakt                  Kategorie gewählt
+ *   index.html?art=automotive&paket=Classic#kontakt    Kategorie und Paket gewählt
+ *   index.html?art=analog#kontakt                      Extra "Analoger Kleinbildfilm" angehakt
+ * Auf der Seite "Leistungen" wählen die Buttons "Paket anfragen" direkt hier aus
+ * (Ereignis "anfrage:waehlen", siehe js/leistungen.js).
  */
 (function () {
   "use strict";
@@ -17,22 +23,20 @@
   var toEmail = cfg.email || "nikolajtry.media@gmail.com";
   var endpoint = cfg.formEndpoint || "";
 
-  var body = form.querySelector("[data-form-body]");
-  var status = form.querySelector("[data-form-status]");
-  var submitBtn = form.querySelector("[data-submit]");
-  var submitLabel = form.querySelector("[data-submit-label]");
-  var eventBox = form.querySelector("[data-event-types]");
-  var otherBox = form.querySelector("[data-other-box]");
-  var phoneLink = document.querySelector('a[href^="tel:"]');
+  var data = window.LEISTUNGEN || { kategorien: [], extras: [] };
+  var KATEGORIEN = data.kategorien || [];
+  var EXTRAS = (data.extras || []).filter(function (extra) { return extra.waehlbar; });
+  var OFFEN = "Weiß ich noch nicht";
+  var ANALOG_EXTRA = "Analoger Kleinbildfilm";
+  var onOfferPage = !!document.querySelector("[data-offers]");
 
-  var ART_LABELS = {
-    portrait: "Portraits",
-    event: "Events",
-    produkt: "Produktbilder",
-    unternehmen: "Unternehmensbilder",
-    automotive: "Auto-Shooting",
-    "social-media": "Social Media Content",
-    sonstiges: "Sonstiges",
+  // ältere Links (?art=portrait …) weiter verstehen
+  var ALTE_ARTEN = {
+    portrait: "portraits",
+    event: "events",
+    produkt: "produktbilder",
+    unternehmen: "business",
+    "social-media": "social-video",
   };
 
   var ICONS = {
@@ -40,6 +44,10 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
     mail:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>',
+    send:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    arrow:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   };
 
   function el(tag, attrs, children) {
@@ -55,23 +63,158 @@
     return node;
   }
 
+  function findKategorie(id) {
+    for (var i = 0; i < KATEGORIEN.length; i++) if (KATEGORIEN[i].id === id) return KATEGORIEN[i];
+    return null;
+  }
+
+  /* ---------- Formular aufbauen (auf beiden Seiten gleich) ---------- */
+  if (!form.querySelector("[data-form-body]")) {
+    form.innerHTML = [
+      '<div class="form-body" data-form-body>',
+      '  <div class="field">',
+      '    <label for="cf-name">Name <span class="req" aria-hidden="true">*</span></label>',
+      '    <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required aria-describedby="cf-name-error">',
+      '    <p class="field-error" id="cf-name-error"></p>',
+      "  </div>",
+      '  <div class="form-row">',
+      '    <div class="field">',
+      '      <label for="cf-email">E-Mail <span class="req" aria-hidden="true">*</span></label>',
+      '      <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cf-email-error">',
+      '      <p class="field-error" id="cf-email-error"></p>',
+      "    </div>",
+      '    <div class="field">',
+      '      <label for="cf-telefon">Telefonnummer <span class="optional">(optional)</span></label>',
+      '      <input id="cf-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="+49 …" aria-describedby="cf-telefon-error">',
+      '      <p class="field-error" id="cf-telefon-error"></p>',
+      "    </div>",
+      "  </div>",
+      '  <fieldset class="field chips-field" aria-describedby="cf-art-error">',
+      '    <legend>Was für ein Shooting oder Dreh? <span class="req" aria-hidden="true">*</span></legend>',
+      '    <div class="chips" data-art-chips></div>',
+      '    <p class="field-error" id="cf-art-error"></p>',
+      "  </fieldset>",
+      '  <fieldset class="field chips-field paket-box" data-paket-box hidden>',
+      '    <legend>Welches Paket? <span class="optional">(optional)</span></legend>',
+      '    <div class="chips" data-paket-chips></div>',
+      '    <a class="paket-link" href="leistungen.html" data-paket-link>Pakete vergleichen ' + ICONS.arrow + "</a>",
+      "  </fieldset>",
+      '  <div class="field chips-sub" data-other-box hidden>',
+      '    <label for="cf-sonstiges">Worum geht\'s? <span class="req" aria-hidden="true">*</span></label>',
+      '    <input id="cf-sonstiges" name="sonstiges" type="text" maxlength="80" autocomplete="off" placeholder="z. B. Tiershooting, Musikvideo, Bewerbungsfotos …" aria-describedby="cf-sonstiges-error">',
+      '    <p class="field-error" id="cf-sonstiges-error"></p>',
+      "  </div>",
+      '  <fieldset class="field chips-field" data-extras-box>',
+      '    <legend>Extras dazu? <span class="optional">(optional)</span></legend>',
+      '    <div class="chips" data-extras-chips></div>',
+      "  </fieldset>",
+      '  <div class="form-row">',
+      '    <div class="field">',
+      '      <label for="cf-datum">Wunschtermin <span class="optional">(optional)</span></label>',
+      '      <input id="cf-datum" name="datum" type="date">',
+      "    </div>",
+      '    <div class="field">',
+      '      <label for="cf-ort">Ort <span class="optional">(optional)</span></label>',
+      '      <input id="cf-ort" name="ort" type="text" autocomplete="address-level2" placeholder="z. B. Konstanz">',
+      "    </div>",
+      "  </div>",
+      '  <div class="field">',
+      '    <label for="cf-nachricht">Deine Nachricht <span class="optional">(optional)</span></label>',
+      '    <textarea id="cf-nachricht" name="nachricht" rows="5" placeholder="Erzähl mir kurz von deinem Projekt: Idee, Anzahl Personen, Stil …"></textarea>',
+      "  </div>",
+      "  <!-- Schutz vor Spam-Bots: Dieses Feld ist für Menschen unsichtbar -->",
+      '  <div class="hp" aria-hidden="true">',
+      '    <label>Bitte leer lassen <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>',
+      "  </div>",
+      '  <div class="field">',
+      '    <label class="consent">',
+      '      <input type="checkbox" name="datenschutz" required aria-describedby="cf-consent-error">',
+      '      <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verarbeitet werden. Mehr dazu in der <a href="impressum.html#datenschutz">Datenschutzerklärung</a>. <span class="req" aria-hidden="true">*</span></span>',
+      "    </label>",
+      '    <p class="field-error" id="cf-consent-error"></p>',
+      "  </div>",
+      '  <div class="form-actions">',
+      '    <button class="btn btn-primary" type="submit" data-submit>',
+      '      <span data-submit-label>Anfrage senden</span>',
+      "      " + ICONS.send,
+      "    </button>",
+      '    <p class="form-note"><span class="req">*</span> Pflichtfelder</p>',
+      "  </div>",
+      "</div>",
+      '<div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1"></div>',
+    ].join("\n");
+  }
+
+  var body = form.querySelector("[data-form-body]");
+  var status = form.querySelector("[data-form-status]");
+  var submitBtn = form.querySelector("[data-submit]");
+  var submitLabel = form.querySelector("[data-submit-label]");
+  var otherBox = form.querySelector("[data-other-box]");
+  var paketBox = form.querySelector("[data-paket-box]");
+  var paketChips = form.querySelector("[data-paket-chips]");
+  var paketLink = form.querySelector("[data-paket-link]");
+  var phoneLink = document.querySelector('a[href^="tel:"]');
+
+  function chip(type, name, value, label, extra) {
+    var input = el("input", { type: type, name: name, value: value });
+    var span = el("span", {}, [label, extra || null]);
+    return el("label", { class: "chip" }, [input, span]);
+  }
+
+  // Kategorien aus den Leistungen + "Sonstiges"
+  var artBox = form.querySelector("[data-art-chips]");
+  if (artBox && !artBox.children.length) {
+    KATEGORIEN.forEach(function (kategorie) {
+      artBox.appendChild(chip("radio", "art", kategorie.id, kategorie.titel));
+    });
+    artBox.appendChild(chip("radio", "art", "sonstiges", "Sonstiges"));
+    var firstArt = artBox.querySelector("input");
+    if (firstArt) firstArt.required = true;
+  }
+
+  // Extras zum Antippen
+  var extrasBox = form.querySelector("[data-extras-chips]");
+  if (extrasBox && !extrasBox.children.length) {
+    EXTRAS.forEach(function (extra) {
+      var label = chip("checkbox", "extras", extra.name, extra.name);
+      label.title = extra.text || "";
+      extrasBox.appendChild(label);
+    });
+  }
+  if (!EXTRAS.length && form.querySelector("[data-extras-box]")) form.querySelector("[data-extras-box]").hidden = true;
+
   function radioValue(name) {
     var checked = form.querySelector('input[name="' + name + '"]:checked');
     return checked ? checked.value : "";
   }
 
-  /* ---------- Zusatzfelder: Event-Auswahl bei "Events", Textfeld bei "Sonstiges" ---------- */
-  // (Prüft jeweils, ob das Element existiert – so bricht das Formular nie ab,
-  //  auch wenn der Browser kurzzeitig eine ältere Version der Seite zeigt.)
+  /* ---------- Pakete passend zur Kategorie, Textfeld bei "Sonstiges" ---------- */
+  var shownFor = "";
   function syncSubBoxes() {
     var art = radioValue("art");
-    var showEvent = art === "event";
-    if (eventBox) eventBox.hidden = !showEvent;
-    if (!showEvent) {
-      form.querySelectorAll('input[name="anlass"]').forEach(function (input) {
-        input.checked = false;
-      });
+    var kategorie = findKategorie(art);
+
+    if (paketBox) {
+      var pakete = kategorie ? kategorie.pakete || [] : [];
+      paketBox.hidden = !pakete.length;
+      if (art !== shownFor) {
+        var keep = radioValue("paket");
+        paketChips.replaceChildren();
+        pakete.forEach(function (paket) {
+          paketChips.appendChild(
+            chip("radio", "paket", paket.name, paket.name, paket.beliebt ? el("em", { class: "chip-hint", text: "Beliebt" }) : null)
+          );
+        });
+        if (pakete.length) paketChips.appendChild(chip("radio", "paket", OFFEN, OFFEN));
+        var again = keep && paketChips.querySelector('input[value="' + cssEscape(keep) + '"]');
+        if (again) again.checked = true;
+        shownFor = art;
+      }
+      if (paketLink && kategorie) {
+        paketLink.href = onOfferPage ? "#" + kategorie.id : "leistungen.html#" + kategorie.id;
+      }
     }
+
     var showOther = art === "sonstiges";
     if (otherBox) otherBox.hidden = !showOther;
     if (!showOther && OTHER_CHECK) {
@@ -80,22 +223,34 @@
     }
   }
 
-  /* ---------- Vorauswahl über den Link (?art=event) ---------- */
-  var preset = new URLSearchParams(location.search).get("art");
-  if (preset === "analog") {
-    if (form.elements.analog) form.elements.analog.checked = true; // vom Analog-Projekt im Portfolio
-  } else if (preset && /^[a-z-]+$/.test(preset)) {
-    var presetRadio = form.querySelector('input[name="art"][value="' + preset + '"]');
-    if (presetRadio) presetRadio.checked = true;
-    // z. B. ?art=event&anlass=Hochzeit von der Leistungen-Seite
-    var presetAnlass = new URLSearchParams(location.search).get("anlass");
-    var anlassRadio = presetAnlass && /^[\wäöüÄÖÜß -]+$/.test(presetAnlass) && form.querySelector('input[name="anlass"][value="' + presetAnlass + '"]');
-    if (anlassRadio) anlassRadio.checked = true;
+  function cssEscape(value) {
+    return window.CSS && CSS.escape ? CSS.escape(value) : String(value).replace(/["\\]/g, "\\$&");
   }
-  // z. B. ?paket=Automotive%20Classic vom Button "Paket anfragen" auf der Leistungen-Seite
-  var presetPaket = new URLSearchParams(location.search).get("paket");
-  if (presetPaket && /^[\wäöüÄÖÜß &+.\/-]{2,60}$/.test(presetPaket) && form.elements.nachricht && !form.elements.nachricht.value) {
-    form.elements.nachricht.value = "Ich interessiere mich für das Paket „" + presetPaket + "“.";
+
+  // Kategorie (und optional Paket) auswählen, z. B. vom Link oder von "Paket anfragen"
+  function choose(art, paketName) {
+    art = ALTE_ARTEN[art] || art;
+    if (art === "analog") {
+      var analog = form.querySelector('input[name="extras"][value="' + cssEscape(ANALOG_EXTRA) + '"]');
+      if (analog) analog.checked = true;
+      return;
+    }
+    var radio = art && form.querySelector('input[name="art"][value="' + cssEscape(art) + '"]');
+    if (!radio) return;
+    radio.checked = true;
+    syncSubBoxes();
+    clearError("art");
+    if (paketName) {
+      var kategorie = findKategorie(art);
+      var name = String(paketName).trim();
+      // "Automotive Classic" → "Classic"
+      if (kategorie && name.toLowerCase().indexOf(kategorie.titel.toLowerCase() + " ") === 0) name = name.slice(kategorie.titel.length + 1);
+      var match = null;
+      form.querySelectorAll('input[name="paket"]').forEach(function (input) {
+        if (input.value.toLowerCase() === name.toLowerCase()) match = input;
+      });
+      if (match) match.checked = true;
+    }
   }
 
   /* ---------- Prüfung der Eingaben ---------- */
@@ -117,7 +272,6 @@
   });
 
   var OTHER_CHECK = CHECKS.filter(function (check) { return check.name === "sonstiges"; })[0];
-  syncSubBoxes();
 
   function fieldOf(check) {
     if (check.radio) return form.querySelector('input[name="' + check.name + '"]').closest("fieldset");
@@ -142,6 +296,12 @@
     else field.removeAttribute("aria-invalid");
   }
 
+  function clearError(name) {
+    CHECKS.forEach(function (check) {
+      if (check.name === name && isValid(check)) setError(check, "");
+    });
+  }
+
   function validateAll() {
     var firstInvalid = null;
     CHECKS.forEach(function (check) {
@@ -163,6 +323,27 @@
     });
   }
 
+  /* ---------- Vorauswahl über den Link ---------- */
+  syncSubBoxes();
+  var params = new URLSearchParams(location.search);
+  var presetArt = params.get("art");
+  if (presetArt && /^[a-z-]+$/.test(presetArt)) {
+    // ?art=event&anlass=Hochzeit (alter Link) → Hochzeiten
+    if (presetArt === "event" && params.get("anlass") === "Hochzeit") presetArt = "hochzeiten";
+    var presetPaket = params.get("paket");
+    choose(presetArt, presetPaket && /^[\wäöüÄÖÜß &+.\/-]{1,60}$/.test(presetPaket) ? presetPaket : "");
+  }
+
+  // "Paket anfragen" auf der Seite Leistungen
+  document.addEventListener("anfrage:waehlen", function (event) {
+    var detail = event.detail || {};
+    choose(detail.kategorie, detail.paket);
+    // nach dem Scrollen ins erste Feld, ohne die Seite springen zu lassen
+    setTimeout(function () {
+      if (body && !body.hidden && form.elements.name && !form.elements.name.value) form.elements.name.focus({ preventScroll: true });
+    }, 800);
+  });
+
   /* ---------- Daten zusammenstellen ---------- */
   function formatDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
@@ -171,16 +352,20 @@
 
   function collect() {
     var f = form.elements;
-    var art = ART_LABELS[radioValue("art")] || radioValue("art");
-    var anlass = radioValue("anlass");
-    var sonstiges = radioValue("art") === "sonstiges" && f.sonstiges ? f.sonstiges.value.trim() : "";
+    var artId = radioValue("art");
+    var kategorie = findKategorie(artId);
+    var sonstiges = artId === "sonstiges" && f.sonstiges ? f.sonstiges.value.trim() : "";
+    var extras = [];
+    form.querySelectorAll('input[name="extras"]:checked').forEach(function (input) {
+      extras.push(input.value);
+    });
     return {
       name: f.name.value.trim().replace(/\s+/g, " "),
       email: f.email.value.trim(),
       telefon: f.telefon.value.trim(),
-      art: art + (anlass ? " (" + anlass + ")" : "") + (sonstiges ? " (" + sonstiges + ")" : ""),
-      medium: radioValue("medium"),
-      analog: !!(f.analog && f.analog.checked),
+      art: (kategorie ? kategorie.titel : artId === "sonstiges" ? "Sonstiges" : artId) + (sonstiges ? " (" + sonstiges + ")" : ""),
+      paket: kategorie ? radioValue("paket") : "",
+      extras: extras,
       datum: formatDate(f.datum.value),
       ort: f.ort.value.trim(),
       nachricht: f.nachricht.value.trim(),
@@ -194,8 +379,8 @@
       ["E-Mail", v.email],
       ["Telefon", v.telefon || "keine Angabe"],
       ["Art des Shootings / Drehs", v.art],
-      ["Foto / Video", v.medium || "keine Angabe"],
-      ["Analoge Fotos (Film)", v.analog ? "Ja, gewünscht" : "Nein"],
+      ["Paket", v.paket || "keine Angabe"],
+      ["Extras", v.extras.length ? v.extras.join(", ") : "keine"],
       ["Wunschtermin", v.datum || "keine Angabe"],
       ["Ort", v.ort || "keine Angabe"],
       ["Nachricht", v.nachricht || "keine Angabe"],
@@ -203,7 +388,8 @@
   }
 
   function subjectOf(v) {
-    return "Neue Anfrage: " + v.art + " von " + v.name;
+    var paket = v.paket && v.paket !== OFFEN ? " (" + v.paket + ")" : "";
+    return "Neue Anfrage: " + v.art + paket + " von " + v.name;
   }
 
   function mailtoLink(v) {

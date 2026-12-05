@@ -2995,3 +2995,62 @@ fieldset.field {
     font-size: 1.7rem;
   }
 }
+
+/* Formular: Paket-Auswahl passend zur Kategorie (js/kontakt.js) */
+.chip-hint {
+  margin-left: 8px;
+  font-size: 0.66rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.chip input:checked + span .chip-hint {
+  color: var(--on-orange);
+  opacity: 0.7;
+}
+.paket-link {
+  display: inline-flex;
+  justify-self: start;
+  width: max-content;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+.paket-link svg {
+  width: 14px;
+  height: 14px;
+}
+.paket-link:hover {
+  border-color: var(--orange);
+  color: var(--text);
+}
+
+/* Paket-Auswahl als hervorgehobener Kasten, Überschrift innerhalb */
+fieldset.field.paket-box {
+  padding: 14px 16px 16px;
+  border: 1px solid rgba(255, 120, 0, 0.3);
+  border-radius: var(--radius-sm);
+  background: var(--orange-soft);
+  animation: fade-up 0.35s var(--ease);
+}
+.paket-box > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+}
+.paket-box > .chips {
+  clear: both;
+}
+.paket-box .chip span {
+  min-height: 40px;
+  background: var(--surface);
+}
