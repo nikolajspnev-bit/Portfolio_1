@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="images/try-apple-touch-icon.png">
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261205-1831">
+  <link rel="stylesheet" href="css/style.css?v=20261205-1854">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -30,7 +30,7 @@
         <a class="nav-start" href="index.html">Start</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="leistungen.html" aria-current="page">Leistungen</a>
-        <a class="nav-kontakt" href="#kontakt" aria-label="Kontakt"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><span class="nav-label">Kontakt</span></a>
+        <a class="nav-kontakt" href="#kontakt" data-anfrage aria-label="Anfrage starten"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><span class="nav-label">Anfragen</span></a>
       </nav>
     </div>
   </header>
@@ -50,56 +50,19 @@
     </section>
 
     <!-- Handy: Anfrage-Button läuft unten mit (js/leistungen.js) -->
-    <a class="sticky-cta" href="#kontakt" data-sticky-cta hidden>
+    <a class="sticky-cta" href="#kontakt" data-sticky-cta data-anfrage hidden>
       <span data-sticky-text>Unverbindlich anfragen</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
 
-    <!-- ================= KONTAKT ================= -->
-    <section class="section section-alt" id="kontakt">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Anfrage</span>
-          <h2>Lust auf ein Shooting? <span class="accent">Schreib mir</span>.</h2>
-          <p>Wähl Kategorie und Paket, oder beschreib einfach, was du dir vorstellst. Die Anfrage ist unverbindlich und kostenlos.</p>
-        </div>
-
-        <div class="contact-layout">
-          <form class="contact-form reveal" data-contact-form novalidate aria-label="Anfrage">
-            <!-- Felder baut js/kontakt.js auf (Auswahl aus js/leistungen-daten.js) -->
-            <noscript><p>Bitte aktiviere JavaScript oder schreib mir direkt an <a href="mailto:nikolajtry.media@gmail.com">nikolajtry.media@gmail.com</a>.</p></noscript>
-          </form>
-
-          <aside class="contact-aside reveal" style="--delay:.1s" aria-label="Direkter Kontakt">
-            <p class="aside-title">Lieber direkt?</p>
-            <div class="contact-grid">
-              <a class="contact-card reveal" href="mailto:nikolajtry.media@gmail.com?subject=Anfrage%20%C3%BCber%20dein%20Portfolio">
-                <span class="label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
-                  E-Mail
-                </span>
-                <span class="value">nikolajtry.media@gmail.com</span>
-                <span class="hint">Am besten für Anfragen &amp; Angebote</span>
-              </a>
-
-              <a class="contact-card reveal" style="--delay:.08s" href="tel:+4915902631729">
-                <span class="label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  Telefon
-                </span>
-                <span class="value">+49 1590 2631729</span>
-                <span class="hint">Anrufen oder Nachricht schreiben</span>
-              </a>
-
-              <a class="contact-card reveal" style="--delay:.16s" href="https://fancy-bio.com/nikolajtry" target="_blank" rel="noopener">
-                <span class="label">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
-                  Links
-                </span>
-                <span class="value">fancy-bio.com/nikolajtry</span>
-                <span class="hint">Alle Kanäle auf einen Blick</span>
-              </a>
-            </div>
-          </aside>
+    <!-- ================= ANFRAGE ================= -->
+    <section class="section" id="kontakt">
+      <div class="container cta-band reveal">
+        <span class="eyebrow">Anfrage</span>
+        <h2>Lust auf ein Shooting? In <span class="accent">30 Sekunden</span> angefragt.</h2>
+        <p>Kategorie, Paket, Extras und Termin antippen, fertig. Unverbindlich und kostenlos.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#kontakt" data-anfrage>Anfrage starten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="mailto:nikolajtry.media@gmail.com?subject=Anfrage%20%C3%BCber%20deine%20Leistungen">E-Mail schreiben</a>
         </div>
       </div>
     </section>
@@ -123,10 +86,10 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261205-1831"></script>
-  <script src="js/main.js?v=20261205-1831"></script>
-  <script src="js/leistungen-daten.js?v=20261205-1831"></script>
-  <script src="js/leistungen.js?v=20261205-1831"></script>
-  <script src="js/kontakt.js?v=20261205-1831"></script>
+  <script src="js/config.js?v=20261205-1854"></script>
+  <script src="js/main.js?v=20261205-1854"></script>
+  <script src="js/leistungen-daten.js?v=20261205-1854"></script>
+  <script src="js/leistungen.js?v=20261205-1854"></script>
+  <script src="js/anfrage.js?v=20261205-1854"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="images/try-apple-touch-icon.png">
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261205-1831">
+  <link rel="stylesheet" href="css/style.css?v=20261205-1854">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page-stage">
@@ -30,7 +30,7 @@
         <a class="nav-start" href="index.html" aria-current="page">Start</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="leistungen.html">Leistungen</a>
-        <a class="nav-kontakt" href="#kontakt" aria-label="Kontakt"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><span class="nav-label">Kontakt</span></a>
+        <a class="nav-kontakt" href="#kontakt" data-anfrage aria-label="Anfrage starten"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg><span class="nav-label">Anfragen</span></a>
       </nav>
     </div>
   </header>
@@ -55,7 +55,7 @@
               Portfolio ansehen
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="btn btn-glass" href="#kontakt">Anfrage stellen</a>
+            <a class="btn btn-glass" href="#kontakt" data-anfrage>Anfrage stellen</a>
           </div>
         </div>
         <a class="stage-caption" href="portfolio.html" data-stage-caption hidden>
@@ -206,17 +206,16 @@
     <section class="section section-alt" id="kontakt">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">05<span class="eyebrow-line" aria-hidden="true"></span>Kontakt</span>
-          <h2>Lass uns zusammen etwas <span class="accent">erschaffen</span>.</h2>
-          <p>Du hast ein Projekt, ein Event oder eine Idee? Schick mir einfach eine Anfrage über das Formular oder schreib mir bzw. ruf mich direkt an.</p>
+          <span class="eyebrow">05<span class="eyebrow-line" aria-hidden="true"></span>Anfrage</span>
+          <h2>Lust auf ein Shooting? In <span class="accent">30 Sekunden</span> angefragt.</h2>
+          <p>Tipp an, was du planst. Paket, Extras und Termin wählst du in den nächsten Schritten. Unverbindlich und kostenlos.</p>
         </div>
 
-        <div class="contact-layout">
-          <form class="contact-form reveal" data-contact-form novalidate aria-label="Anfrage">
-            <!-- Felder baut js/kontakt.js auf (Auswahl aus js/leistungen-daten.js) -->
-            <noscript><p>Bitte aktiviere JavaScript oder schreib mir direkt an <a href="mailto:nikolajtry.media@gmail.com">nikolajtry.media@gmail.com</a>.</p></noscript>
-          </form>
+        <!-- Kacheln baut js/anfrage.js aus js/leistungen-daten.js, ein Tipp startet den Anfrage-Assistenten -->
+        <div class="anfrage-start reveal" data-anfrage-tiles></div>
+        <noscript><p>Bitte aktiviere JavaScript oder schreib mir direkt an <a href="mailto:nikolajtry.media@gmail.com">nikolajtry.media@gmail.com</a>.</p></noscript>
 
+        <div class="contact-layout is-direct">
           <aside class="contact-aside reveal" style="--delay:.1s" aria-label="Direkter Kontakt">
             <p class="aside-title">Lieber direkt?</p>
             <div class="contact-grid">
@@ -270,12 +269,12 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261205-1831"></script>
-  <script src="js/projekte.js?v=20261205-1831"></script>
-  <script src="js/media.js?v=20261205-1831"></script>
-  <script src="js/main.js?v=20261205-1831"></script>
-  <script src="js/youtube.js?v=20261205-1831"></script>
-  <script src="js/leistungen-daten.js?v=20261205-1831"></script>
-  <script src="js/kontakt.js?v=20261205-1831"></script>
+  <script src="js/config.js?v=20261205-1854"></script>
+  <script src="js/projekte.js?v=20261205-1854"></script>
+  <script src="js/media.js?v=20261205-1854"></script>
+  <script src="js/main.js?v=20261205-1854"></script>
+  <script src="js/youtube.js?v=20261205-1854"></script>
+  <script src="js/leistungen-daten.js?v=20261205-1854"></script>
+  <script src="js/anfrage.js?v=20261205-1854"></script>
 </body>
 </html>

@@ -3,12 +3,13 @@
  * ====================================================
  * Aus dieser Datei entstehen automatisch:
  *   - die Seite "Leistungen" (Kategorien zum Antippen, Pakete, Extras)
- *   - im Kontaktformular die Auswahl "Was für ein Shooting?", "Welches Paket?" und "Extras"
+ *   - der Anfrage-Assistent (Kacheln, Pakete und Extras zum Antippen, js/anfrage.js)
  * Änderst du hier ein Paket, ist es überall geändert.
  *
  *   id        kurzer Name für Links, z. B. leistungen.html#automotive (nicht mehr ändern)
  *   titel     Name der Kategorie
  *   text      ein Satz unter der Überschrift
+ *   bild      optional, Foto für die Kachel im Anfrage-Assistenten (ohne Foto: Symbol)
  *   anfrage   Text auf dem Anfrage-Button (z. B. "Auto-Shooting anfragen")
  *   pakete    name, punkte (Liste) und optional:
  *               tag: "Golden Hour / Night"   kleine Zeile über dem Namen
@@ -22,6 +23,7 @@ window.LEISTUNGEN = {
   kategorien: [
     {
       id: "portraits",
+      bild: "images/leistungen/fotografie.jpg",
       titel: "Portraits",
       text: "Einzel-, Paar-, Freundes- oder Familienportraits, draußen oder an einer Location deiner Wahl.",
       anfrage: "Portraits anfragen",
@@ -36,6 +38,7 @@ window.LEISTUNGEN = {
     },
     {
       id: "automotive",
+      bild: "images/leistungen/videografie.jpg",
       titel: "Automotive",
       text: "Für Privatfahrzeuge, Tuning-Projekte, Oldtimer und Händler.",
       anfrage: "Auto-Shooting anfragen",
@@ -79,6 +82,7 @@ window.LEISTUNGEN = {
     },
     {
       id: "business",
+      bild: "images/leistungen/business.jpg",
       titel: "Business",
       text: "Für Selbstständige, Teams, Restaurants und lokale Unternehmen.",
       anfrage: "Business-Shooting anfragen",
@@ -107,6 +111,7 @@ window.LEISTUNGEN = {
     },
     {
       id: "social-video",
+      bild: "images/leistungen/social-media.jpg",
       titel: "Social & Video",
       text: "Reels, Aftermovies und Content für deinen Kanal, gedreht und fertig geschnitten.",
       anfrage: "Video oder Reels anfragen",

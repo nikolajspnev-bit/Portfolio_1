@@ -232,13 +232,28 @@
   }
 
   var ctaLink = document.querySelector("[data-cta-anfrage]");
-  var FORM_KEYS = ["portrait", "event", "produkt", "unternehmen", "automotive", "social-media", "analog"];
+  // Projekt-Kategorie → Kategorie im Anfrage-Assistenten (js/leistungen-daten.js)
+  var ANFRAGE_KATEGORIE = {
+    portrait: "portraits",
+    pferde: "portraits",
+    event: "events",
+    produkt: "produktbilder",
+    unternehmen: "business",
+    automotive: "automotive",
+    "social-media": "social-video",
+  };
 
   // "Anfrage stellen" wählt im Kontaktformular die passende Art vor (z. B. Event)
+  // "Anfrage stellen" unten öffnet den Assistenten passend zum gerade offenen Projekt
   function updateCta(project) {
     if (!ctaLink) return;
     var key = project ? project.category.toLowerCase().replace(/\s+/g, "-") : "";
-    ctaLink.href = FORM_KEYS.indexOf(key) !== -1 ? "index.html?art=" + key + "#kontakt" : "index.html#kontakt";
+    var kategorie = ANFRAGE_KATEGORIE[key] || "";
+    ctaLink.href = kategorie ? "index.html?art=" + kategorie + "#kontakt" : "index.html#kontakt";
+    if (kategorie) ctaLink.setAttribute("data-anfrage-kategorie", kategorie);
+    else ctaLink.removeAttribute("data-anfrage-kategorie");
+    if (key === "analog") ctaLink.setAttribute("data-anfrage-extra", "Analoger Kleinbildfilm");
+    else ctaLink.removeAttribute("data-anfrage-extra");
   }
 
   var baseTitle = document.title;

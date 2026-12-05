@@ -1,7 +1,7 @@
 /*
  * Seite "Leistungen": baut Kategorien und Pakete aus js/leistungen-daten.js.
  * Kategorie antippen → darunter erscheinen nur deren Pakete.
- * "Paket anfragen" wählt Kategorie und Paket im Formular weiter unten aus (js/kontakt.js).
+ * "Paket anfragen" öffnet den Anfrage-Assistenten mit Kategorie und Paket (js/anfrage.js).
  * Ein Link wie leistungen.html#automotive öffnet direkt die passende Kategorie.
  */
 (function () {
@@ -13,7 +13,6 @@
 
   var ARROW =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  var hasForm = !!document.querySelector("[data-contact-form]");
 
   function el(tag, attrs, children) {
     var node = document.createElement(tag);
@@ -32,16 +31,10 @@
     return (n < 10 ? "0" : "") + n;
   }
 
-  // Link zur Anfrage: auf dieser Seite zum Formular unten, sonst zur Startseite
+  // Button, der den Anfrage-Assistenten öffnet (js/anfrage.js)
   function requestLink(label, kategorie, paket, className) {
-    var href = hasForm
-      ? "#kontakt"
-      : "index.html?art=" + encodeURIComponent(kategorie.id) + (paket ? "&paket=" + encodeURIComponent(paket) : "") + "#kontakt";
-    var link = el("a", { class: className, href: href, html: label + " " + ARROW });
-    link.addEventListener("click", function () {
-      if (!hasForm) return;
-      document.dispatchEvent(new CustomEvent("anfrage:waehlen", { detail: { kategorie: kategorie.id, paket: paket || "" } }));
-    });
+    var link = el("a", { class: className, href: "#kontakt", "data-anfrage": "", "data-anfrage-kategorie": kategorie.id, html: label + " " + ARROW });
+    if (paket) link.setAttribute("data-anfrage-paket", paket);
     return link;
   }
 
@@ -118,14 +111,6 @@
   var sticky = document.querySelector("[data-sticky-cta]");
   var stickyText = document.querySelector("[data-sticky-text]");
   var current = 0;
-  if (sticky) {
-    sticky.addEventListener("click", function () {
-      var entry = entries[current];
-      if (hasForm && entry && !entry.isExtras) {
-        document.dispatchEvent(new CustomEvent("anfrage:waehlen", { detail: { kategorie: entry.id, paket: "" } }));
-      }
-    });
-  }
   if (sticky && "IntersectionObserver" in window) {
     var inOffers = false;
     var atForm = false;
@@ -165,7 +150,8 @@
     if (sticky) {
       var entry = entries[index];
       stickyText.textContent = entry.isExtras ? "Unverbindlich anfragen" : entry.anfrage || entry.titel + " anfragen";
-      if (!hasForm && !entry.isExtras) sticky.href = "index.html?art=" + encodeURIComponent(entry.id) + "#kontakt";
+      if (entry.isExtras) sticky.removeAttribute("data-anfrage-kategorie");
+      else sticky.setAttribute("data-anfrage-kategorie", entry.id);
     }
     if (options.updateHash) history.replaceState(null, "", "#" + panel.id);
     // war man weiter unten, zurück zu den Kategorien
@@ -203,23 +189,8 @@
       box.scrollIntoView({ block: "start" });
     }, 0);
   }
-  // auch "Pakete vergleichen" im Formular nutzt #kategorie
   window.addEventListener("hashchange", function () {
     var i = indexFromHash();
     if (i >= 0) select(i, { scroll: true });
-  });
-  // Links im Formular zu #kategorie: Kategorien zeigen, auch wenn es schon die aktuelle ist
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest && event.target.closest("[data-paket-link]");
-    if (!link) return;
-    var id = (link.getAttribute("href") || "").replace(/^#/, "");
-    for (var i = 0; i < panels.length; i++) {
-      if (panels[i].id === id) {
-        event.preventDefault();
-        select(i, { updateHash: true });
-        box.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-        return;
-      }
-    }
   });
 })();
