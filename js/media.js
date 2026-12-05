@@ -1,7 +1,7 @@
 /*
  * Liest die Projekte aus js/projekte.js ein und erkennt Videos automatisch
  * (YouTube-, Shorts- und Vimeo-Links oder eigene Videodateien).
- * Wird von der Startseite (Collage) und der Portfolio-Seite genutzt.
+ * Wird von der Startseite (großes Foto oben) und der Portfolio-Seite genutzt.
  */
 (function () {
   "use strict";
@@ -124,7 +124,7 @@
         usedIds[id] = true;
 
         var firstVideoCover = videos.filter(function (v) { return v.cover; })[0];
-        // Bilder für die Collage auf der Startseite: Bildnummern (1 = erstes Bild) oder Pfade
+        // Bilder für das große Foto oben auf der Startseite: Bildnummern (1 = erstes Bild) oder Pfade
         var highlights = [].concat(raw.startseite || []).map(function (entry) {
           var img = typeof entry === "number" ? images[entry - 1] : { src: entry };
           return img && img.src;

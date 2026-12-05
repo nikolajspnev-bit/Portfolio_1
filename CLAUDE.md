@@ -8,7 +8,7 @@ Antworten an Nikolaj auf Deutsch.
 - Daraus die besten Bilder auswählen (keine Fast-Duplikate), auf max. 2000 px verkleinern, Metadaten entfernen,
   als `images/portfolio/<id>/01.jpg …` speichern und in `js/projekte.js` als Projekt eintragen.
 - Reihenfolge so wählen, dass die Galerie-Spalten unten gleichmäßig enden (Desktop und Handy).
-- 2–3 starke Bilder unter `startseite: [...]` eintragen, damit sie in der Collage auf der Startseite mitlaufen.
+- 2–3 starke Bilder unter `startseite: [...]` eintragen, damit sie oben im großen Foto der Startseite mitlaufen.
 - **Der „Neu“-Hinweis (`neu: "…"`) wandert immer zum neuesten Projekt** – das darf ohne Nachfrage passieren,
   sobald Nikolaj neue Bilder für ein Projekt gibt. Es gibt immer nur ein Projekt mit `neu`.
 - Danach die Original-Bilder aus dem Upload-Ordner löschen, die README dort bleibt.
@@ -23,8 +23,9 @@ Antworten an Nikolaj auf Deutsch.
 - YouTube-Bereich liest `data/youtube.json`. Die Datei schreibt der GitHub-Workflow
   `.github/workflows/youtube-feed.yml` (alle 4 Stunden); nicht von Hand bearbeiten.
 
-## Design-Entwürfe (noch nicht live, Stand Dezember 2026)
-Gespeichert als Branches; die Live-Seite (main) ist unverändert. Nikolaj überlegt noch.
+## Design (Stand Dezember 2026)
+**Entwurf 3 ist seit 5.12.2026 live.** Die Seite davor (mit Collage) liegt als Backup im Branch
+`backup-alte-version`; die drei Entwürfe als Branches `entwurf-1` bis `entwurf-3`.
 - `entwurf-1`: ruhig im Apple-Stil (Inter, Vollbild-Foto, „Ausgewählte Arbeiten“). Feedback: zu langweilig.
 - `entwurf-2`: Poster-Stil (Filmstreifen, oranges Laufband, Projekt-Mosaik, Leistungen in Riesenschrift,
   oranger Kontakt). Feedback: zu viel; Streifen und Riesenschrift gefallen nicht.

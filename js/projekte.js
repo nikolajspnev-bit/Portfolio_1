@@ -29,9 +29,10 @@
  *    location     optional, z. B. "Berlin" oder "Studio"
  *    description  optional, kurzer Text zum Projekt
  *    cover        optional, Cover-Bild der Kachel (sonst wird das erste Bild genommen)
- *    startseite   optional, Bildnummern für die Collage oben auf der Startseite, z. B. [1, 6, 9]
+ *    startseite   optional, Bildnummern für das große Foto oben auf der Startseite, z. B. [1, 6, 9]
+ *                 (die Bilder aller Projekte wechseln dort automatisch durch; ohne Angabe: das Cover)
  *                 – die Bilder aller Projekte wechseln dort automatisch durch
- *    featured     true = ohne "startseite" erscheint wenigstens das Cover in der Collage
+ *    featured     zurzeit ohne Wirkung (stammt von der früheren Collage)
  *    neu          optional, z. B. neu: "Pferde-Shooting" – zeigt auf der Startseite einen "Neu"-Hinweis,
  *                 der direkt zum Projekt führt, und ein "Neu"-Abzeichen auf der Kachel
  *                 (wieder löschen, wenn das Projekt nicht mehr neu ist)
