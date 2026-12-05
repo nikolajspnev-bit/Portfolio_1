@@ -33,6 +33,11 @@ Antworten an Nikolaj auf Deutsch.
   Menü-Button „Anfragen“ (Handy: Brief-Knopf), Kacheln unten auf der Startseite, „Paket anfragen“ auf der
   Leistungen-Seite (`data-anfrage…`-Attribute), Links mit `?art=…&paket=…`. Stand davor im Branch
   `backup-vor-anfrage-assistent`. Am Handy zeigt das Menü Start, Portfolio, Leistungen und den Brief-Knopf.
+- Seit 5.12.2026 gehen Anfragen an ein **Google Apps Script** im Business-Konto (nikolajtry.media@gmail.com):
+  Mail von seinem Gmail, Eintrag in Notion „TRy-Media – Anfragen“, Zeile in Google-Tabelle „TRy.media Anfragen“.
+  Code und Anleitung in `tools/google-anfragen/`, Web-App-URL in `js/config.js` (`kontakt.formEndpoint`).
+  Code.gs geändert → Nikolaj muss es im Editor einfügen und als neue Version bereitstellen.
+  Zurück zu FormSubmit: URL in config.js tauschen; Stand davor im Branch `backup-vor-google-anfragen`.
 - `entwurf-1`: ruhig im Apple-Stil (Inter, Vollbild-Foto, „Ausgewählte Arbeiten“). Feedback: zu langweilig.
 - `entwurf-2`: Poster-Stil (Filmstreifen, oranges Laufband, Projekt-Mosaik, Leistungen in Riesenschrift,
   oranger Kontakt). Feedback: zu viel; Streifen und Riesenschrift gefallen nicht.

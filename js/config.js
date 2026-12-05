@@ -46,6 +46,6 @@ window.SITE_CONFIG = {
     //     Einrichtung: tools/google-anfragen/ANLEITUNG.md, dann hier die Web-App-Adresse eintragen
     //     (sieht so aus: "https://script.google.com/macros/s/AKfy…/exec").
     //   - Zurück zu FormSubmit: "https://formsubmit.co/ajax/nikolajtry.media@gmail.com" eintragen.
-    formEndpoint: "https://formsubmit.co/ajax/nikolajtry.media@gmail.com",
+    formEndpoint: "https://script.google.com/macros/s/AKfycbzy61vxd8XoIgIWD8sEE1x8ff3aNWUofGwvLuE_UzU3H0g30rFeXXZVTMdpx9_sI0RD/exec",
   },
 };
