@@ -87,6 +87,10 @@
   } else if (preset && /^[a-z-]+$/.test(preset)) {
     var presetRadio = form.querySelector('input[name="art"][value="' + preset + '"]');
     if (presetRadio) presetRadio.checked = true;
+    // z. B. ?art=event&anlass=Hochzeit von der Leistungen-Seite
+    var presetAnlass = new URLSearchParams(location.search).get("anlass");
+    var anlassRadio = presetAnlass && /^[\wäöüÄÖÜß -]+$/.test(presetAnlass) && form.querySelector('input[name="anlass"][value="' + presetAnlass + '"]');
+    if (anlassRadio) anlassRadio.checked = true;
   }
 
   /* ---------- Prüfung der Eingaben ---------- */
