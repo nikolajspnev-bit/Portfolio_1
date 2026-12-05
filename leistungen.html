@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="images/try-apple-touch-icon.png">
   <link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261205-1754">
+  <link rel="stylesheet" href="css/style.css?v=20261205-1807">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
   </header>
 
   <main id="inhalt">
-    <section class="page-hero">
+    <section class="page-hero page-hero--compact">
       <div class="container">
         <span class="eyebrow reveal">Leistungen</span>
         <h1 class="reveal" style="--delay:.08s">Bilder, die <span class="accent">bleiben</span>.</h1>
@@ -44,30 +44,28 @@
       </div>
     </section>
 
-    <!-- ================= ÜBERSICHT: tippen springt zum Bereich ================= -->
-    <section class="container" aria-label="Übersicht der Leistungen">
-      <ul class="offer-index">
-        <li class="reveal" style="--delay:0.06s"><a href="#portraits"><span class="offer-num">01</span><span class="offer-name">Portraits</span><ul class="offer-packs"><li>Mini</li><li>Classic</li><li>Premium</li></ul></a></li>
-        <li class="reveal" style="--delay:0.00s"><a href="#automotive"><span class="offer-num">02</span><span class="offer-name">Automotive</span><ul class="offer-packs"><li>Static</li><li>Classic</li><li>After Dark</li></ul></a></li>
-        <li class="reveal" style="--delay:0.06s"><a href="#events"><span class="offer-num">03</span><span class="offer-name">Events</span><ul class="offer-packs"><li>Stundensatz</li><li>Party 3h</li><li>Halbtag / Ganztag</li></ul></a></li>
-        <li class="reveal" style="--delay:0.00s"><a href="#hochzeiten"><span class="offer-num">04</span><span class="offer-name">Hochzeiten</span><ul class="offer-packs"><li>Standesamt</li><li>Halbtag</li><li>Ganztag</li></ul></a></li>
-        <li class="reveal" style="--delay:0.06s"><a href="#business"><span class="offer-num">05</span><span class="offer-name">Business</span><ul class="offer-packs"><li>Personen</li><li>Team-Portraits</li><li>Business Content</li></ul></a></li>
-        <li class="reveal" style="--delay:0.00s"><a href="#produktbilder"><span class="offer-num">06</span><span class="offer-name">Produktbilder</span><ul class="offer-packs"><li>Produkt Basic</li><li>Produkt Plus</li></ul></a></li>
-        <li class="reveal is-wide" style="--delay:0.06s"><a href="#social-video"><span class="offer-num">07</span><span class="offer-name">Social &amp; Video</span><ul class="offer-packs"><li>Reel Single</li><li>Content Paket</li><li>Aftermovie</li></ul></a></li>
-        <li class="reveal is-wide is-extra"><a href="#extras"><span class="offer-num">08</span><span class="offer-name">Extras</span><ul class="offer-packs"><li>Analoger Kleinbildfilm</li><li>Zusätzliche Bilder</li><li>Video-Zusatz</li><li>Express-Lieferung</li><li>Aufwändige Retusche</li><li>Social-Media-Formate</li></ul></a></li>
-      </ul>
-    </section>
+    <!-- ================= KATEGORIEN: antippen zeigt die Pakete darunter (js/leistungen.js) ================= -->
+    <section class="container offers" aria-label="Leistungen und Pakete" data-offers>
+      <nav class="offer-tabs reveal" role="tablist" aria-label="Kategorie wählen">
+        <a class="offer-tab" role="tab" id="tab-portraits" href="#portraits" aria-controls="portraits" aria-selected="true" data-cta-href="index.html?art=portrait#kontakt" data-cta-text="Portraits anfragen"><span class="offer-tab-num">01</span>Portraits</a>
+        <a class="offer-tab" role="tab" id="tab-automotive" href="#automotive" aria-controls="automotive" aria-selected="false" data-cta-href="index.html?art=automotive#kontakt" data-cta-text="Auto-Shooting anfragen"><span class="offer-tab-num">02</span>Automotive</a>
+        <a class="offer-tab" role="tab" id="tab-events" href="#events" aria-controls="events" aria-selected="false" data-cta-href="index.html?art=event#kontakt" data-cta-text="Event anfragen"><span class="offer-tab-num">03</span>Events</a>
+        <a class="offer-tab" role="tab" id="tab-hochzeiten" href="#hochzeiten" aria-controls="hochzeiten" aria-selected="false" data-cta-href="index.html?art=event&amp;anlass=Hochzeit#kontakt" data-cta-text="Hochzeit anfragen"><span class="offer-tab-num">04</span>Hochzeiten</a>
+        <a class="offer-tab" role="tab" id="tab-business" href="#business" aria-controls="business" aria-selected="false" data-cta-href="index.html?art=unternehmen#kontakt" data-cta-text="Business-Shooting anfragen"><span class="offer-tab-num">05</span>Business</a>
+        <a class="offer-tab" role="tab" id="tab-produktbilder" href="#produktbilder" aria-controls="produktbilder" aria-selected="false" data-cta-href="index.html?art=produkt#kontakt" data-cta-text="Produktbilder anfragen"><span class="offer-tab-num">06</span>Produktbilder</a>
+        <a class="offer-tab" role="tab" id="tab-social-video" href="#social-video" aria-controls="social-video" aria-selected="false" data-cta-href="index.html?art=social-media#kontakt" data-cta-text="Video oder Reels anfragen"><span class="offer-tab-num">07</span>Social &amp; Video</a>
+        <a class="offer-tab" role="tab" id="tab-extras" href="#extras" aria-controls="extras" aria-selected="false" data-cta-href="index.html#kontakt" data-cta-text="Unverbindlich anfragen"><span class="offer-tab-num">08</span>Extras</a>
+      </nav>
 
-    <!-- ================= 01 PORTRAITS ================= -->
-    <section class="section offer" id="portraits">
-      <div class="container">
-        <div class="offer-head reveal">
+      <!-- 01 Portraits -->
+      <div class="offer-panel" id="portraits" role="tabpanel" aria-labelledby="tab-portraits" tabindex="-1">
+        <div class="offer-head">
           <span class="offer-num">01</span>
           <h2>Portraits</h2>
           <p>Einzel-, Paar-, Freundes- oder Familienportraits, draußen oder an einer Location deiner Wahl.</p>
         </div>
         <div class="packages">
-          <article class="package reveal" style="--delay:0.00s">
+          <article class="package" style="--i:0">
             <h3>Mini</h3>
             <ul>
               <li>30 Minuten Shooting</li>
@@ -75,8 +73,9 @@
               <li>8 bearbeitete Bilder</li>
               <li>Online-Galerie zum Download</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=portrait&amp;paket=Portraits%20Mini#kontakt" aria-label="Paket Mini (Portraits) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package is-hot reveal" style="--delay:0.08s">
+          <article class="package is-hot" style="--i:1">
             <span class="package-tag">Beliebt</span>
             <h3>Classic</h3>
             <ul>
@@ -86,8 +85,9 @@
               <li>Vorgespräch zu Look &amp; Location</li>
               <li>Online-Galerie zum Download</li>
             </ul>
+            <a class="btn btn-primary btn-small package-cta" href="index.html?art=portrait&amp;paket=Portraits%20Classic#kontakt" aria-label="Paket Classic (Portraits) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package reveal" style="--delay:0.16s">
+          <article class="package" style="--i:2">
             <h3>Premium</h3>
             <ul>
               <li>2 Stunden Shooting</li>
@@ -95,22 +95,21 @@
               <li>30 bearbeitete Bilder</li>
               <li>Online-Galerie zum Download</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=portrait&amp;paket=Portraits%20Premium#kontakt" aria-label="Paket Premium (Portraits) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
-        <a class="text-cta" href="index.html?art=portrait#kontakt">Portraits anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="offer-more">Nicht das Richtige dabei? <a class="text-cta" href="index.html?art=portrait#kontakt">Schreib mir, wir finden dein Angebot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
-    </section>
 
-    <!-- ================= 02 AUTOMOTIVE ================= -->
-    <section class="section offer" id="automotive">
-      <div class="container">
-        <div class="offer-head reveal">
+      <!-- 02 Automotive -->
+      <div class="offer-panel" id="automotive" role="tabpanel" aria-labelledby="tab-automotive" tabindex="-1">
+        <div class="offer-head">
           <span class="offer-num">02</span>
           <h2>Automotive</h2>
           <p>Für Privatfahrzeuge, Tuning-Projekte, Oldtimer und Händler.</p>
         </div>
         <div class="packages">
-          <article class="package reveal" style="--delay:0.00s">
+          <article class="package" style="--i:0">
             <h3>Static</h3>
             <ul>
               <li>60 Minuten Shooting</li>
@@ -118,8 +117,9 @@
               <li>12 bearbeitete Bilder</li>
               <li>inkl. Detailaufnahmen</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=automotive&amp;paket=Automotive%20Static#kontakt" aria-label="Paket Static (Automotive) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package is-hot reveal" style="--delay:0.08s">
+          <article class="package is-hot" style="--i:1">
             <span class="package-tag">Beliebt</span>
             <h3>Classic</h3>
             <ul>
@@ -128,8 +128,9 @@
               <li>25 bearbeitete Bilder</li>
               <li>bis zu 2 Spots</li>
             </ul>
+            <a class="btn btn-primary btn-small package-cta" href="index.html?art=automotive&amp;paket=Automotive%20Classic#kontakt" aria-label="Paket Classic (Automotive) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package reveal" style="--delay:0.16s">
+          <article class="package" style="--i:2">
             <span class="package-tag">Golden Hour / Night</span>
             <h3>After Dark</h3>
             <ul>
@@ -137,23 +138,22 @@
               <li>Static, Details &amp; Rollings*</li>
               <li>35 bearbeitete Bilder</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=automotive&amp;paket=Automotive%20After%20Dark#kontakt" aria-label="Paket After Dark (Automotive) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
         <p class="offer-note">* Rollings nur mit Begleitfahrzeug und Fahrer:in, auf geeigneten Strecken und unter Einhaltung der StVO.</p>
-        <a class="text-cta" href="index.html?art=automotive#kontakt">Auto-Shooting anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="offer-more">Nicht das Richtige dabei? <a class="text-cta" href="index.html?art=automotive#kontakt">Schreib mir, wir finden dein Angebot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
-    </section>
 
-    <!-- ================= 03 EVENTS ================= -->
-    <section class="section offer" id="events">
-      <div class="container">
-        <div class="offer-head reveal">
+      <!-- 03 Events -->
+      <div class="offer-panel" id="events" role="tabpanel" aria-labelledby="tab-events" tabindex="-1">
+        <div class="offer-head">
           <span class="offer-num">03</span>
           <h2>Events</h2>
           <p>Geburtstage, private Feiern, Vereins- und Firmenevents, unauffällig begleitet.</p>
         </div>
         <div class="packages">
-          <article class="package reveal" style="--delay:0.00s">
+          <article class="package" style="--i:0">
             <span class="package-tag">Flexibel</span>
             <h3>Stundensatz</h3>
             <ul>
@@ -161,8 +161,9 @@
               <li>ca. 25 bis 35 bearbeitete Bilder pro Stunde</li>
               <li>Online-Galerie zum Download</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=event&amp;paket=Events%20Stundensatz#kontakt" aria-label="Paket Stundensatz (Events) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package is-hot reveal" style="--delay:0.08s">
+          <article class="package is-hot" style="--i:1">
             <span class="package-tag">Geburtstag &amp; Feier</span>
             <h3>Party 3h</h3>
             <ul>
@@ -171,8 +172,9 @@
               <li>Gruppenfoto inklusive</li>
               <li>Vorschau-Bilder nach 48 h</li>
             </ul>
+            <a class="btn btn-primary btn-small package-cta" href="index.html?art=event&amp;paket=Events%20Party%203h#kontakt" aria-label="Paket Party 3h (Events) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package reveal" style="--delay:0.16s">
+          <article class="package" style="--i:2">
             <span class="package-tag">Größere Anlässe</span>
             <h3>Halbtag / Ganztag</h3>
             <ul>
@@ -181,22 +183,21 @@
               <li>Ablaufplanung vorab</li>
               <li>Vorschau-Bilder nach 48 h</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=event&amp;paket=Events%20Halbtag%20/%20Ganztag#kontakt" aria-label="Paket Halbtag / Ganztag (Events) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
-        <a class="text-cta" href="index.html?art=event#kontakt">Event anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="offer-more">Nicht das Richtige dabei? <a class="text-cta" href="index.html?art=event#kontakt">Schreib mir, wir finden dein Angebot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
-    </section>
 
-    <!-- ================= 04 HOCHZEITEN ================= -->
-    <section class="section offer" id="hochzeiten">
-      <div class="container">
-        <div class="offer-head reveal">
+      <!-- 04 Hochzeiten -->
+      <div class="offer-panel" id="hochzeiten" role="tabpanel" aria-labelledby="tab-hochzeiten" tabindex="-1">
+        <div class="offer-head">
           <span class="offer-num">04</span>
           <h2>Hochzeiten</h2>
           <p>Vom Standesamt bis zur Party, entspannt begleitet und natürlich festgehalten.</p>
         </div>
         <div class="packages">
-          <article class="package reveal" style="--delay:0.00s">
+          <article class="package" style="--i:0">
             <h3>Standesamt</h3>
             <ul>
               <li>2 Stunden Begleitung</li>
@@ -204,8 +205,9 @@
               <li>kurzes Paarshooting</li>
               <li>ca. 60 bis 80 bearbeitete Bilder</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=event&amp;anlass=Hochzeit&amp;paket=Hochzeiten%20Standesamt#kontakt" aria-label="Paket Standesamt (Hochzeiten) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package is-hot reveal" style="--delay:0.08s">
+          <article class="package is-hot" style="--i:1">
             <span class="package-tag">Beliebt</span>
             <h3>Halbtag</h3>
             <ul>
@@ -214,8 +216,9 @@
               <li>Paarshooting</li>
               <li>ca. 100 bis 120 bearbeitete Bilder</li>
             </ul>
+            <a class="btn btn-primary btn-small package-cta" href="index.html?art=event&amp;anlass=Hochzeit&amp;paket=Hochzeiten%20Halbtag#kontakt" aria-label="Paket Halbtag (Hochzeiten) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package reveal" style="--delay:0.16s">
+          <article class="package" style="--i:2">
             <h3>Ganztag</h3>
             <ul>
               <li>8 Stunden Begleitung</li>
@@ -223,22 +226,21 @@
               <li>Paarshooting</li>
               <li>ca. 200 bearbeitete Bilder</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=event&amp;anlass=Hochzeit&amp;paket=Hochzeiten%20Ganztag#kontakt" aria-label="Paket Ganztag (Hochzeiten) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
-        <a class="text-cta" href="index.html?art=event&amp;anlass=Hochzeit#kontakt">Hochzeit anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="offer-more">Nicht das Richtige dabei? <a class="text-cta" href="index.html?art=event&amp;anlass=Hochzeit#kontakt">Schreib mir, wir finden dein Angebot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
-    </section>
 
-    <!-- ================= 05 BUSINESS ================= -->
-    <section class="section offer" id="business">
-      <div class="container">
-        <div class="offer-head reveal">
+      <!-- 05 Business -->
+      <div class="offer-panel" id="business" role="tabpanel" aria-labelledby="tab-business" tabindex="-1">
+        <div class="offer-head">
           <span class="offer-num">05</span>
           <h2>Business</h2>
           <p>Für Selbstständige, Teams, Restaurants und lokale Unternehmen.</p>
         </div>
         <div class="packages">
-          <article class="package reveal" style="--delay:0.00s">
+          <article class="package" style="--i:0">
             <span class="package-tag">Website &amp; LinkedIn</span>
             <h3>Personen</h3>
             <ul>
@@ -247,8 +249,9 @@
               <li>3 bearbeitete Bilder</li>
               <li>Nutzung für Website, Social Media &amp; Presse</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=unternehmen&amp;paket=Business%20Personen#kontakt" aria-label="Paket Personen (Business) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package reveal" style="--delay:0.08s">
+          <article class="package" style="--i:1">
             <span class="package-tag">Team</span>
             <h3>Team-Portraits</h3>
             <ul>
@@ -257,8 +260,9 @@
               <li>einheitlicher Look</li>
               <li>+ 1 Gruppenbild</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=unternehmen&amp;paket=Business%20Team-Portraits#kontakt" aria-label="Paket Team-Portraits (Business) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package reveal" style="--delay:0.16s">
+          <article class="package" style="--i:2">
             <span class="package-tag">Gastro &amp; Location</span>
             <h3>Business Content</h3>
             <ul>
@@ -267,23 +271,22 @@
               <li>40 bearbeitete Bilder</li>
               <li>Formate für Website, Karte &amp; Social Media</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=unternehmen&amp;paket=Business%20Business%20Content#kontakt" aria-label="Paket Business Content (Business) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
         <p class="offer-note">Größere Produktionen, regelmäßiger Content oder Tagessätze gerne auf Anfrage.</p>
-        <a class="text-cta" href="index.html?art=unternehmen#kontakt">Business-Shooting anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="offer-more">Nicht das Richtige dabei? <a class="text-cta" href="index.html?art=unternehmen#kontakt">Schreib mir, wir finden dein Angebot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
-    </section>
 
-    <!-- ================= 06 PRODUKTBILDER ================= -->
-    <section class="section offer" id="produktbilder">
-      <div class="container">
-        <div class="offer-head reveal">
+      <!-- 06 Produktbilder -->
+      <div class="offer-panel" id="produktbilder" role="tabpanel" aria-labelledby="tab-produktbilder" tabindex="-1">
+        <div class="offer-head">
           <span class="offer-num">06</span>
           <h2>Produktbilder</h2>
           <p>Für Onlineshops, Etsy, Gastro und kleine Marken.</p>
         </div>
         <div class="packages is-two">
-          <article class="package reveal" style="--delay:0.00s">
+          <article class="package" style="--i:0">
             <h3>Produkt Basic</h3>
             <ul>
               <li>bis 5 Produkte</li>
@@ -291,8 +294,9 @@
               <li>je Produkt 2 bearbeitete Bilder</li>
               <li>Nutzung für Shop, Website &amp; Social Media</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=produkt&amp;paket=Produktbilder%20Produkt%20Basic#kontakt" aria-label="Paket Produkt Basic (Produktbilder) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package is-hot reveal" style="--delay:0.08s">
+          <article class="package is-hot" style="--i:1">
             <span class="package-tag">Beliebt</span>
             <h3>Produkt Plus</h3>
             <ul>
@@ -301,23 +305,22 @@
               <li>25 bearbeitete Bilder</li>
               <li>Nutzung für Shop, Website &amp; Social Media</li>
             </ul>
+            <a class="btn btn-primary btn-small package-cta" href="index.html?art=produkt&amp;paket=Produktbilder%20Produkt%20Plus#kontakt" aria-label="Paket Produkt Plus (Produktbilder) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
         <p class="offer-note">Weitere Produkte und größere Kataloge auf Anfrage.</p>
-        <a class="text-cta" href="index.html?art=produkt#kontakt">Produktbilder anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="offer-more">Nicht das Richtige dabei? <a class="text-cta" href="index.html?art=produkt#kontakt">Schreib mir, wir finden dein Angebot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
-    </section>
 
-    <!-- ================= 07 SOCIAL &AMP; VIDEO ================= -->
-    <section class="section offer" id="social-video">
-      <div class="container">
-        <div class="offer-head reveal">
+      <!-- 07 Social &amp; Video -->
+      <div class="offer-panel" id="social-video" role="tabpanel" aria-labelledby="tab-social-video" tabindex="-1">
+        <div class="offer-head">
           <span class="offer-num">07</span>
           <h2>Social &amp; Video</h2>
           <p>Reels, Aftermovies und Content für deinen Kanal, gedreht und fertig geschnitten.</p>
         </div>
         <div class="packages">
-          <article class="package reveal" style="--delay:0.00s">
+          <article class="package" style="--i:0">
             <h3>Reel Single</h3>
             <ul>
               <li>bis 2 Stunden Dreh</li>
@@ -325,8 +328,9 @@
               <li>lizenzfreie Musik, Text-Overlays</li>
               <li>1 Korrekturschleife</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=social-media&amp;paket=Social%20%26%20Video%20Reel%20Single#kontakt" aria-label="Paket Reel Single (Social &amp; Video) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package is-hot reveal" style="--delay:0.08s">
+          <article class="package is-hot" style="--i:1">
             <span class="package-tag">Beliebt</span>
             <h3>Content Paket</h3>
             <ul>
@@ -335,8 +339,9 @@
               <li>10 bearbeitete Fotos (4:5)</li>
               <li>1 Korrekturschleife je Reel</li>
             </ul>
+            <a class="btn btn-primary btn-small package-cta" href="index.html?art=social-media&amp;paket=Social%20%26%20Video%20Content%20Paket#kontakt" aria-label="Paket Content Paket (Social &amp; Video) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
-          <article class="package reveal" style="--delay:0.16s">
+          <article class="package" style="--i:2">
             <span class="package-tag">Events</span>
             <h3>Aftermovie</h3>
             <ul>
@@ -345,40 +350,44 @@
               <li>zusätzlich 1 Reel (9:16)</li>
               <li>lizenzfreie Musik</li>
             </ul>
+            <a class="btn btn-ghost btn-small package-cta" href="index.html?art=social-media&amp;paket=Social%20%26%20Video%20Aftermovie#kontakt" aria-label="Paket Aftermovie (Social &amp; Video) anfragen">Paket anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </article>
         </div>
         <p class="offer-note">Regelmäßiger Content (monatlich) auf Anfrage.</p>
-        <a class="text-cta" href="index.html?art=social-media#kontakt">Video oder Reels anfragen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="offer-more">Nicht das Richtige dabei? <a class="text-cta" href="index.html?art=social-media#kontakt">Schreib mir, wir finden dein Angebot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
-    </section>
 
-    <!-- ================= 08 EXTRAS ================= -->
-    <section class="section offer" id="extras">
-      <div class="container">
-        <div class="offer-head reveal">
+      <!-- 08 Extras -->
+      <div class="offer-panel" id="extras" role="tabpanel" aria-labelledby="tab-extras" tabindex="-1">
+        <div class="offer-head">
           <span class="offer-num">08</span>
           <h2>Extras</h2>
           <p>Zu jedem Paket dazubuchbar.</p>
         </div>
         <dl class="extras">
-          <div class="extra reveal"><dt>Analoger Kleinbildfilm</dt><dd>36 Aufnahmen, inkl. Entwicklung &amp; Scan</dd></div>
-          <div class="extra reveal"><dt>Zusätzliche Bilder</dt><dd>aus der Auswahl der Online-Galerie</dd></div>
-          <div class="extra reveal"><dt>Video-Zusatz</dt><dd>1 kurzes Reel (bis 30 Sek.) aus deinem Foto-Shooting</dd></div>
-          <div class="extra reveal"><dt>Express-Lieferung</dt><dd>fertige Bilder innerhalb von 72 Stunden</dd></div>
-          <div class="extra reveal"><dt>Aufwändige Retusche</dt><dd>z. B. Hintergrund, Objekte entfernen, Haut</dd></div>
-          <div class="extra reveal"><dt>Social-Media-Formate</dt><dd>10 Bilder zusätzlich als 4:5 und 9:16</dd></div>
-          <div class="extra reveal"><dt>Wochenende &amp; Feiertage</dt><dd>für Business-Buchungen, Events am Wochenende ohne Aufpreis</dd></div>
-          <div class="extra reveal"><dt>Anfahrt</dt><dd>die ersten 30 km kostenlos</dd></div>
+          <div class="extra" style="--i:0"><dt>Analoger Kleinbildfilm</dt><dd>36 Aufnahmen, inkl. Entwicklung &amp; Scan</dd></div>
+          <div class="extra" style="--i:1"><dt>Zusätzliche Bilder</dt><dd>aus der Auswahl der Online-Galerie</dd></div>
+          <div class="extra" style="--i:2"><dt>Video-Zusatz</dt><dd>1 kurzes Reel (bis 30 Sek.) aus deinem Foto-Shooting</dd></div>
+          <div class="extra" style="--i:3"><dt>Express-Lieferung</dt><dd>fertige Bilder innerhalb von 72 Stunden</dd></div>
+          <div class="extra" style="--i:4"><dt>Aufwändige Retusche</dt><dd>z. B. Hintergrund, Objekte entfernen, Haut</dd></div>
+          <div class="extra" style="--i:5"><dt>Social-Media-Formate</dt><dd>10 Bilder zusätzlich als 4:5 und 9:16</dd></div>
+          <div class="extra" style="--i:6"><dt>Wochenende &amp; Feiertage</dt><dd>für Business-Buchungen, Events am Wochenende ohne Aufpreis</dd></div>
+          <div class="extra" style="--i:7"><dt>Anfahrt</dt><dd>die ersten 30 km kostenlos</dd></div>
         </dl>
       </div>
     </section>
+
+    <!-- Handy: Anfrage-Button läuft unten mit (js/leistungen.js) -->
+    <a class="sticky-cta" href="index.html#kontakt" data-sticky-cta hidden>
+      <span data-sticky-text>Unverbindlich anfragen</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
 
     <!-- ================= ANFRAGE ================= -->
     <section class="section">
       <div class="container cta-band reveal">
         <span class="eyebrow">Projekt anfragen</span>
         <h2>Lust auf ein Shooting? <span class="accent">Schreib mir</span>.</h2>
-        <p>Sag mir kurz, was du dir vorstellst. Ich melde mich mit einem passenden Angebot.</p>
+        <p>Sag mir kurz, was du dir vorstellst. Ich melde mich mit einem passenden Angebot. Die Anfrage ist unverbindlich und kostenlos.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="index.html#kontakt">Anfrage stellen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-ghost" href="mailto:nikolajtry.media@gmail.com?subject=Anfrage%20%C3%BCber%20deine%20Leistungen">E-Mail schreiben</a>
@@ -405,7 +414,8 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261205-1754"></script>
-  <script src="js/main.js?v=20261205-1754"></script>
+  <script src="js/config.js?v=20261205-1807"></script>
+  <script src="js/main.js?v=20261205-1807"></script>
+  <script src="js/leistungen.js?v=20261205-1807"></script>
 </body>
 </html>
