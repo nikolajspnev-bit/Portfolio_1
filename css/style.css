@@ -2657,3 +2657,341 @@ fieldset.field {
     transition: none;
   }
 }
+
+/* ============================================================
+   Leistungen-Seite (leistungen.html): Kategorie antippen, Pakete erscheinen darunter
+   ============================================================ */
+.page-hero--compact {
+  padding-block: clamp(40px, 6vw, 72px) clamp(20px, 3vw, 32px);
+}
+.offers {
+  padding-bottom: clamp(32px, 5vw, 64px);
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+.offer-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(28px, 3.6vw, 44px);
+}
+.offer-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 0.95rem/1 var(--font-body);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s, background-color 0.25s, transform 0.25s var(--ease);
+}
+.offer-tab-num {
+  font: 700 0.72rem/1 var(--font-display);
+  color: var(--orange);
+}
+.offer-tab:hover {
+  border-color: var(--muted);
+  color: var(--text);
+}
+.offer-tab:active {
+  transform: scale(0.96);
+}
+.offer-tab[aria-selected="true"] {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--on-orange);
+}
+.offer-tab[aria-selected="true"] .offer-tab-num {
+  color: var(--on-orange);
+  opacity: 0.65;
+}
+
+/* ohne JavaScript stehen alle Kategorien untereinander */
+.offer-panel {
+  outline: none;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+.offer-panel + .offer-panel {
+  margin-top: clamp(56px, 8vw, 96px);
+}
+.offers.is-tabbed .offer-panel + .offer-panel {
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .offer-panel.is-entering .offer-head,
+  .offer-panel.is-entering .package,
+  .offer-panel.is-entering .extra {
+    animation: fade-up 0.5s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+  }
+  .offer-panel.is-entering .offer-head {
+    animation-delay: 0s;
+  }
+}
+.offer-num {
+  font: 700 0.85rem/1 var(--font-display);
+  letter-spacing: 0.06em;
+  color: var(--orange);
+}
+.offer-head {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+.offer-head h2 {
+  font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.offer-head p {
+  font-size: 1.08rem;
+  color: var(--muted);
+}
+.packages {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 18px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .packages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .packages.is-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 860px;
+  }
+}
+.package {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+/* beliebtes Paket: orange umrandet */
+.package.is-hot {
+  border: 1.5px solid var(--orange);
+  box-shadow: 0 18px 50px -30px rgba(255, 120, 0, 0.55);
+}
+.package-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.package h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.02em;
+}
+.package ul {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.package li {
+  position: relative;
+  padding-left: 24px;
+  line-height: 1.45;
+}
+/* kurzer oranger Strich vor jedem Punkt */
+.package li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 13px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange);
+}
+.offer-note {
+  margin-top: 16px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.text-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(20px, 2.6vw, 28px);
+  padding: 6px 0;
+  border-bottom: 1.5px solid rgba(255, 120, 0, 0.5);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.text-cta svg {
+  width: 16px;
+  height: 16px;
+  color: var(--orange);
+  transition: transform 0.3s var(--ease);
+}
+.text-cta:hover {
+  border-color: var(--orange);
+  color: var(--orange-2);
+}
+.text-cta:hover svg {
+  transform: translateX(3px);
+}
+
+/* Paket-Button immer unten, Karten einer Reihe gleich hoch */
+.packages {
+  align-items: stretch;
+}
+.package {
+  position: relative;
+  grid-template-rows: auto auto 1fr auto;
+}
+.package:not(:has(.package-tag)) {
+  grid-template-rows: auto 1fr auto;
+}
+.package-cta {
+  justify-self: start;
+  align-self: end;
+  margin-top: 10px;
+}
+/* beliebtes Paket: Abzeichen auf dem Rahmen, Karte hebt sich ab */
+.package.is-hot {
+  grid-template-rows: auto 1fr auto;
+  padding-top: clamp(28px, 3vw, 34px);
+  background: linear-gradient(180deg, rgba(255, 120, 0, 0.08), transparent 45%), var(--surface);
+  box-shadow: 0 24px 60px -30px rgba(255, 120, 0, 0.7);
+}
+.package.is-hot .package-tag {
+  position: absolute;
+  top: -12px;
+  left: clamp(18px, 2.4vw, 26px);
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--on-orange);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+.packages {
+  padding-top: 14px;
+}
+@media (min-width: 900px) {
+  .package.is-hot {
+    transform: translateY(-10px);
+  }
+}
+.offer-more {
+  margin-top: clamp(20px, 2.6vw, 28px);
+  color: var(--muted);
+}
+.offer-more .text-cta {
+  margin-top: 0;
+  margin-left: 4px;
+}
+
+/* Handy: Anfrage-Button läuft unten mit, solange man bei den Paketen ist */
+.sticky-cta {
+  position: fixed;
+  z-index: 40;
+  left: 16px;
+  right: 16px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--on-orange);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8), 0 8px 24px -10px rgba(255, 120, 0, 0.6);
+  opacity: 0;
+  transform: translateY(140%);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.45s var(--ease);
+}
+.sticky-cta svg {
+  width: 18px;
+  height: 18px;
+}
+.sticky-cta.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (min-width: 900px) {
+  .sticky-cta {
+    display: none;
+  }
+}
+@media (max-width: 899px) {
+  .offers {
+    padding-bottom: 96px; /* Platz für den mitlaufenden Button */
+  }
+}
+
+/* Extras: Name links, Beschreibung rechts */
+.extras {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.extra {
+  display: grid;
+  gap: 4px 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.extra dt {
+  font: 600 clamp(1.02rem, 1.9vw, 1.25rem) / 1.3 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.extra dd {
+  margin: 0;
+  color: var(--muted);
+}
+@media (min-width: 700px) {
+  .extra {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: baseline;
+  }
+}
+
+/* Startseite: Link zur Leistungen-Seite unter den Karten */
+.services-more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+/* Handy: vier Menüpunkte passen nicht nebeneinander, "Start" übernimmt das Logo */
+@media (max-width: 480px) {
+  .nav .nav-start {
+    display: none;
+  }
+  .offer-tab {
+    min-height: 40px;
+    padding: 0 13px 0 11px;
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 380px) {
+  .nav a {
+    padding: 8px 8px;
+    font-size: 0.88rem;
+  }
+  .stage h1 {
+    font-size: 2rem;
+  }
+  .offer-head h2 {
+    font-size: 1.7rem;
+  }
+}
