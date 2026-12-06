@@ -5,7 +5,7 @@ läuft kostenlos auf **GitHub Pages**. Funktioniert auf Desktop und Handy.
 
 | Seite | Inhalt |
 | --- | --- |
-| `index.html` (Start) | Über mich, Leistungen, neuester Instagram-Post, neueste YouTube-Videos, Link-Button zu Fancy Bio, Kontakt |
+| `index.html` (Start) | Über mich, Was ich mache, neueste Instagram-Posts, Anfrage-Kacheln und Kontakt (Hell/Dunkel-Schalter im Menü) |
 | `portfolio.html` (Portfolio) | Projekt-Übersicht (Shootings) mit Filter → Tippen öffnet das ganze Shooting mit Fotos & Videos → Großansicht |
 | `impressum.html` | Impressum & Datenschutz (Platzhalter – bitte ausfüllen!) |
 
@@ -161,6 +161,9 @@ Besucher laden also nichts von Behold oder Instagram. Sofort aktualisieren: auf 
 Prüfe außerdem in `js/config.js`, ob `username` dein richtiger Instagram-Name ist.
 
 ## 3. YouTube: immer das neueste Video
+
+> Seit Dezember 2026 ist der YouTube-Bereich auf der Startseite ausgeblendet (das neueste Video war von 2023).
+> Zum Zurückholen den Abschnitt aus dem Branch `backup-vor-redesign` in `index.html` übernehmen und `js/youtube.js` wieder einbinden.
 
 Auf der Startseite erscheint automatisch dein **neuestes YouTube-Video** groß (mit Titel und Datum).
 Ein Klick öffnet das Video auf YouTube. Dafür brauchst du nur deine **Kanal-ID**

@@ -30,15 +30,24 @@ Antworten an Nikolaj auf Deutsch.
 
 ## Design (Stand Dezember 2026)
 **Stand vor dem Redesign (6.12.2026) liegt im Branch `backup-vor-redesign`.**
-**Entwurf 3 ist seit 5.12.2026 live.** Die Seite davor (mit Collage) liegt als Backup im Branch
+**Seit 6.12.2026 ist Entwurf 4 live:** Entwurf 3 als Grundlage, dazu Hell/Dunkel-Schalter im Menü (Sonne/Mond,
+`data-theme` auf `<html>`, ohne Wahl gilt die Geräteeinstellung, gemerkt in localStorage „theme“; helle Farben
+am Ende von css/style.css), Kacheln ohne Foto kräftig orange, Etiketten ohne Nummern, Analog nur als kleiner Link
+bei „Über mich“, YouTube-Bereich und „Alle Links“-Block auf der Startseite entfernt (youtube.js bleibt im Repo).
+Ein Magazin-Entwurf (Serifenschrift, beiger Grund, Orange nur als Akzent) gefiel nicht: **Orange muss kräftig
+sein**, Syne + Inter bleiben, Analog soll wenig Aufmerksamkeit bekommen (eher für ihn und Privatkunden).
+**Entwurf 3 war seit 5.12.2026 live.** Die Seite davor (mit Collage) liegt als Backup im Branch
 `backup-alte-version`; die drei Entwürfe als Branches `entwurf-1` bis `entwurf-3`.
 - Seit 5.12.2026 gibt es `leistungen.html` (Menüpunkt „Leistungen“): Kategorien zum Antippen, nur deren Pakete
   erscheinen (js/leistungen.js). Keine Preise. Stand davor als Backup im Branch `backup-vor-leistungen`.
 - Pakete, Kategorien und Extras stehen in `js/leistungen-daten.js` (eine Quelle für Leistungen-Seite und Anfrage).
+  Fotobox (seit 6.12.2026): viertes Paket bei Events (Sofortdruck, Requisiten, vor Ort; kein Hintergrund),
+  Hinweis bei Hochzeiten. Foto der Box fehlt noch, dann `bild:` bei Events eintragen.
 - Seit 5.12.2026 statt Kontaktformular der **Anfrage-Assistent** (`js/anfrage.js`, 5 Schritte im Fenster):
   Menü-Button „Anfragen“ (Handy: Brief-Knopf), Kacheln unten auf der Startseite, „Paket anfragen“ auf der
   Leistungen-Seite (`data-anfrage…`-Attribute), Links mit `?art=…&paket=…`. Stand davor im Branch
-  `backup-vor-anfrage-assistent`. Am Handy zeigt das Menü Start, Portfolio, Leistungen und den Brief-Knopf.
+  `backup-vor-anfrage-assistent`. Bis 640 px zeigt das Menü Portfolio, Leistungen, den Hell/Dunkel-Schalter und
+  (bis 560 px) den Brief-Knopf; „Start“ fällt dort weg, das Logo führt zur Startseite.
 - Seit 5.12.2026 gehen Anfragen an ein **Google Apps Script** im Business-Konto (nikolajtry.media@gmail.com):
   Mail von seinem Gmail, Eintrag in Notion „TRy-Media – Anfragen“, Zeile in Google-Tabelle „TRy.media Anfragen“.
   Code und Anleitung in `tools/google-anfragen/`, Web-App-URL in `js/config.js` (`kontakt.formEndpoint`).
