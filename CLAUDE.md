@@ -29,6 +29,7 @@ Antworten an Nikolaj auf Deutsch.
   das Vorschaubild von i.ytimg.com. Datenschutzerklärung steht in impressum.html#datenschutz.
 
 ## Design (Stand Dezember 2026)
+**Stand vor dem Redesign (6.12.2026) liegt im Branch `backup-vor-redesign`.**
 **Entwurf 3 ist seit 5.12.2026 live.** Die Seite davor (mit Collage) liegt als Backup im Branch
 `backup-alte-version`; die drei Entwürfe als Branches `entwurf-1` bis `entwurf-3`.
 - Seit 5.12.2026 gibt es `leistungen.html` (Menüpunkt „Leistungen“): Kategorien zum Antippen, nur deren Pakete
