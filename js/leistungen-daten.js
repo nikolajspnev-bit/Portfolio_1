@@ -55,7 +55,7 @@ window.LEISTUNGEN = {
     {
       id: "events",
       titel: "Events",
-      text: "Geburtstage, private Feiern, Vereins- und Firmenevents, unauffällig begleitet.",
+      text: "Geburtstage, private Feiern, Vereins- und Firmenevents, unauffällig begleitet. Auf Wunsch mit Fotobox.",
       anfrage: "Event anfragen",
       pakete: [
         { name: "Stundensatz", tag: "Flexibel",
@@ -64,7 +64,10 @@ window.LEISTUNGEN = {
           punkte: ["3 Stunden Begleitung", "ca. 80 bis 100 bearbeitete Bilder", "Gruppenfoto inklusive", "Vorschau-Bilder nach 48 h"] },
         { name: "Halbtag / Ganztag", tag: "Größere Anlässe",
           punkte: ["Halbtag 4 Stunden, Ganztag 8 Stunden", "ca. 100 bearbeitete Bilder", "Ablaufplanung vorab", "Vorschau-Bilder nach 48 h"] },
+        { name: "Fotobox", tag: "Mit Sofortdruck",
+          punkte: ["Fotobox für deine Gäste", "Bilder sofort ausgedruckt zum Mitnehmen", "Requisiten für lustige Fotos", "Aufbau und Betreuung vor Ort", "alle Bilder digital in der Online-Galerie"] },
       ],
+      hinweis: "Die Fotobox gibt es auch zusätzlich zu einem Event- oder Hochzeitspaket.",
     },
     {
       id: "hochzeiten",
@@ -79,6 +82,7 @@ window.LEISTUNGEN = {
         { name: "Ganztag",
           punkte: ["8 Stunden Begleitung", "Getting Ready bis Party", "Paarshooting", "ca. 200 bearbeitete Bilder"] },
       ],
+      hinweis: "Auf Wunsch mit Fotobox und Sofortdruck für eure Gäste.",
     },
     {
       id: "business",

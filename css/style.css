@@ -2984,8 +2984,8 @@ fieldset.field {
   margin-top: clamp(28px, 4vw, 44px);
 }
 
-/* Handy: vier Menüpunkte passen nicht nebeneinander, "Start" übernimmt das Logo */
-@media (max-width: 480px) {
+/* Handy und kleines Tablet: Menüpunkte passen nicht nebeneinander, "Start" übernimmt das Logo */
+@media (max-width: 560px) {
   /* Kontakt als Brief-Symbol, damit Start, Portfolio und Leistungen nebeneinander passen */
   .nav .nav-kontakt {
     display: grid;
@@ -3031,13 +3031,13 @@ fieldset.field {
   }
 }
 
-/* Kontakt-Symbol im Menü nur am Handy (siehe max-width: 480px) */
+/* Kontakt-Symbol im Menü nur am Handy (siehe max-width: 560px) */
 .nav-icon {
   display: none;
   width: 18px;
   height: 18px;
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .page-stage .nav .nav-kontakt {
     color: var(--on-orange);
   }
@@ -3058,7 +3058,7 @@ fieldset.field {
   background: var(--orange-2);
   color: var(--on-orange);
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .nav a.nav-kontakt {
     margin-left: 2px;
     padding: 0;
@@ -3655,5 +3655,179 @@ html.is-anfrage-open {
     width: 36px;
     height: 36px;
     margin-left: 0;
+  }
+}
+
+/* ============================================================
+   Hell / Dunkel (Schalter im Menü, js/main.js)
+   Ohne eigene Wahl gilt die Einstellung des Geräts. Dunkel bleibt die Grundfarbe:
+   alles oben bei :root ist der dunkle Look, hier stehen nur die hellen Abweichungen.
+   ============================================================ */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f4f0;
+  --bg-2: #eeeae3;
+  --surface: #ffffff;
+  --surface-2: #e8e3db;
+  --line: #ddd7ce;
+  --text: #17140f;
+  --muted: #5d5850;
+  --orange-soft: rgba(255, 120, 0, 0.12);
+}
+/* Was immer auf einem Foto oder dunklem Grund liegt, behält die hellen Schriftfarben */
+html[data-theme="light"] .stage,
+html[data-theme="light"] .hero-new,
+html[data-theme="light"] .project-badge,
+html[data-theme="light"] .insta-caption,
+html[data-theme="light"] .lightbox {
+  color-scheme: dark;
+  color: var(--text);
+  --text: #f4f1ec;
+  --muted: #a6a29c;
+  --line: #2b2b30;
+  --surface: #19191c;
+  --surface-2: #222226;
+}
+
+/* Menüleiste */
+html[data-theme="light"] .site-header {
+  background: rgba(246, 244, 240, 0.84);
+}
+html[data-theme="light"] .page-stage .site-header {
+  background: transparent;
+}
+html[data-theme="light"] .page-stage .site-header.is-scrolled {
+  background: rgba(246, 244, 240, 0.88);
+}
+html[data-theme="light"] .page-stage .site-header.is-scrolled .nav a:not(.nav-kontakt) {
+  color: var(--muted);
+}
+html[data-theme="light"] .page-stage .site-header.is-scrolled .nav a:not(.nav-kontakt):hover {
+  color: var(--text);
+}
+html[data-theme="light"] .page-stage .site-header.is-scrolled .nav a[aria-current="page"] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Logo: weiße Schrift auf Dunkel und auf dem Foto, dunkle Schrift auf Hell */
+html:not([data-theme="light"]) .logo-on-light,
+html[data-theme="light"] .logo-on-dark {
+  display: none !important;
+}
+@media (min-width: 480px) {
+  html[data-theme="light"] .page-stage .site-header:not(.is-scrolled) .logo-on-dark {
+    display: block !important;
+  }
+  html[data-theme="light"] .page-stage .site-header:not(.is-scrolled) .logo-on-light {
+    display: none !important;
+  }
+}
+
+/* Schalter */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-left: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.4s var(--ease);
+}
+.theme-toggle:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  transform: rotate(-18deg);
+}
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+html[data-theme="light"] .theme-toggle .icon-sun,
+html:not([data-theme="light"]) .theme-toggle .icon-moon {
+  display: none;
+}
+.page-stage .site-header:not(.is-scrolled) .theme-toggle {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+.page-stage .site-header:not(.is-scrolled) .theme-toggle:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+@media (max-width: 480px) {
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    margin-left: 0;
+  }
+}
+
+/* ============================================================
+   Kacheln ohne eigenes Foto: kräftig orange statt dunkel
+   ============================================================ */
+.a-tile.is-icon {
+  border-color: transparent;
+  background: var(--orange);
+  color: var(--on-orange);
+}
+.a-tile.is-icon::after {
+  display: none;
+}
+.a-tile.is-icon .a-tile-icon,
+.a-tile.is-icon .a-tile-num {
+  color: var(--on-orange);
+}
+.a-tile.is-icon .a-tile-name {
+  text-shadow: none;
+}
+.a-tile.is-icon:hover,
+.a-tile.is-icon:focus-visible {
+  border-color: transparent;
+  background: var(--orange-2);
+}
+.a-tile.is-icon[aria-pressed="true"] {
+  border-color: var(--on-orange);
+}
+.a-tile.is-icon .a-tile-check {
+  background: var(--on-orange);
+  color: var(--orange);
+}
+
+/* Schwerpunkte unter "Über mich": "Analog auf Film" führt zu den Analog-Bildern */
+.tags a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.tags a::after {
+  content: " →";
+  color: var(--orange);
+}
+.tags a:hover {
+  color: var(--orange);
+}
+/* Handy und kleines Tablet: "Start" fällt weg (das Logo führt zur Startseite), damit der Hell/Dunkel-Schalter Platz hat */
+@media (max-width: 640px) {
+  .nav .nav-start {
+    display: none;
+  }
+}
+/* Vier Pakete (z. B. Events mit Fotobox): zwei pro Reihe, auf großen Bildschirmen alle vier nebeneinander */
+@media (min-width: 700px) {
+  .packages.is-four,
+  .a-pakete.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .packages.is-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

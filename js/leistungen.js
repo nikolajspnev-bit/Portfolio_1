@@ -77,7 +77,7 @@
       panel.appendChild(list);
     } else {
       var pakete = entry.pakete || [];
-      var grid = el("div", { class: "packages" + (pakete.length === 2 ? " is-two" : "") });
+      var grid = el("div", { class: "packages" + (pakete.length === 2 ? " is-two" : pakete.length === 4 ? " is-four" : "") });
       pakete.forEach(function (paket, i) {
         var tagText = paket.beliebt ? paket.tag || "Beliebt" : paket.tag;
         var card = el("article", { class: "package" + (paket.beliebt ? " is-hot" : "") }, [

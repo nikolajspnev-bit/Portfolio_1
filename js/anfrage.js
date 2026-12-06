@@ -243,7 +243,7 @@
     while (section.children.length > 1) section.removeChild(section.lastChild);
     if (!kategorie || !kategorie.pakete) return;
     section.appendChild(el("p", { class: "a-sub", text: kategorie.titel + ". Du kannst später alles noch ändern." }));
-    var list = el("div", { class: "a-pakete" + (kategorie.pakete.length === 2 ? " is-two" : "") });
+    var list = el("div", { class: "a-pakete" + (kategorie.pakete.length === 2 ? " is-two" : kategorie.pakete.length === 4 ? " is-four" : "") });
     kategorie.pakete.forEach(function (paket) {
       var badge = paket.beliebt ? paket.tag || "Beliebt" : paket.tag;
       var card = el("button", { type: "button", class: "a-paket" + (paket.beliebt ? " is-hot" : ""), "aria-pressed": state.paket === paket.name ? "true" : "false" }, [

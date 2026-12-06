@@ -39,6 +39,43 @@
     node.textContent = new Date().getFullYear();
   });
 
+  /* ---------- Hell / Dunkel ----------
+   * Ohne eigene Wahl gilt die Einstellung des Geräts (das setzt das kleine Skript im <head>).
+   * Ein Tipp auf den Schalter merkt sich die Wahl im Browser (localStorage "theme"), nur auf diesem Gerät. */
+  var root = document.documentElement;
+  var systemLight = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var storedTheme = function () {
+    try {
+      var t = localStorage.getItem("theme");
+      return t === "light" || t === "dark" ? t : "";
+    } catch (e) {
+      return "";
+    }
+  };
+  var applyTheme = function (theme) {
+    root.setAttribute("data-theme", theme);
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#f6f4f0" : "#0d0d0e");
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+      button.setAttribute("aria-label", theme === "light" ? "Dunkles Design einschalten" : "Helles Design einschalten");
+    });
+  };
+  applyTheme(storedTheme() || (systemLight && systemLight.matches ? "light" : "dark"));
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      applyTheme(next);
+    });
+  });
+  if (systemLight && systemLight.addEventListener) {
+    systemLight.addEventListener("change", function (event) {
+      if (!storedTheme()) applyTheme(event.matches ? "light" : "dark");
+    });
+  }
+
   /* ---------- Header-Linie beim Scrollen ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
