@@ -72,3 +72,9 @@ Unten in der Mail steht dann „Notion: nicht eingetragen“.
 - **Grenzen:** Google erlaubt mit einem kostenlosen Konto rund 100 solcher Mails pro Tag. Das reicht locker.
   Gegen Spam-Fluten nimmt das Skript höchstens 30 Anfragen pro Stunde an.
 - **Fehler nachsehen:** im Skript-Editor links „Ausführungen“.
+- **Mini-CRM (seit 13.12.2026):** Das Skript füllt in Notion zusätzlich „Quelle“ (Website), „Termin“ (aus dem
+  Wunschtermin), „Ort“, „Leistung“ (das gewählte Paket aus „Leistungen & Preise“), bei Business-Anfragen
+  „Kundentyp“ und schreibt eine Ablauf-Checkliste in die Seite. Die Paket-Zuordnung steht oben im Code bei
+  `NOTION_LEISTUNG`. Damit die Leistung verknüpft werden kann, braucht die Verbindung **TRy.media Website** auch
+  Zugriff auf die Seite **„TRy-Media – Angebote & Lexware“** (dort •••, „Verbindungen“). Fehlt der Zugriff, trägt
+  das Skript die Anfrage einfach ohne Leistung ein.

@@ -26,12 +26,52 @@ const NOTION_KATEGORIE = {
   portraits: "Portrait",
   automotive: "Auto",
   events: "Event",
-  hochzeiten: "Event",
+  hochzeiten: "Hochzeit",
   business: "Business",
   produktbilder: "Business",
   "social-video": "Social Media / Video",
   sonstiges: "Sonstiges",
 };
+
+// Paket auf der Website → Seite in "TRy-Media – Leistungen & Preise" (Notion)
+// Schlüssel: Kategorie der Website + "|" + Name des Pakets aus js/leistungen-daten.js
+const NOTION_LEISTUNG = {
+  "portraits|Mini": "43540933-f3d2-81bc-81d0-d15054dac292",
+  "portraits|Classic": "43540933-f3d2-81b1-b22d-db08499fe13c",
+  "portraits|Premium": "43540933-f3d2-8134-b43b-fb8ea7173dbd",
+  "automotive|Static": "43540933-f3d2-8124-a7fb-d8071f322763",
+  "automotive|Classic": "43540933-f3d2-816d-a157-e8d333b22863",
+  "automotive|After Dark": "43540933-f3d2-816a-808e-dbd181dcfec7",
+  "events|Stundensatz": "43540933-f3d2-812f-a67a-c74871cb84fa",
+  "events|Party 3h": "43540933-f3d2-8151-ba07-d553adccc0e2",
+  "events|Fotobox": "43540933-f3d2-81c7-9cec-f744f6d02fc8",
+  "hochzeiten|Standesamt": "43540933-f3d2-81a9-83fe-d5d077108e06",
+  "hochzeiten|Halbtag": "43540933-f3d2-8105-81b8-ec84cca4b289",
+  "hochzeiten|Ganztag": "43540933-f3d2-813c-b0e4-db29cbc463c3",
+  "business|Personen": "43540933-f3d2-81fb-b8bc-cac4b044db61",
+  "business|Team-Portraits": "43540933-f3d2-8104-b3c3-e961635844fd",
+  "business|Business Content": "43540933-f3d2-81b4-86ba-c62102de0cb4",
+  "produktbilder|Produkt Basic": "43540933-f3d2-8104-9e9b-de07d3469476",
+  "produktbilder|Produkt Plus": "43540933-f3d2-81a4-b7ff-e7796677e1af",
+  "social-video|Reel Single": "43540933-f3d2-8176-8c18-d29a7d0a14bf",
+  "social-video|Content Paket": "43540933-f3d2-81ec-a01f-fc259d2128d7",
+  "social-video|Aftermovie": "43540933-f3d2-81d4-a6fd-f942b9d80b2b",
+};
+
+// Ablauf-Checkliste, die jede neue Anfrage in Notion als Seiteninhalt bekommt
+const NOTION_CHECKLISTE = [
+  "Erstantwort gesendet (Mail Erstantwort)",
+  "Im Angebotsrechner kalkuliert",
+  "Angebotsposten eingetragen, Anfahrt km gesetzt",
+  "Angebot in Lexware angelegt, Nummer bei \"Lexware Angebot\" eingetragen",
+  "Angebot gesendet (Mail Angebot), Follow-up in 4 Tagen gesetzt",
+  "Gebucht, Termin eingetragen, Mail Buchung gesendet",
+  "Anzahlung erhalten",
+  "Shooting erledigt",
+  "Bilder geliefert, Galerie-Link eingetragen, Mail Bilder fertig gesendet",
+  "Rechnung in Lexware geschrieben und bezahlt",
+  "Portfolio-Freigabe geklärt",
+];
 
 // Seite, von der die Anfrage kam
 const SEITEN = { "index.html": "Startseite", "leistungen.html": "Leistungen", "portfolio.html": "Portfolio", "impressum.html": "Impressum" };
@@ -161,6 +201,19 @@ function inNotion(a, jetzt) {
   const termin = [a.wunschtermin, a.ort].filter(Boolean).join(", ");
   if (termin) properties.Wunschtermin = { rich_text: richText(termin) };
 
+  // Felder für das Mini-CRM (Quelle, Termin, Ort, Leistung, Kundentyp)
+  properties.Quelle = { select: { name: "Website" } };
+  if (a.paket && /^Fotobox/i.test(a.paket)) properties.Kategorie = { select: { name: "TRy-Booth" } };
+  if (a.ort) properties.Ort = { rich_text: richText(a.ort) };
+  const datum = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(a.wunschtermin || "");
+  if (datum) properties.Termin = { date: { start: datum[3] + "-" + datum[2] + "-" + datum[1] } };
+  const leistung = NOTION_LEISTUNG[a.kategorie + "|" + (a.paket || "")];
+  if (leistung) properties.Leistung = { relation: [{ id: leistung }] };
+  if (a.kategorie === "business" || a.kategorie === "produktbilder") properties.Kundentyp = { select: { name: "Business" } };
+  const checkliste = NOTION_CHECKLISTE.map(function (punkt) {
+    return { object: "block", type: "to_do", to_do: { rich_text: [{ type: "text", text: { content: punkt } }], checked: false } };
+  });
+
   // zwei Wege, je nach Notion-Version; der zweite nur, falls der erste nicht klappt
   const versuche = [
     {
@@ -186,12 +239,18 @@ function inNotion(a, jetzt) {
       contentType: "application/json",
       muteHttpExceptions: true,
       headers: headers,
-      payload: JSON.stringify({ parent: versuche[i].parent, properties: properties }),
+      payload: JSON.stringify({ parent: versuche[i].parent, properties: properties, children: checkliste }),
     });
     const code = res.getResponseCode();
     if (code >= 200 && code < 300) return { url: JSON.parse(res.getContentText()).url || "", nr: nr || 0, fehler: "" };
     fehler = code + " " + res.getContentText().slice(0, 300);
     if (code === 401 || code === 429) break; // falscher Schlüssel oder zu viele Anfragen: zweiter Weg hilft nicht
+    // Verknüpfung zur Leistung klappt nur, wenn die Verbindung auch "Leistungen & Preise" sehen darf:
+    // sonst ohne Leistung noch einmal versuchen, damit die Anfrage trotzdem in Notion landet
+    if (properties.Leistung && (code === 400 || code === 404)) {
+      delete properties.Leistung;
+      i--;
+    }
   }
   return { url: "", nr: 0, fehler: fehler };
 }

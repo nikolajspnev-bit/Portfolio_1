@@ -54,6 +54,12 @@ sein**, Syne + Inter bleiben, Analog soll wenig Aufmerksamkeit bekommen (eher f�
   Code.gs geändert → Nikolaj muss es im Editor einfügen und als neue Version bereitstellen.
   Mail geht an das Business-Konto plus BCC an nikolajspnev@gmail.com (Selbst-Mails leitet Gmail nicht weiter).
   Notion-Spalte „Nr“ ist eine Zahl (höchste Nr + 1, vergibt das Skript); Notions eigene ID-Spalte zählt mit Lücken.
+- Seit 13.12.2026 ist „TRy-Media – Anfragen“ ein **Mini-CRM**: neue Felder (Quelle, Termin, Anrede, Kundentyp,
+  Angebotsposten, Auftragswert, Anzahlung, Follow-up, Lexware-Nummern, Absagegrund …), Formeln für fertige Mail-Texte
+  und Lexware-Blöcke, Tabs Pipeline/Offene Angebote/Aufträge/Kalender/Auswertung (12 Diagramme, Notion-Maximum).
+  Zusatzseite „TRy-Media – Angebote & Lexware“ (privat in Notion) mit „Leistungen & Preise“ (Preisliste 2026 als
+  Datenbank), „Angebotsposten“ und „E-Mail-Vorlagen“. Bestehende Spalten nicht umbenennen oder Typ ändern:
+  das Apps Script und die Aufgabe „Anfragen sortieren“ schreiben hinein.
   Zurück zu FormSubmit: URL in config.js tauschen; Stand davor im Branch `backup-vor-google-anfragen`.
 - `entwurf-1`: ruhig im Apple-Stil (Inter, Vollbild-Foto, „Ausgewählte Arbeiten“). Feedback: zu langweilig.
 - `entwurf-2`: Poster-Stil (Filmstreifen, oranges Laufband, Projekt-Mosaik, Leistungen in Riesenschrift,
