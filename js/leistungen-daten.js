@@ -15,6 +15,7 @@
  *               tag: "Golden Hour / Night"   kleine Zeile über dem Namen
  *               beliebt: true                 orange hervorgehoben (tag wird dann zum Abzeichen)
  *   hinweis   optional, kleiner Text unter den Paketen
+ *   extras    optional, eigene Extras dieser Kategorie im Anfrage-Assistenten (sonst gelten die allgemeinen unten)
  *
  * Bei den Extras bestimmt "waehlbar: true", ob man sie im Formular antippen kann.
  * Keine Gedankenstriche in den Texten verwenden.
@@ -64,10 +65,8 @@ window.LEISTUNGEN = {
           punkte: ["3 Stunden Begleitung", "ca. 80 bis 100 bearbeitete Bilder", "Gruppenfoto inklusive", "Vorschau-Bilder nach 48 h"] },
         { name: "Halbtag / Ganztag", tag: "Größere Anlässe",
           punkte: ["Halbtag 4 Stunden, Ganztag 8 Stunden", "ca. 100 bearbeitete Bilder", "Ablaufplanung vorab", "Vorschau-Bilder nach 48 h"] },
-        { name: "Fotobox", tag: "Mit Sofortdruck",
-          punkte: ["Fotobox für deine Gäste", "Bilder sofort ausgedruckt zum Mitnehmen", "Requisiten für lustige Fotos", "Aufbau und Betreuung vor Ort", "alle Bilder digital in der Online-Galerie"] },
       ],
-      hinweis: "Die Fotobox gibt es auch zusätzlich zu einem Event- oder Hochzeitspaket.",
+      hinweis: "Die Fotobox TRy-Booth kannst du zu jedem Event dazubuchen.",
     },
     {
       id: "hochzeiten",
@@ -82,7 +81,29 @@ window.LEISTUNGEN = {
         { name: "Ganztag",
           punkte: ["8 Stunden Begleitung", "Getting Ready bis Party", "Paarshooting", "ca. 200 bearbeitete Bilder"] },
       ],
-      hinweis: "Auf Wunsch mit Fotobox und Sofortdruck für eure Gäste.",
+      hinweis: "Auf Wunsch mit Fotobox TRy-Booth und Sofortdruck für eure Gäste.",
+    },
+    {
+      id: "fotobox",
+      titel: "Fotobox",
+      text: "Meine eigene Fotobox TRy-Booth für Geburtstage, Hochzeiten und Firmenfeiern: Deine Gäste machen ihre Fotos selbst und nehmen sie direkt mit.",
+      anfrage: "Fotobox anfragen",
+      pakete: [
+        { name: "Digital", tag: "Ohne Drucke",
+          punkte: ["bis zu 4 Stunden", "Fotos per QR Code oder Mail aufs Handy", "Rahmen mit Eventname", "Online-Galerie aller Bilder", "Lieferung, Aufbau, Abbau und Einweisung"] },
+        { name: "Party", tag: "Geburtstag & Feier",
+          punkte: ["bis zu 5 Stunden", "bis 200 Drucke 10 x 15 inklusive", "zusätzlich QR Code und Mail", "Rahmen mit Eventname", "Online-Galerie, Lieferung, Aufbau, Abbau und Einweisung"] },
+        { name: "Hochzeit", tag: "Ganzer Abend", beliebt: true,
+          punkte: ["bis zu 8 Stunden", "bis 400 Drucke 10 x 15 inklusive", "eigener Rahmen mit euren Namen und dem Datum", "Online-Galerie, Lieferung, Aufbau, Abbau und Einweisung"] },
+      ],
+      hinweis: "Requisiten sind immer dabei. Dazubuchbar: weitere Drucke, längere Mietdauer und Betreuung vor Ort. Zusammen mit einem Foto-Paket wird die Fotobox günstiger.",
+      // eigene Extras im Anfrage-Assistenten (statt der allgemeinen Extras unten)
+      extras: [
+        { name: "Weitere Drucke", text: "je 100 zusätzliche Drucke 10 x 15" },
+        { name: "Längere Mietdauer", text: "über die Paketzeit hinaus" },
+        { name: "Betreuung vor Ort", text: "ich lege Papier nach und helfe deinen Gästen" },
+        { name: "Mit Foto-Paket", text: "Fotos vom Event und Fotobox aus einer Hand" },
+      ],
     },
     {
       id: "business",

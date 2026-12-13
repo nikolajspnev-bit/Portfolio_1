@@ -54,6 +54,7 @@
     hochzeiten: SVG('<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="m10 4 2 3 2-3"/>', 1.6),
     produktbilder: SVG('<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/>', 1.6),
     sonstiges: SVG('<path d="M12 5v14M5 12h14"/>', 1.6),
+    fotobox: SVG('<rect x="5" y="2" width="14" height="13" rx="2"/><circle cx="12" cy="8.5" r="3"/><path d="M12 15v4M8 22l4-3 4 3"/>', 1.6),
     kamera: SVG('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>', 1.6),
   };
 
@@ -277,10 +278,30 @@
     setTimeout(next, calm ? 0 : 260);
   }
 
-  // Schritt 3: Extras
+  // Schritt 3: Extras (eine Kategorie kann eigene Extras haben, z. B. die Fotobox)
+  function extrasFor(id) {
+    var kategorie = findKategorie(id);
+    return kategorie && kategorie.extras ? kategorie.extras : EXTRAS;
+  }
   function buildExtras() {
     var nextBtn = el("button", { type: "button", class: "btn btn-primary" });
-    var list = el("div", { class: "a-extras" }, EXTRAS.map(function (extra) {
+    var list = el("div", { class: "a-extras" });
+    nextBtn.addEventListener("click", next);
+    var section = stepShell("extras", "Noch Extras dazu?", "Optional. Einfach antippen, was du zusätzlich möchtest.", [list, actions([nextBtn])]);
+    section._next = nextBtn;
+    section._list = list;
+    return section;
+  }
+  function renderExtras() {
+    var liste = extrasFor(state.kategorie);
+    var namen = liste.map(function (extra) { return extra.name; });
+    // Extras einer anderen Kategorie fallen weg, wenn die Kategorie wechselt
+    state.extras = state.extras.filter(function (name) { return namen.indexOf(name) !== -1; });
+    var list = steps.extras._list;
+    if (list._fuer === liste) return;
+    list._fuer = liste;
+    list.textContent = "";
+    liste.forEach(function (extra) {
       var button = el("button", { type: "button", class: "a-extra", "aria-pressed": "false", "data-extra": extra.name }, [
         el("span", { class: "a-extra-text" }, [el("strong", { text: extra.name }), extra.text ? el("span", { text: extra.text }) : null]),
         el("span", { class: "a-extra-check", html: ICONS.check }),
@@ -291,12 +312,8 @@
         else state.extras.splice(i, 1);
         markExtras();
       });
-      return button;
-    }));
-    nextBtn.addEventListener("click", next);
-    var section = stepShell("extras", "Noch Extras dazu?", "Optional. Einfach antippen, was du zusätzlich möchtest.", [list, actions([nextBtn])]);
-    section._next = nextBtn;
-    return section;
+      list.appendChild(button);
+    });
   }
   function markExtras() {
     steps.extras.querySelectorAll(".a-extra").forEach(function (button) {
@@ -460,7 +477,10 @@
       steps.kontakt.querySelector("#a-nachricht").placeholder =
         state.paket === EIGENES ? "Was stellst du dir vor? Anlass, Umfang, Anzahl Bilder oder Videos, Stil …" : "Idee, Anzahl Personen, Fahrzeug, Stil …";
     }
-    if (id === "extras") markExtras();
+    if (id === "extras") {
+      renderExtras();
+      markExtras();
+    }
     if (id === "kategorie") markTiles();
     Object.keys(steps).forEach(function (key) {
       var section = steps[key];

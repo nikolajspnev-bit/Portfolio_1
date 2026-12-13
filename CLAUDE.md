@@ -41,8 +41,10 @@ sein**, Syne + Inter bleiben, Analog soll wenig Aufmerksamkeit bekommen (eher f�
 - Seit 5.12.2026 gibt es `leistungen.html` (Menüpunkt „Leistungen“): Kategorien zum Antippen, nur deren Pakete
   erscheinen (js/leistungen.js). Keine Preise. Stand davor als Backup im Branch `backup-vor-leistungen`.
 - Pakete, Kategorien und Extras stehen in `js/leistungen-daten.js` (eine Quelle für Leistungen-Seite und Anfrage).
-  Fotobox (seit 6.12.2026): viertes Paket bei Events (Sofortdruck, Requisiten, vor Ort; kein Hintergrund),
-  Hinweis bei Hochzeiten. Foto der Box fehlt noch, dann `bild:` bei Events eintragen.
+  Fotobox: seit 13.12.2026 eigene Kategorie `fotobox` („Fotobox“, Marke TRy-Booth im Text) mit den drei Paketen
+  der Preisliste 2026 (Digital, Party, Hochzeit) und eigenen `extras` (Drucke, Mietdauer, Betreuung, mit Foto-Paket);
+  Kategorien ohne `extras` zeigen die allgemeinen Extras. Bei Events und Hochzeiten nur ein Hinweis auf die Fotobox.
+  Foto der Box fehlt noch, dann `bild:` bei `fotobox` eintragen. „Sonstiges“ ist im Assistenten eine breite Leiste.
 - Seit 5.12.2026 statt Kontaktformular der **Anfrage-Assistent** (`js/anfrage.js`, 5 Schritte im Fenster):
   Menü-Button „Anfragen“ (Handy: Brief-Knopf), Kacheln unten auf der Startseite, „Paket anfragen“ auf der
   Leistungen-Seite (`data-anfrage…`-Attribute), Links mit `?art=…&paket=…`. Stand davor im Branch

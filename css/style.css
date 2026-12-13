@@ -3831,3 +3831,39 @@ html:not([data-theme="light"]) .theme-toggle .icon-moon {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* "Sonstiges" als breite Leiste unter den Kacheln (Startseite und Anfrage-Assistent),
+   damit die Kacheln darüber immer volle Reihen bilden */
+.a-tiles .a-tile[data-kat="sonstiges"] {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  min-height: 72px;
+}
+.a-tiles .a-tile[data-kat="sonstiges"] .a-tile-num {
+  display: none;
+}
+.a-tiles .a-tile[data-kat="sonstiges"] .a-tile-name {
+  top: 50%;
+  bottom: auto;
+  left: 18px;
+  transform: translateY(-50%);
+}
+.a-tiles .a-tile[data-kat="sonstiges"] .a-tile-icon {
+  inset: 0 18px 0 auto;
+  width: 40px;
+}
+.a-tiles .a-tile[data-kat="sonstiges"] .a-tile-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Anfrage-Assistent: Schritte ohne Knopfleiste unten (z. B. Paketwahl) bekommen Luft zum unteren Rand */
+.a-step:not(:has(> .a-actions))::after {
+  content: "";
+  display: block;
+  height: clamp(22px, 3.4vw, 34px);
+}
+.a-step > .a-note {
+  margin-top: 16px;
+  line-height: 1.5;
+}

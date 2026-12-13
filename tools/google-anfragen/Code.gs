@@ -30,6 +30,7 @@ const NOTION_KATEGORIE = {
   business: "Business",
   produktbilder: "Business",
   "social-video": "Social Media / Video",
+  fotobox: "TRy-Booth",
   sonstiges: "Sonstiges",
 };
 
@@ -44,7 +45,6 @@ const NOTION_LEISTUNG = {
   "automotive|After Dark": "43540933-f3d2-816a-808e-dbd181dcfec7",
   "events|Stundensatz": "43540933-f3d2-812f-a67a-c74871cb84fa",
   "events|Party 3h": "43540933-f3d2-8151-ba07-d553adccc0e2",
-  "events|Fotobox": "43540933-f3d2-81c7-9cec-f744f6d02fc8",
   "hochzeiten|Standesamt": "43540933-f3d2-81a9-83fe-d5d077108e06",
   "hochzeiten|Halbtag": "43540933-f3d2-8105-81b8-ec84cca4b289",
   "hochzeiten|Ganztag": "43540933-f3d2-813c-b0e4-db29cbc463c3",
@@ -56,6 +56,9 @@ const NOTION_LEISTUNG = {
   "social-video|Reel Single": "43540933-f3d2-8176-8c18-d29a7d0a14bf",
   "social-video|Content Paket": "43540933-f3d2-81ec-a01f-fc259d2128d7",
   "social-video|Aftermovie": "43540933-f3d2-81d4-a6fd-f942b9d80b2b",
+  "fotobox|Digital": "43540933-f3d2-8106-8a60-d0e5cdeb7079",
+  "fotobox|Party": "43540933-f3d2-81c7-9cec-f744f6d02fc8",
+  "fotobox|Hochzeit": "43540933-f3d2-8182-9af6-edaebd2f53b6",
 };
 
 // Ablauf-Checkliste, die jede neue Anfrage in Notion als Seiteninhalt bekommt
@@ -203,7 +206,6 @@ function inNotion(a, jetzt) {
 
   // Felder für das Mini-CRM (Quelle, Termin, Ort, Leistung, Kundentyp)
   properties.Quelle = { select: { name: "Website" } };
-  if (a.paket && /^Fotobox/i.test(a.paket)) properties.Kategorie = { select: { name: "TRy-Booth" } };
   if (a.ort) properties.Ort = { rich_text: richText(a.ort) };
   const datum = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(a.wunschtermin || "");
   if (datum) properties.Termin = { date: { start: datum[3] + "-" + datum[2] + "-" + datum[1] } };
