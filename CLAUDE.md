@@ -33,7 +33,8 @@ Antworten an Nikolaj auf Deutsch.
 **Seit 6.12.2026 ist Entwurf 4 live:** Entwurf 3 als Grundlage, dazu Hell/Dunkel-Schalter im Menü (Sonne/Mond,
 `data-theme` auf `<html>`, ohne Wahl gilt die Geräteeinstellung, gemerkt in localStorage „theme“; helle Farben
 am Ende von css/style.css), Kacheln ohne Foto kräftig orange, Etiketten ohne Nummern, Analog nur als kleiner Link
-bei „Über mich“, YouTube-Bereich und „Alle Links“-Block auf der Startseite entfernt (youtube.js bleibt im Repo).
+bei „Über mich“, „Alle Links“-Block auf der Startseite entfernt. Der YouTube-Bereich war kurz raus und steht
+seit 13.12.2026 auf Nikolajs Wunsch wieder unter Instagram (Kontakt danach ohne `section-alt`). Nicht ungefragt entfernen.
 Ein Magazin-Entwurf (Serifenschrift, beiger Grund, Orange nur als Akzent) gefiel nicht: **Orange muss kräftig
 sein**, Syne + Inter bleiben, Analog soll wenig Aufmerksamkeit bekommen (eher für ihn und Privatkunden).
 **Entwurf 3 war seit 5.12.2026 live.** Die Seite davor (mit Collage) liegt als Backup im Branch

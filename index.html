@@ -165,8 +165,30 @@
       </div>
     </section>
 
+    <!-- ================= YOUTUBE ================= -->
+    <section class="section section-alt" id="youtube">
+      <div class="container">
+        <div class="insta-head">
+          <div class="section-head reveal">
+            <span class="eyebrow">YouTube</span>
+            <h2>Neu auf <span class="accent">YouTube</span>.</h2>
+            <p>Mein neuestes Video, direkt von meinem Kanal. Klick drauf, um es auf YouTube anzusehen.</p>
+          </div>
+          <a class="btn btn-ghost reveal" href="https://www.youtube.com/@nikolajtry" target="_blank" rel="noopener" data-yt-channel>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9l5.4 3.1-5.4 3.1Z"/></svg>
+            <span data-yt-handle>@nikolajtry</span> abonnieren
+          </a>
+        </div>
+
+        <!-- wird von js/youtube.js gefüllt (Einstellungen in js/config.js, Daten in data/youtube.json) -->
+        <div data-yt-feed aria-live="polite">
+          <div class="insta-skeleton yt-skeleton" aria-label="YouTube-Videos werden geladen"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= KONTAKT ================= -->
-    <section class="section section-alt" id="kontakt">
+    <section class="section" id="kontakt">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Anfrage</span>
@@ -237,6 +259,7 @@
   <script src="js/projekte.js?v=20261213-1310"></script>
   <script src="js/media.js?v=20261213-1310"></script>
   <script src="js/main.js?v=20261213-1310"></script>
+  <script src="js/youtube.js?v=20261213-1310"></script>
   <script src="js/leistungen-daten.js?v=20261213-1310"></script>
   <script src="js/anfrage.js?v=20261213-1310"></script>
 </body>
