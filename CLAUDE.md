@@ -41,6 +41,9 @@ sein**, Syne + Inter bleiben, Analog soll wenig Aufmerksamkeit bekommen (eher f�
 `backup-alte-version`; die drei Entwürfe als Branches `entwurf-1` bis `entwurf-3`.
 - Seit 5.12.2026 gibt es `leistungen.html` (Menüpunkt „Leistungen“): Kategorien zum Antippen, nur deren Pakete
   erscheinen (js/leistungen.js). Keine Preise. Stand davor als Backup im Branch `backup-vor-leistungen`.
+  Seit 13.12.2026 darunter „So läuft's“ (5 Schritte, `.steps`) und „Gut zu wissen“ (häufige Fragen, `.faq`, `<details>`),
+  Inhalte aus den Konditionen der Preisliste 2026 (Anfahrt 30 km frei, 30 % Anzahlung ab 150 €, 24 h verschieben,
+  7 bis 14 Tage Lieferung, keine RAW, Nutzung, § 19 UStG). Ändern sich die Konditionen, dort mit anpassen.
 - Pakete, Kategorien und Extras stehen in `js/leistungen-daten.js` (eine Quelle für Leistungen-Seite und Anfrage).
   Fotobox: seit 13.12.2026 eigene Kategorie `fotobox` („Fotobox“, Marke TRy-Booth im Text) mit den drei Paketen
   der Preisliste 2026 (Digital, Party, Hochzeit) und eigenen `extras` (Drucke, Mietdauer, Betreuung, mit Foto-Paket);
