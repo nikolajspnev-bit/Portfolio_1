@@ -15,6 +15,8 @@ Antworten an Nikolaj auf Deutsch.
 - Sind Personen gut erkennbar, kurz nachfragen, ob sie mit der Veröffentlichung einverstanden sind.
 
 ## Texte und Technik
+- Texte, die Nikolaj irgendwo einfügen soll (Google-Profil, Mails, Notion, Instagram …), immer allein in einen
+  Code-Block zum Kopieren setzen. Erklärungen nur außerhalb davon, nie im selben Block oder dazwischen.
 - Keine Gedankenstriche (– oder —) in sichtbaren Texten; stattdessen Komma, Punkt oder Doppelpunkt.
   Ausnahme: der Projekttitel „E30 und E28 - Ausfahrt durch den Schwarzwald“ bleibt so.
 - Nach jeder Änderung an CSS/JS `python3 tools/version.py` ausführen (Cache-Versionen in den HTML-Dateien).
