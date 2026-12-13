@@ -49,6 +49,11 @@ sein**, Syne + Inter bleiben, Analog soll wenig Aufmerksamkeit bekommen (eher f�
   der Preisliste 2026 (Digital, Party, Hochzeit) und eigenen `extras` (Drucke, Mietdauer, Betreuung, mit Foto-Paket);
   Kategorien ohne `extras` zeigen die allgemeinen Extras. Bei Events und Hochzeiten nur ein Hinweis auf die Fotobox.
   Foto der Box fehlt noch, dann `bild:` bei `fotobox` eintragen. „Sonstiges“ ist im Assistenten eine breite Leiste.
+  Mietbedingungen der Fotobox (Haftung, Einverständniserklärung, ausfüllbares PDF) liegen in `tools/fotobox/`
+  (seit 13.12.2026). Sie gehen bei jedem Fotobox-Angebot mit: Angebotsrechner (Artifact, Knopf „Als Gmail-Entwurf“
+  legt den Entwurf im verbundenen privaten Gmail an und hängt das PDF an), Notion-Formeln „Mail Angebot“ und
+  „Lexware Nachbemerkung“ (Absatz bei Kategorie TRy-Booth), Checkliste „Mietbedingungen unterschrieben zurück“.
+  PDF geändert → auch im Angebotsrechner als Datei neu veröffentlichen.
 - Seit 5.12.2026 statt Kontaktformular der **Anfrage-Assistent** (`js/anfrage.js`, 5 Schritte im Fenster):
   Menü-Button „Anfragen“ (Handy: Brief-Knopf), Kacheln unten auf der Startseite, „Paket anfragen“ auf der
   Leistungen-Seite (`data-anfrage…`-Attribute), Links mit `?art=…&paket=…`. Stand davor im Branch

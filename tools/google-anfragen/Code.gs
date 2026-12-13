@@ -212,7 +212,12 @@ function inNotion(a, jetzt) {
   const leistung = NOTION_LEISTUNG[a.kategorie + "|" + (a.paket || "")];
   if (leistung) properties.Leistung = { relation: [{ id: leistung }] };
   if (a.kategorie === "business" || a.kategorie === "produktbilder") properties.Kundentyp = { select: { name: "Business" } };
-  const checkliste = NOTION_CHECKLISTE.map(function (punkt) {
+  // Fotobox: Mietbedingungen (PDF) gehören immer zum Angebot und kommen unterschrieben zurück
+  const punkte = a.kategorie === "fotobox"
+    ? NOTION_CHECKLISTE.map(function (p) { return p.indexOf("Angebot gesendet") === 0 ? "Angebot gesendet (Mail Angebot) mit Mietbedingungen-PDF, Follow-up in 4 Tagen gesetzt" : p; })
+        .reduce(function (liste, p) { liste.push(p); if (p.indexOf("Angebot gesendet") === 0) liste.push("Mietbedingungen unterschrieben zurück"); return liste; }, [])
+    : NOTION_CHECKLISTE;
+  const checkliste = punkte.map(function (punkt) {
     return { object: "block", type: "to_do", to_do: { rich_text: [{ type: "text", text: { content: punkt } }], checked: false } };
   });
 

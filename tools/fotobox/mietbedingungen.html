@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mietbedingungen Fotobox TRy-Booth</title>
+<style>
+@font-face{font-family:Syne;src:url(../../fonts/syne-latin.woff2) format("woff2");font-weight:400 800}
+@font-face{font-family:Inter;src:url(../../fonts/inter-latin.woff2) format("woff2");font-weight:100 900}
+@page{size:A4;margin:0}
+:root{--ink:#17140f;--mute:#5d5850;--line:#ddd7ce;--or:#ff7800;--soft:#fff4ea}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:var(--ink);font:9.4pt/1.5 Inter,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:15mm 17mm 13mm;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;padding-bottom:5mm;border-bottom:2px solid var(--or);margin-bottom:6mm}
+header img{height:13mm;width:auto;display:block}
+header .t{text-align:right}
+h1{font:800 17pt/1.05 Syne,Arial,sans-serif;letter-spacing:-.02em;margin:0}
+h1 span{color:var(--or);white-space:nowrap}
+.subtitle{color:var(--mute);margin:2mm 0 0;font-size:9pt}
+.vm{margin:0 0 3.5mm;font-size:8.6pt;color:var(--mute)}.vm b{color:var(--ink)}
+.mieter{margin-bottom:5mm}
+.fields.three{grid-template-columns:1fr 1fr 1fr}
+.f.s2{grid-column:span 2}
+.box{border:1px solid var(--line);border-radius:3mm;padding:3.5mm 4mm}
+.box h3,.sign h3{font:700 8pt/1.2 Inter,Arial,sans-serif;text-transform:none;color:var(--or);margin:0 0 2mm;letter-spacing:.02em}
+.box p{margin:0;line-height:1.55}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 4mm}
+.f{display:flex;flex-direction:column;gap:.8mm}
+.f.w{grid-column:1/-1}
+.f label{font-size:7.2pt;color:var(--mute)}
+.f .in{height:6.6mm;border-bottom:1px solid #b9b2a7;background:#fbfaf8}
+.f .in.tall{height:15mm}
+h2{font:700 10.5pt/1.25 Syne,Arial,sans-serif;margin:0 0 1.2mm;display:flex;gap:2.5mm;align-items:baseline}
+h2 i{font-style:normal;color:var(--or)}
+section{margin-bottom:3.6mm;break-inside:avoid}
+section p{margin:0 0 1.4mm}
+section ul{margin:0 0 1.4mm;padding-left:4.5mm}
+section li{margin:0 0 .6mm}
+.hl{background:var(--soft);border-left:2.5px solid var(--or);padding:2.6mm 3.5mm;border-radius:0 2mm 2mm 0}
+footer{margin-top:auto;padding-top:3mm;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute);font-size:7.4pt}
+.sign{border:1.5px solid var(--or);border-radius:3mm;padding:4mm;margin-top:1mm}
+.sign .decl{margin:0 0 3.5mm;font-weight:600}
+.sign .fields{grid-template-columns:1fr 1.4fr}
+.sign .in{height:11mm}
+table{width:100%;border-collapse:collapse;font-size:8.4pt;margin-top:1mm}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:7.4pt;padding:0 2mm 1.2mm 0}
+td{padding:1.4mm 2mm 1.4mm 0;vertical-align:middle;border-top:1px solid var(--line)}
+td .in{height:6.4mm;border-bottom:1px solid #b9b2a7;background:#fbfaf8}
+td .cb{width:4.4mm;height:4.4mm;border:1px solid #9d968b;border-radius:1mm;background:#fbfaf8;display:inline-block;vertical-align:middle;margin-right:1.6mm}
+.note{color:var(--mute);font-size:7.8pt;margin:1.6mm 0 0}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <img src="../../images/logo-ink.webp" alt="TRy-Media">
+    <div class="t">
+      <h1>Mietbedingungen <span>TRy-Booth</span></h1>
+      <p class="subtitle">Fotobox mieten bei TRy-Media · mit Einverständniserklärung des Mieters</p>
+    </div>
+  </header>
+
+  <p class="vm"><b>Vermieter:</b> Nikolaj Spnev · TRy-Media, Foto, Video und Fotobox · Telefon +49 1590 2631729 · nikolajtry.media@gmail.com</p>
+  <div class="box mieter">
+    <h3>Mieter und Veranstaltung</h3>
+    <div class="fields three">
+      <div class="f s2"><label>Name, bei Firmen auch Firmenname</label><div class="in" data-field="mieter_name"></div></div>
+      <div class="f"><label>Telefon</label><div class="in" data-field="mieter_telefon"></div></div>
+      <div class="f s2"><label>Anschrift</label><div class="in" data-field="mieter_anschrift"></div></div>
+      <div class="f"><label>E-Mail</label><div class="in" data-field="mieter_email"></div></div>
+      <div class="f"><label>Art und Datum der Veranstaltung</label><div class="in" data-field="veranstaltung"></div></div>
+      <div class="f"><label>Ort der Veranstaltung</label><div class="in" data-field="veranstaltung_ort"></div></div>
+      <div class="f"><label>Paket (Digital, Party, Hochzeit)</label><div class="in" data-field="paket"></div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2><i>1</i>Was gemietet wird</h2>
+    <p>Gemietet wird die Fotobox TRy-Booth mit Kamera, Bildschirm, Beleuchtung und Zubehör, bei Paketen mit Sofortdruck zusätzlich Drucker und Druckmaterial, sowie die Requisiten. Lieferung, Aufbau, Einweisung und Abbau übernimmt TRy-Media. Umfang, Mietzeit und Preis stehen im Angebot.</p>
+  </section>
+
+  <section>
+    <h2><i>2</i>Buchung und Zahlung</h2>
+    <p>Die Buchung ist verbindlich, sobald der Mieter das Angebot annimmt und diese Mietbedingungen unterschrieben (oder mit eingetipptem Namen) zurückschickt. Ab einem Auftragswert von 150 € sind 30 % als Anzahlung bei Buchung fällig, der Rest nach der Veranstaltung. Sagt der Mieter ab, wird die Anzahlung nicht erstattet. Eine Verschiebung ist bis 24 Stunden vor Beginn kostenlos möglich. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+  </section>
+
+  <section>
+    <h2><i>3</i>Aufstellort und Pflichten des Mieters</h2>
+    <ul>
+      <li>Der Mieter stellt einen trockenen, ebenen und ausreichend großen Platz sowie eine Steckdose (230 V) in der Nähe bereit.</li>
+      <li>Draußen muss die Box überdacht stehen und vor Regen, Nässe und direkter Sonne geschützt sein.</li>
+      <li>Getränke und Speisen gehören nicht auf die Box oder direkt daneben.</li>
+      <li>Die Box darf nicht verschoben, geöffnet oder umgebaut werden. Bei einer Störung bitte nichts selbst reparieren, sondern TRy-Media anrufen.</li>
+      <li>Der Mieter sorgt dafür, dass seine Gäste Box und Requisiten sorgsam benutzen. Kinder nur unter Aufsicht.</li>
+    </ul>
+  </section>
+
+  <section class="hl">
+    <h2><i>4</i>Haftung des Mieters</h2>
+    <p>Der Mieter haftet von der Übergabe bis zur Abholung für Beschädigung, Zerstörung und Verlust (auch Diebstahl) der Fotobox, des Zubehörs und der Requisiten, soweit er selbst, seine Gäste oder andere Personen, denen er Zugang zur Box ermöglicht, den Schaden verschuldet haben.</p>
+    <p>Zu ersetzen sind die Reparaturkosten, bei Totalschaden oder Verlust der Zeitwert. Normale Abnutzung trägt TRy-Media. Schäden meldet der Mieter sofort.</p>
+    <p style="margin:0">Ist „Betreuung vor Ort“ gebucht, haftet der Mieter für die Zeit der Betreuung nur für Schäden, die vorsätzlich oder grob fahrlässig verursacht werden.</p>
+  </section>
+
+  <footer><span>TRy-Media · Mietbedingungen Fotobox TRy-Booth · Stand Dezember 2026</span><span>Seite 1 von 2</span></footer>
+</div>
+
+<div class="page">
+  <header>
+    <img src="../../images/logo-ink.webp" alt="TRy-Media">
+    <div class="t">
+      <h1>Mietbedingungen <span>TRy-Booth</span></h1>
+      <p class="subtitle">Fortsetzung</p>
+    </div>
+  </header>
+
+  <section>
+    <h2><i>5</i>Haftung von TRy-Media</h2>
+    <p>TRy-Media haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei einfacher Fahrlässigkeit haftet TRy-Media nur bei Verletzung wesentlicher Vertragspflichten und begrenzt auf den typischen, vorhersehbaren Schaden.</p>
+    <p>Fällt die Box durch einen technischen Defekt aus, den TRy-Media vor Ort nicht beheben kann, wird der Mietpreis für die ausgefallene Zeit anteilig erstattet. Für Ausfälle durch Strom, Netz oder andere Umstände am Veranstaltungsort, die TRy-Media nicht beeinflussen kann, haftet TRy-Media nicht.</p>
+  </section>
+
+  <section>
+    <h2><i>6</i>Fotos und Datenschutz</h2>
+    <p>Die Gäste nutzen die Fotobox freiwillig. Der Mieter informiert seine Gäste vorab, dass an der Box Fotos gemacht und gedruckt beziehungsweise in einer Online-Galerie bereitgestellt werden. Den Link zur Galerie bekommt der Mieter, er gibt ihn nur an seine Gäste weiter.</p>
+    <p>TRy-Media nutzt Bilder der Veranstaltung nur mit ausdrücklicher Zustimmung des Mieters für eigene Werbung. Für den Inhalt der Fotos sind die Gäste selbst verantwortlich.</p>
+  </section>
+
+  <section>
+    <h2><i>7</i>Schlussbestimmungen</h2>
+    <p>Änderungen und Ergänzungen bitte in Textform, zum Beispiel per E-Mail. Ist eine Bestimmung unwirksam, bleiben die übrigen wirksam. Es gilt deutsches Recht.</p>
+  </section>
+
+  <div class="sign">
+    <h3>Einverständniserklärung des Mieters</h3>
+    <p class="decl">Ich habe die Mietbedingungen gelesen und bin damit einverstanden. Für Schäden an der Fotobox, dem Zubehör und den Requisiten hafte ich wie in Punkt 4 beschrieben.</p>
+    <div class="fields">
+      <div class="f"><label>Ort, Datum</label><div class="in" data-field="unterschrift_ort_datum"></div></div>
+      <div class="f"><label>Unterschrift Mieter (oder Name eintippen)</label><div class="in" data-field="unterschrift"></div></div>
+    </div>
+    <p class="note">Bitte ausgefüllt per E-Mail an nikolajtry.media@gmail.com zurückschicken. Zusammen mit der Anzahlung ist die Fotobox dann fest reserviert.</p>
+  </div>
+
+  <section style="margin-top:6mm">
+    <h2><i>8</i>Übergabe und Abholung</h2>
+    <p class="note" style="margin:0 0 1mm">Füllen wir vor Ort gemeinsam aus.</p>
+    <table>
+      <thead><tr><th style="width:22%"></th><th style="width:18%">Uhrzeit</th><th style="width:20%">Zustand</th><th>Anmerkungen</th><th style="width:20%">Kürzel Mieter</th></tr></thead>
+      <tbody>
+        <tr><td><b>Übergabe</b></td><td><div class="in" data-field="uebergabe_zeit"></div></td><td><span class="cb" data-check="uebergabe_ok"></span>in Ordnung</td><td><div class="in" data-field="uebergabe_notiz"></div></td><td><div class="in" data-field="uebergabe_kuerzel"></div></td></tr>
+        <tr><td><b>Abholung</b></td><td><div class="in" data-field="abholung_zeit"></div></td><td><span class="cb" data-check="abholung_ok"></span>in Ordnung</td><td><div class="in" data-field="abholung_notiz"></div></td><td><div class="in" data-field="abholung_kuerzel"></div></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer><span>TRy-Media · Mietbedingungen Fotobox TRy-Booth · Stand Dezember 2026</span><span>Seite 2 von 2</span></footer>
+</div>
+
+</body>
+</html>
