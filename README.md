@@ -26,7 +26,7 @@ läuft kostenlos auf **GitHub Pages**. Funktioniert auf Desktop und Handy.
 
 Das Portfolio ist nach **Projekten** aufgebaut: In der Übersicht sieht man pro Shooting ein Cover-Bild.
 Tippt man darauf, öffnet sich das Shooting mit allen Fotos und Videos. Jedes Projekt
-hat einen eigenen Link zum Teilen, z. B. `portfolio.html#/golden-hour`.
+hat einen eigenen Link zum Teilen, z. B. `portfolio.html#/e30-e28-schwarzwald`.
 
 So legst du ein neues Shooting an:
 

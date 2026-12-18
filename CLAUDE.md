@@ -20,6 +20,13 @@ Antworten an Nikolaj auf Deutsch.
 - Keine Gedankenstriche (– oder —) in sichtbaren Texten; stattdessen Komma, Punkt oder Doppelpunkt.
   Ausnahme: der Projekttitel „E30 und E28 - Ausfahrt durch den Schwarzwald“ bleibt so.
 - Nach jeder Änderung an CSS/JS `python3 tools/version.py` ausführen (Cache-Versionen in den HTML-Dateien).
+  Es trägt auch die sha256-Hashes der kleinen `<script>` im `<head>` in die Content-Security-Policy ein, also
+  auch nach Änderungen an diesen Inline-Skripten ausführen.
+- Seit 18.12.2026 hat jede Seite eine **Content-Security-Policy** per Meta-Tag (nur eigene Dateien; Google-Skript
+  in `connect-src`; youtube-nocookie und Vimeo in `frame-src`; i.ytimg.com in `img-src`) plus Referrer-Policy.
+  Neuer fremder Dienst (z. B. Besucherzähler, FormSubmit) → in allen 4 HTML-Dateien in die CSP eintragen,
+  sonst blockt der Browser ihn. Keine Inline-Event-Handler (`onclick=`) einbauen.
+- Platzhalter-Projekte (ab „golden-hour“ in js/projekte.js) sind seit 18.12.2026 mit `ausgeblendet: true` versteckt.
 - Vor dem Push im Browser testen (Handy- und Desktop-Breite).
 - Fuji-Rezepte stammen meist von Fuji X Weekly oder filmsimrecipes.com.
 - YouTube-Bereich liest `data/youtube.json` und `images/youtube/`. Beides schreibt der GitHub-Workflow
@@ -65,7 +72,11 @@ sein**, Syne + Inter bleiben, Analog soll wenig Aufmerksamkeit bekommen (eher f�
   Mail von seinem Gmail, Eintrag in Notion „TRy-Media – Anfragen“, Zeile in Google-Tabelle „TRy.media Anfragen“.
   Code und Anleitung in `tools/google-anfragen/`, Web-App-URL in `js/config.js` (`kontakt.formEndpoint`).
   Code.gs geändert → Nikolaj muss es im Editor einfügen und als neue Version bereitstellen.
-  Mail geht an das Business-Konto plus BCC an nikolajspnev@gmail.com (Selbst-Mails leitet Gmail nicht weiter).
+  Mail geht an das Business-Konto plus BCC ans private Gmail (Selbst-Mails leitet Gmail nicht weiter); die private
+  Adresse steht seit 18.12.2026 nur noch in der Skripteigenschaft `KOPIE_AN`, nicht im öffentlichen Repo.
+  Spam-Schutz im Skript (seit 18.12.2026): 3 pro E-Mail und Stunde, 30 pro Stunde, 40 pro Tag, Doppelte 10 Min.
+  ignorieren, Mindestdauer 3 s (`_dauer` aus anfrage.js); Betreff baut das Skript selbst. E-Mail-Regel steht
+  gleich in Code.gs (`emailOk`) und js/anfrage.js.
   Notion-Spalte „Nr“ ist eine Zahl (höchste Nr + 1, vergibt das Skript); Notions eigene ID-Spalte zählt mit Lücken.
 - Seit 13.12.2026 ist „TRy-Media – Anfragen“ ein **Mini-CRM**: neue Felder (Quelle, Termin, Anrede, Kundentyp,
   Angebotsposten, Auftragswert, Anzahlung, Follow-up, Lexware-Nummern, Absagegrund …), Formeln für fertige Mail-Texte

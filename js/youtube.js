@@ -67,7 +67,8 @@
       return {
         id: video.id,
         title: video.title || "",
-        url: video.url || "https://www.youtube.com/watch?v=" + video.id,
+        // nur echte YouTube-Links übernehmen, sonst aus der Video-ID bauen
+        url: /^https:\/\/(www\.)?youtube\.com\//.test(video.url || "") ? video.url : "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id || ""),
         date: date && !isNaN(date) ? date : null,
         isShort: !!video.isShort,
         thumb: /^images\/youtube\/[\w-]+\.jpg$/.test(video.thumb || "") ? video.thumb : "",

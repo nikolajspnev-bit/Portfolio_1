@@ -107,6 +107,7 @@
 
   /* ---------- Zustand ---------- */
   var state;
+  var openedAt = 0; // wann der Assistent geöffnet wurde (das Google-Skript lehnt zu schnelle Anfragen ab)
   function resetState() {
     state = { kategorie: "", sonstiges: "", paket: "", extras: [], datum: "", ort: "" };
   }
@@ -399,7 +400,8 @@
 
     var CHECKS = [
       { input: name, msg: "Bitte gib deinen Namen ein.", test: function (v) { return v.trim().length >= 2; } },
-      { input: email, msg: "Bitte gib eine gültige E-Mail-Adresse ein.", test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); } },
+      // dieselbe Regel prüft das Google-Skript (tools/google-anfragen/Code.gs, emailOk)
+      { input: email, msg: "Bitte gib eine gültige E-Mail-Adresse ein.", test: function (v) { return /^[^\s@,;:<>()[\]"\\?]+@[^\s@,;:<>()[\]"\\?]+\.[^\s@,;:<>()[\]"\\?.]{2,}$/.test(v.trim()); } },
       { input: phone, msg: "Bitte gib eine gültige Telefonnummer ein oder lass das Feld leer.",
         test: function (v) { v = v.trim(); return !v || (/^[+()\d\s\/.-]+$/.test(v) && v.replace(/\D/g, "").length >= 6); } },
       { input: consent, msg: "Bitte stimme zu, damit ich deine Anfrage bearbeiten darf.", test: function () { return consent.checked; }, errorId: "a-consent-error" },
@@ -517,6 +519,7 @@
   /* ---------- Öffnen und Schließen ---------- */
   function open(options) {
     options = options || {};
+    if (!openedAt || done) openedAt = Date.now(); // wieder geöffnet mit schon ausgefüllten Angaben: alte Zeit behalten
     build();
     if (done) {
       done = false;
@@ -657,6 +660,7 @@
     if (isGoogle) {
       payload._kategorie = state.kategorie || "";
       payload._seite = location.pathname.replace(/^.*\//, "") || "index.html";
+      if (openedAt) payload._dauer = Date.now() - openedAt;
     }
     var label = submit.querySelector("[data-label]");
     submit.disabled = true;

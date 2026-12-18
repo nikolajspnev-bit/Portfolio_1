@@ -62,15 +62,23 @@ Unten in der Mail steht dann „Notion: nicht eingetragen“.
 ## Gut zu wissen
 
 - **Kopie ans private Gmail:** Gmail leitet Mails, die man sich selbst schickt, nicht weiter. Deshalb schickt das Skript
-  eine unsichtbare Kopie (BCC) direkt an nikolajspnev@gmail.com (Einstellung `kopieAn` oben im Code).
+  eine unsichtbare Kopie (BCC) ans private Postfach. Die Adresse steht nicht im (öffentlichen) Code, sondern in den
+  Skripteigenschaften (Zahnrad, wie bei `NOTION_TOKEN`): Eigenschaft `KOPIE_AN`, Wert: die private Adresse.
+  Ohne diese Eigenschaft geht keine Kopie raus.
 - **Nummer in Notion:** Die Spalte „Nr“ ist eine normale Zahl. Das Skript nimmt die höchste Nummer und zählt 1 dazu,
   so gibt es keine Lücken. Löschst du den neuesten Eintrag, wird seine Nummer wieder frei.
 - **Code geändert?** Bereitstellen, „Bereitstellungen verwalten“, Stift, Version **„Neue Version“**, Bereitstellen.
   Die URL bleibt dabei gleich.
 - **Zurück zu FormSubmit:** in `js/config.js` bei `formEndpoint` wieder
   `https://formsubmit.co/ajax/nikolajtry.media@gmail.com` eintragen.
-- **Grenzen:** Google erlaubt mit einem kostenlosen Konto rund 100 solcher Mails pro Tag. Das reicht locker.
-  Gegen Spam-Fluten nimmt das Skript höchstens 30 Anfragen pro Stunde an.
+- **Zurück zu FormSubmit, Teil 2:** Die Content-Security-Policy in den HTML-Seiten erlaubt nur das Google-Skript.
+  Bei FormSubmit dort in `connect-src` zusätzlich `https://formsubmit.co` eintragen.
+- **Grenzen und Spam-Schutz (seit 18.12.2026):** Google erlaubt mit einem kostenlosen Konto rund 100 Mail-Empfänger
+  pro Tag, jede Anfrage braucht 2 (Business plus Kopie). Deshalb nimmt das Skript an: höchstens 3 Anfragen pro
+  E-Mail-Adresse und Stunde, 30 pro Stunde und 40 pro Tag insgesamt. Dieselbe Anfrage zweimal hintereinander zählt
+  nur einmal, und was schneller als 3 Sekunden nach dem Öffnen des Assistenten kommt, ist ein Bot. Wird ein Limit
+  erreicht, bietet die Website den Weg per E-Mail an, es geht also keine echte Anfrage verloren. Die Werte stehen
+  oben im Code bei `EINSTELLUNGEN`; der Tageszähler erscheint als Skripteigenschaft `ZAEHLER_TAG` (nicht löschen nötig).
 - **Fehler nachsehen:** im Skript-Editor links „Ausführungen“.
 - **Mini-CRM (seit 13.12.2026):** Das Skript füllt in Notion zusätzlich „Quelle“ (Website), „Termin“ (aus dem
   Wunschtermin), „Ort“, „Leistung“ (das gewählte Paket aus „Leistungen & Preise“), bei Business-Anfragen

@@ -1,7 +1,7 @@
 /*
  * Portfolio: Projekt-Übersicht → Shooting-Ansicht (Videos + Fotos) → Großansicht (Lightbox).
  * Die Inhalte kommen aus js/projekte.js, aufbereitet von js/media.js.
- * Jedes Projekt hat einen eigenen Link, z. B. portfolio.html#/golden-hour
+ * Jedes Projekt hat einen eigenen Link, z. B. portfolio.html#/e30-e28-schwarzwald
  */
 (function () {
   "use strict";

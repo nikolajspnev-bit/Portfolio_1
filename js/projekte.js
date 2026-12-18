@@ -86,8 +86,9 @@ function bilder(ordner, anzahl, endung) {
   return liste;
 }
 
-// Ab "golden-hour" sind die Projekte PLATZHALTER – ersetze sie nach und nach durch deine eigenen Shootings.
-// (Deren Ordner in images/portfolio/… und videos/ enthalten nur Platzhalter-Dateien.)
+// Ab "golden-hour" sind die Projekte PLATZHALTER und mit "ausgeblendet: true" versteckt (seit 18.12.2026).
+// Deren Ordner in images/portfolio/… und videos/ enthalten nur Platzhalter-Dateien. Für ein echtes Shooting
+// Bilder und Texte ersetzen und die Zeile "ausgeblendet: true" löschen.
 window.PROJECTS = [
   {
     id: "e30-e28-schwarzwald",
@@ -179,6 +180,7 @@ window.PROJECTS = [
   },
   {
     id: "golden-hour",
+    ausgeblendet: true, // Platzhalter: erscheint nirgends, bis echte Bilder da sind
     title: "Golden Hour Portrait",
     category: "Portrait",
     date: "2026",
@@ -189,6 +191,7 @@ window.PROJECTS = [
   },
   {
     id: "sommer-festival",
+    ausgeblendet: true, // Platzhalter: erscheint nirgends, bis echte Bilder da sind
     title: "Sommer Festival",
     category: "Event",
     date: "2026",
@@ -203,6 +206,7 @@ window.PROJECTS = [
   },
   {
     id: "business-shooting",
+    ausgeblendet: true, // Platzhalter: erscheint nirgends, bis echte Bilder da sind
     title: "Business Shooting",
     category: "Unternehmen",
     date: "2026",
@@ -212,6 +216,7 @@ window.PROJECTS = [
   },
   {
     id: "produktshooting",
+    ausgeblendet: true, // Platzhalter: erscheint nirgends, bis echte Bilder da sind
     title: "Produktshooting",
     category: "Produkt",
     date: "2026",
@@ -221,6 +226,7 @@ window.PROJECTS = [
   },
   {
     id: "reels-content",
+    ausgeblendet: true, // Platzhalter: erscheint nirgends, bis echte Bilder da sind
     title: "Reels & Social Content",
     category: "Social Media",
     date: "2026",
@@ -233,3 +239,6 @@ window.PROJECTS = [
     images: bilder("reels-content", 4, "svg"),
   },
 ];
+
+// Ausgeblendete Projekte (Platzhalter) gar nicht erst an die Seite geben
+window.PROJECTS = window.PROJECTS.filter(function (project) { return !project.ausgeblendet; });

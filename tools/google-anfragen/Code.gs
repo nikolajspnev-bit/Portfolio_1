@@ -12,12 +12,18 @@
 
 const EINSTELLUNGEN = {
   empfaenger: "nikolajtry.media@gmail.com", // an diese Adresse geht die Benachrichtigung
-  kopieAn: "nikolajspnev@gmail.com", // unsichtbare Kopie (BCC) ans private Gmail; leer lassen = keine Kopie
+  // Unsichtbare Kopie (BCC) ans private Gmail: steht nicht hier im (öffentlichen) Code, sondern in den
+  // Skripteigenschaften unter KOPIE_AN. Fehlt die Eigenschaft, geht keine Kopie raus.
   absenderName: "TRy.media Website", // so heißt der Absender in deinem Posteingang
   tabelleName: "TRy.media Anfragen",
   notionDatenbank: "895a2c65-639c-468d-9c06-f86d4fc4bec5", // "TRy-Media – Anfragen"
   notionDatenquelle: "6d3d2d0e-b313-46f9-a5b1-6a6e8d16b7aa",
-  maxProStunde: 30, // Schutz gegen Spam-Fluten
+  // Schutz gegen Spam-Fluten. Apps Script kennt keine IP-Adressen, deshalb Limits pro E-Mail und insgesamt.
+  maxProStunde: 30, // alle Anfragen zusammen
+  maxProTag: 40, // alle Anfragen zusammen (Gmail erlaubt ca. 100 Empfänger am Tag, jede Anfrage braucht 2)
+  maxProMailStunde: 3, // pro E-Mail-Adresse
+  doppeltMinuten: 10, // dieselbe Nachricht von derselben Adresse wird so lange nur einmal angenommen
+  mindestSekunden: 3, // schneller füllt kein Mensch den Assistenten aus
   zeitzone: "Europe/Berlin",
 };
 
@@ -98,6 +104,8 @@ function doPost(e) {
   }
   const lock = LockService.getScriptLock();
   const gesperrt = lock.tryLock(20000);
+  // ohne Sperre könnten zwei gleichzeitige Anfragen dieselbe Nr bekommen; die Website bietet dann den Mail-Weg an
+  if (!gesperrt) return antwort({ ok: false, message: "Gerade viel los" });
   try {
     const ergebnis = verarbeite(daten);
     // nach außen nur ja/nein, keine Links zu Tabelle oder Notion
@@ -106,7 +114,7 @@ function doPost(e) {
     console.error(err);
     return antwort({ ok: false, message: "Interner Fehler" });
   } finally {
-    if (gesperrt) lock.releaseLock();
+    lock.releaseLock();
   }
 }
 
@@ -125,7 +133,6 @@ function testAnfrage() {
     Ort: "Konstanz",
     Nachricht: "Das ist nur ein Test aus dem Skript-Editor. Kann gelöscht werden.",
     _seite: "Test im Editor",
-    _subject: "Test: Neue Anfrage: Portraits (Classic) von Test Anfrage",
   });
   console.log(JSON.stringify(ergebnis, null, 2));
 }
@@ -133,26 +140,40 @@ function testAnfrage() {
 /* ---------- Ablauf ---------- */
 
 function verarbeite(daten) {
+  if (!daten || typeof daten !== "object") return { ok: false, message: "Ungültige Daten" };
   if (daten._honey) return { ok: true, spam: true }; // Spam-Bot: still ignorieren
+  // Die Website schickt mit, wie lange der Assistent offen war. Fehlt der Wert, wird nicht geprüft
+  // (ältere Version der Website im Zwischenspeicher).
+  if (daten._dauer !== undefined && !(Number(daten._dauer) >= EINSTELLUNGEN.mindestSekunden * 1000)) {
+    return { ok: false, message: "Zu schnell gesendet" };
+  }
 
+  const kategorie = zeile(daten._kategorie, 40);
   const a = {
     name: zeile(daten.Name, 120),
     email: zeile(daten.email || daten._replyto, 200),
     telefon: leer(zeile(daten.Telefon, 60)),
     art: zeile(daten["Art des Shootings / Drehs"], 200),
-    kategorie: zeile(daten._kategorie, 40),
+    kategorie: NOTION_KATEGORIE.hasOwnProperty(kategorie) ? kategorie : "", // nur bekannte Kategorien
     paket: leer(zeile(daten.Paket, 120)),
     extras: leer(zeile(daten.Extras, 600)),
     wunschtermin: leer(zeile(daten.Wunschtermin, 60)),
     ort: leer(zeile(daten.Ort, 200)),
     nachricht: leer(text(daten.Nachricht, 5000)),
-    seite: SEITEN[zeile(daten._seite, 200)] || zeile(daten._seite, 200),
-    betreff: zeile(daten._subject, 200),
+    seite: SEITEN[zeile(daten._seite, 200)] || zeile(daten._seite, 40),
   };
-  if (!a.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) {
+  if (!a.name || !emailOk(a.email)) {
     return { ok: false, message: "Name oder E-Mail fehlt" };
   }
+  // Betreff baut das Skript selbst, damit niemand von außen beliebige Betreffzeilen schicken kann
+  const paketImBetreff = a.paket && !/noch nicht/i.test(a.paket) ? " (" + a.paket + ")" : "";
+  a.betreff = ("Neue Anfrage: " + (a.art || "Anfrage") + paketImBetreff + " von " + a.name).slice(0, 200);
+
+  // Doppelt abgeschickt (z. B. zweimal getippt): die erste ist schon angekommen, also einfach "ok"
+  if (schonDa(a)) return { ok: true, doppelt: true };
+  if (zuVieleVonMail(a.email)) return { ok: false, message: "Zu viele Anfragen von dieser Adresse" };
   if (zuViele()) return { ok: false, message: "Gerade zu viele Anfragen" };
+  if (tagesLimitErreicht()) return { ok: false, message: "Tageslimit erreicht" };
 
   const jetzt = new Date();
   const ergebnis = { ok: false, notion: "", nr: 0, tabelle: "", mail: false, fehler: [] };
@@ -180,7 +201,8 @@ function verarbeite(daten) {
   ergebnis.fehler.forEach(function (f) { console.error(f); });
   // angekommen, sobald die Anfrage mindestens an einer Stelle gelandet ist
   ergebnis.ok = ergebnis.mail || !!ergebnis.tabelle || !!ergebnis.notion;
-  if (!ergebnis.ok) ergebnis.message = "Konnte nicht gespeichert werden";
+  if (ergebnis.ok) merkeAngekommen(a);
+  else ergebnis.message = "Konnte nicht gespeichert werden";
   return ergebnis;
 }
 
@@ -356,6 +378,7 @@ function sendeMail(a, jetzt, ergebnis) {
   const eingang = Utilities.formatDate(jetzt, EINSTELLUNGEN.zeitzone, "dd.MM.yyyy 'um' HH:mm");
   const notionText = ergebnis.notion ? "In Notion eingetragen" + (ergebnis.nr ? " (Nr. " + ergebnis.nr + ")" : "") : "Notion: nicht eingetragen";
   const betreff = a.betreff || "Neue Anfrage von " + a.name;
+  const kopieAn = PropertiesService.getScriptProperties().getProperty("KOPIE_AN") || "";
 
   const textBody =
     zeilen.map(function (z) { return z[0] + ": " + z[1]; }).join("\n") +
@@ -399,7 +422,7 @@ function sendeMail(a, jetzt, ergebnis) {
   };
   // Gmail leitet Mails, die man sich selbst schickt, nicht weiter. Deshalb die Kopie direkt ans private Postfach.
   // BCC, damit die private Adresse beim Antworten nie beim Kunden auftaucht.
-  if (EINSTELLUNGEN.kopieAn) mail.bcc = EINSTELLUNGEN.kopieAn;
+  if (kopieAn) mail.bcc = kopieAn;
   MailApp.sendEmail(mail);
 }
 
@@ -418,12 +441,54 @@ function antwort(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+// Keine Trenn- oder Steuerzeichen (Komma, Semikolon, Klammern, Fragezeichen …), damit "Antworten an"
+// und der Antworten-Knopf immer genau eine Adresse bekommen. Dieselbe Regel steht in js/anfrage.js.
+function emailOk(email) {
+  return /^[^\s@,;:<>()[\]"\\?]+@[^\s@,;:<>()[\]"\\?]+\.[^\s@,;:<>()[\]"\\?.]{2,}$/.test(email);
+}
+
 function zuViele() {
+  return zaehle("anzahl-" + Utilities.formatDate(new Date(), EINSTELLUNGEN.zeitzone, "yyyyMMddHH"), 3600) > EINSTELLUNGEN.maxProStunde;
+}
+
+function zuVieleVonMail(email) {
+  return zaehle("mail-" + kurz(email.toLowerCase()), 3600) > EINSTELLUNGEN.maxProMailStunde;
+}
+
+// true, wenn genau diese Anfrage (Adresse + Nachricht + Paket) gerade schon angekommen ist
+function schonDa(a) {
+  return !!CacheService.getScriptCache().get(doppeltSchluessel(a));
+}
+
+// erst merken, wenn die Anfrage wirklich gespeichert wurde (sonst würde ein zweiter Versuch verschluckt)
+function merkeAngekommen(a) {
+  CacheService.getScriptCache().put(doppeltSchluessel(a), "1", EINSTELLUNGEN.doppeltMinuten * 60);
+}
+
+function doppeltSchluessel(a) {
+  return "doppelt-" + kurz([a.email.toLowerCase(), a.nachricht, a.paket, a.art].join("|"));
+}
+
+// Tageszähler in den Skripteigenschaften (CacheService hält höchstens 6 Stunden): Eintrag ZAEHLER_TAG
+function tagesLimitErreicht() {
+  const props = PropertiesService.getScriptProperties();
+  const heute = Utilities.formatDate(new Date(), EINSTELLUNGEN.zeitzone, "yyyyMMdd");
+  const alt = (props.getProperty("ZAEHLER_TAG") || "").split(":");
+  const n = (alt[0] === heute ? Number(alt[1]) || 0 : 0) + 1;
+  props.setProperty("ZAEHLER_TAG", heute + ":" + n);
+  return n > EINSTELLUNGEN.maxProTag;
+}
+
+function zaehle(key, sekunden) {
   const cache = CacheService.getScriptCache();
-  const key = "anzahl-" + Utilities.formatDate(new Date(), EINSTELLUNGEN.zeitzone, "yyyyMMddHH");
   const n = Number(cache.get(key) || 0) + 1;
-  cache.put(key, String(n), 3600);
-  return n > EINSTELLUNGEN.maxProStunde;
+  cache.put(key, String(n), sekunden);
+  return n;
+}
+
+// kurzer, gleichbleibender Schlüssel für den Zwischenspeicher (Schlüssel dürfen nicht beliebig lang sein)
+function kurz(s) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8));
 }
 
 function text(wert, max) {

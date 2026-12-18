@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sicherheit: erlaubt nur eigene Dateien, das Google-Skript für Anfragen und YouTube-nocookie/Vimeo für Videos.
+       Die sha256-Werte gehören zu den kleinen Skripten im <head>; tools/version.py trägt sie automatisch ein. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CwoLUc0S0VBXeGocA8sa4Dgzg/OWFbz7CgIbxqSMBJ4=' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; media-src 'self'; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Impressum &amp; Datenschutz | TRy.media</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0d0d0e">
@@ -10,7 +14,7 @@
   <link rel="icon" href="images/try-favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="images/try-apple-touch-icon.png">
   <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261213-1406">
+  <link rel="stylesheet" href="css/style.css?v=20261218-0535">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -155,9 +159,9 @@
     </div>
   </footer>
 
-  <script src="js/config.js?v=20261213-1406"></script>
-  <script src="js/main.js?v=20261213-1406"></script>
-  <script src="js/leistungen-daten.js?v=20261213-1406"></script>
-  <script src="js/anfrage.js?v=20261213-1406"></script>
+  <script src="js/config.js?v=20261218-0535"></script>
+  <script src="js/main.js?v=20261218-0535"></script>
+  <script src="js/leistungen-daten.js?v=20261218-0535"></script>
+  <script src="js/anfrage.js?v=20261218-0535"></script>
 </body>
 </html>

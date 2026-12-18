@@ -15,8 +15,8 @@ on:
       - .github/workflows/instagram-feed.yml
       - js/config.js
 
-permissions:
-  contents: write
+# Standard: keine Rechte. Nur der Job unten darf ins Repo schreiben.
+permissions: {}
 
 concurrency:
   group: instagram-feed
@@ -25,8 +25,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # nur um data/ und images/ zu speichern
     steps:
-      - uses: actions/checkout@v4
+      # fest auf einen Stand gepinnt (v4.4.0), damit niemand die Action unbemerkt austauschen kann
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
 

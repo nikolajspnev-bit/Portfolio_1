@@ -1,0 +1,7 @@
+# Suchmaschinen dürfen alles lesen.
+# Hinweis: Suchmaschinen lesen robots.txt nur im Hauptverzeichnis einer Domain. Unter
+# nikolajspnev-bit.github.io/Portfolio_1/ wirkt diese Datei deshalb erst mit einer eigenen Domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://nikolajspnev-bit.github.io/Portfolio_1/sitemap.xml
