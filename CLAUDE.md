@@ -1,6 +1,8 @@
 # Absprachen mit Nikolaj für dieses Portfolio
 
 Statische Seite (HTML/CSS/JS, kein Build), live über GitHub Pages aus dem Branch `main`.
+Adresse seit Dezember 2026: **https://try-media.de** (Domain bei INWX, Datei `CNAME` im Repo nicht löschen;
+www.try-media.de und die alte github.io-Adresse leiten dorthin weiter). Absolute Links nur in sitemap.xml und robots.txt.
 Antworten an Nikolaj auf Deutsch.
 
 ## Neue Bilder → neues Projekt

@@ -1,7 +1,13 @@
-# Suchmaschinen dürfen alles lesen.
-# Hinweis: Suchmaschinen lesen robots.txt nur im Hauptverzeichnis einer Domain. Unter
-# nikolajspnev-bit.github.io/Portfolio_1/ wirkt diese Datei deshalb erst mit einer eigenen Domain.
+# Suchmaschinen dürfen die Seite lesen. Ausgenommen sind nur interne Dateien
+# (Anleitungen, Werkzeuge, Upload-Ordner), die nicht in Google erscheinen sollen.
+# Hinweis: robots.txt verhindert nur das Aufnehmen in Suchmaschinen, es schützt nichts.
 User-agent: *
-Allow: /
+Disallow: /tools/
+Disallow: /CLAUDE.md
+Disallow: /README.md
+Disallow: /Charlene%20Portrait/
+Disallow: /Diandra%20Pferde/
+Disallow: /Pferde%20Holz%20R%C3%BCcken/
+Disallow: /analog-upload/
 
-Sitemap: https://nikolajspnev-bit.github.io/Portfolio_1/sitemap.xml
+Sitemap: https://try-media.de/sitemap.xml
